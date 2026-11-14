@@ -121,11 +121,15 @@ async function run(ctx) {
   }
   r.expect(ldBad.length === 0, `${ldCount} JSON-LD blocks parse, have @context/@type, FAQ entries complete, every site URL in them is a real page`, ldBad.slice(0, 4).join(' | ') || `${ldCount} blocks`);
 
-  // single source of truth for the entity graph: the Person (#person) is defined once, on the homepage; every other
-  // page only references it by @id; a bare {"@id": X} reference must resolve to a node defined somewhere on the site
+  // Single source of truth for the entity graph. The Person (#person) is DEFINED once, on the homepage. Everywhere else
+  // it may only be REFERENCED: a node with that @id carrying at most @type, @id, name and url (name and url because
+  // Google's article/profile markup needs them). Profile fields outside the homepage definition fail. Every entity
+  // reference (an @id with a #fragment) must resolve to a definition on the site.
   const PERSON_ID = 'https://sayedasif.com/#person';
-  const defined = new Map(); // @id -> [pages that define it (node has @type and more than @id)]
-  const idRefs = []; // [page, @id] for reference-only nodes
+  const REF_KEYS = new Set(['@type', '@id', 'name', 'url']);
+  const PROFILE_FIELDS = ['jobTitle', 'knowsAbout', 'worksFor', 'sameAs', 'image', 'alternateName', 'address'];
+  const defined = new Map(); // @id -> [{ page, node }] nodes that define it (any key beyond the reference keys)
+  const entityRefs = []; // { page, node } nodes that only reference a #fragment @id
   const profileFields = []; // Person nodes carrying profile fields outside the one definition
   for (const p of pages) {
     for (const j of models[p.url].jsonld) {
@@ -134,21 +138,33 @@ async function run(ctx) {
       const visit = (v) => {
         if (Array.isArray(v)) return v.forEach(visit);
         if (!v || typeof v !== 'object') return;
-        const keys = Object.keys(v);
-        if (v['@id'] && keys.length === 1) idRefs.push([p.url, v['@id']]);
-        else if (v['@id'] && v['@type']) (defined.get(v['@id']) || defined.set(v['@id'], []).get(v['@id'])).push(p.url);
-        const types = [].concat(v['@type'] || []);
-        if (types.includes('Person') && !(v['@id'] === PERSON_ID && p.url === '/') && ['jobTitle', 'knowsAbout', 'worksFor', 'sameAs'].some((k) => k in v)) profileFields.push(`${p.url}: Person node with ${['jobTitle', 'knowsAbout', 'worksFor', 'sameAs'].filter((k) => k in v).join('/')}`);
+        const id = v['@id'];
+        const onlyRefKeys = Object.keys(v).every((k) => REF_KEYS.has(k));
+        if (typeof id === 'string' && id.includes('#')) {
+          if (onlyRefKeys) entityRefs.push({ page: p.url, node: v });
+          else (defined.get(id) || defined.set(id, []).get(id)).push({ page: p.url, node: v });
+        }
+        const isHomeDefinition = id === PERSON_ID && p.url === '/';
+        if ([].concat(v['@type'] || []).includes('Person') && !isHomeDefinition) {
+          const bad = PROFILE_FIELDS.filter((k) => k in v);
+          if (bad.length) profileFields.push(`${p.url}: Person node with ${bad.join('/')}`);
+        }
         Object.values(v).forEach(visit);
       };
       visit(data);
     }
   }
   const personDefs = defined.get(PERSON_ID) || [];
-  const dangling = idRefs.filter(([, id]) => !defined.has(id)).map(([u, id]) => `${u}: ${id}`);
-  r.expect(personDefs.length === 1 && personDefs[0] === '/', 'the #person Person is defined exactly once, on the homepage', `defined on: ${personDefs.join(', ') || 'nowhere'}`);
-  r.expect(profileFields.length === 0, 'no second Person definition: other pages carry no jobTitle/knowsAbout/worksFor/sameAs', profileFields.slice(0, 4).join(' | ') || 'none');
-  r.expect(dangling.length === 0 && idRefs.some(([u, id]) => u === '/about/' && id === PERSON_ID), 'every JSON-LD @id reference resolves, and /about/ references #person', dangling.join(' | ') || `${idRefs.length} references: ${idRefs.map(([u, id]) => `${u} -> ${id.replace('https://sayedasif.com', '')}`).join(', ')}`);
+  const home = personDefs[0]?.node;
+  const dangling = entityRefs.filter(({ node }) => !defined.has(node['@id'])).map(({ page, node }) => `${page}: ${node['@id']}`);
+  const personRefs = entityRefs.filter(({ node }) => node['@id'] === PERSON_ID);
+  // a Person reference must describe the same entity as the definition: same name and url as the homepage node
+  const mismatched = personRefs.filter(({ node }) => ('name' in node && node.name !== home?.name) || ('url' in node && node.url !== home?.url)).map(({ page }) => page);
+  const aboutRef = personRefs.find(({ page, node }) => page === '/about/' && node['@type'] === 'Person' && node.name && node.url);
+  r.expect(personDefs.length === 1 && personDefs[0].page === '/', 'the #person Person is defined exactly once, on the homepage', `defined on: ${personDefs.map((d) => d.page).join(', ') || 'nowhere'}`);
+  r.expect(profileFields.length === 0, `no second Person definition: other pages carry no ${PROFILE_FIELDS.join('/')}`, profileFields.slice(0, 4).join(' | ') || 'none');
+  r.expect(dangling.length === 0 && mismatched.length === 0, 'every JSON-LD entity reference (#person, #website) resolves, and Person references repeat the homepage name and url', [...dangling, ...mismatched.map((u) => `${u}: name/url differ from the homepage Person`)].join(' | ') || `${entityRefs.length} references: ${entityRefs.map(({ page, node }) => `${page} -> ${node['@id'].replace('https://sayedasif.com', '')}`).join(', ')}`);
+  r.expect(!!aboutRef, '/about/ ProfilePage.mainEntity references #person with @type, name and url (Google needs the name)', aboutRef ? JSON.stringify(aboutRef.node) : 'no such reference on /about/');
 
   // ------------------------------------------------------------ external hosts (informational + hard 404s)
   if (!ctx.args.skipNetwork) {
