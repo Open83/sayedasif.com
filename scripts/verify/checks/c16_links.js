@@ -166,6 +166,35 @@ async function run(ctx) {
   r.expect(dangling.length === 0 && mismatched.length === 0, 'every JSON-LD entity reference (#person, #website) resolves, and Person references repeat the homepage name and url', [...dangling, ...mismatched.map((u) => `${u}: name/url differ from the homepage Person`)].join(' | ') || `${entityRefs.length} references: ${entityRefs.map(({ page, node }) => `${page} -> ${node['@id'].replace('https://sayedasif.com', '')}`).join(', ')}`);
   r.expect(!!aboutRef, '/about/ ProfilePage.mainEntity references #person with @type, name and url (Google needs the name)', aboutRef ? JSON.stringify(aboutRef.node) : 'no such reference on /about/');
 
+  // Breadcrumbs: every case study and blog post carries a BreadcrumbList that starts at Home, has sequential positions and
+  // ends at the page's own canonical URL. Every case study also shows a GitHub code link in its header (first screen).
+  const crumbBad = [];
+  const crumbPages = pages.filter((p) => /^\/projects\/[^/]+\/$/.test(p.url) || /^\/blog\/[^/]+\/$/.test(p.url));
+  for (const p of crumbPages) {
+    const lists = [];
+    for (const j of models[p.url].jsonld) {
+      let data;
+      try { data = JSON.parse(j); } catch { continue; }
+      for (const n of (Array.isArray(data['@graph']) ? data['@graph'] : [data])) if (n['@type'] === 'BreadcrumbList') lists.push(n);
+    }
+    if (lists.length !== 1) { crumbBad.push(`${p.url}: ${lists.length} BreadcrumbList nodes`); continue; }
+    const items = lists[0].itemListElement || [];
+    const seq = items.every((it, i) => it.position === i + 1 && it.name && it.item);
+    if (!seq) crumbBad.push(`${p.url}: positions not sequential or an item lacks name/item`);
+    if (items[0]?.item !== 'https://sayedasif.com/') crumbBad.push(`${p.url}: first crumb is not Home`);
+    if (items[items.length - 1]?.item !== 'https://sayedasif.com' + p.url) crumbBad.push(`${p.url}: last crumb ${items[items.length - 1]?.item} is not the page`);
+  }
+  r.expect(crumbPages.length >= 7 && crumbBad.length === 0, `BreadcrumbList on all ${crumbPages.length} case study and blog post pages: starts at Home, sequential, ends at the page`, crumbBad.slice(0, 4).join(' | ') || `${crumbPages.length} pages`);
+
+  const headerLinkBad = [];
+  for (const p of pages.filter((q) => /^\/projects\/[^/]+\/$/.test(q.url))) {
+    const src = html[p.url] || '';
+    const firstChapter = src.indexOf('class="container cs-layout"');
+    const header = src.slice(src.indexOf('<main'), firstChapter > 0 ? firstChapter : undefined);
+    if (!/href="https:\/\/github\.com\/Open83\/[^"]+"/.test(header)) headerLinkBad.push(p.url);
+  }
+  r.expect(headerLinkBad.length === 0, 'every case study links to its GitHub repository above the first chapter', headerLinkBad.join(', ') || 'all 4');
+
   // ------------------------------------------------------------ external hosts (informational + hard 404s)
   if (!ctx.args.skipNetwork) {
     const failures = [];

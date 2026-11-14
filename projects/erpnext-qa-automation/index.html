@@ -94,13 +94,16 @@
         "headline": "ERPNext QA Automation Case Study",
         "description": "Independent QA automation portfolio project demonstrating Playwright UI testing across selected ERPNext workflows using Page Object Model architecture and GitHub Actions CI.",
         "author": {
-            "@type": "Person",
-            "name": "Sayed Asif",
-            "url": "https://sayedasif.com/"
+          "@type": "Person",
+          "@id": "https://sayedasif.com/#person",
+          "name": "Sayed Asif",
+          "url": "https://sayedasif.com/"
         },
         "publisher": {
-            "@type": "Person",
-            "name": "Sayed Asif"
+          "@type": "Person",
+          "@id": "https://sayedasif.com/#person",
+          "name": "Sayed Asif",
+          "url": "https://sayedasif.com/"
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
@@ -114,6 +117,34 @@
             "GitHub Actions",
             "UI Testing",
             "Software Testing"
+        ]
+    }
+    </script>
+
+    <!-- Structured Data: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sayedasif.com/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "QA Automation Case Studies",
+                "item": "https://sayedasif.com/proof-of-work/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "ERPNext QA Automation & Engineering",
+                "item": "https://sayedasif.com/projects/erpnext-qa-automation/"
+            }
         ]
     }
     </script>
@@ -186,7 +217,7 @@
                 <nav class="project-breadcrumb" aria-label="Breadcrumb">
                     <a href="/proof-of-work/" class="back-link">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i>
-                        Back to Proof of Work
+                        Back to QA Automation Case Studies
                     </a>
                 </nav>
 
@@ -196,8 +227,19 @@
                         <h1>ERPNext QA Automation & Engineering</h1>
                         <p class="cs-lede">
                             Independent QA automation portfolio project demonstrating Playwright-based UI testing
-                            across selected ERPNext workflows using Page Object Model architecture and GitHub Actions CI.
+                            across three ERPNext workflows (Material Request, Quotation and Sales Order) using Page Object
+                            Model architecture and GitHub Actions CI.
                         </p>
+                        <div class="hero-actions">
+                            <a href="https://github.com/Open83/ERPNext-QA-Automation" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i>
+                                View Source Code
+                            </a>
+                            <a href="https://github.com/Open83/ERPNext-QA-Automation/actions" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                <i class="ic" aria-hidden="true"><svg focusable="false" width="0.75em" height="1em"><use href="/assets/icons.svg#play"/></svg></i>
+                                CI Run History
+                            </a>
+                        </div>
                     </div>
 
                     <aside class="cs-facts" aria-label="Project facts">
@@ -274,6 +316,7 @@
                     <li><a href="#architecture"><span>05</span> Architecture</a></li>
                     <li><a href="#investigation"><span>06</span> Investigation</a></li>
                     <li><a href="#evidence"><span>07</span> Evidence</a></li>
+                    <li><a href="#related"><span>08</span> Related</a></li>
                 </ol>
             </nav>
 
@@ -588,6 +631,23 @@
                     </ul>
                 </section>
 
+                <!-- 08. RELATED -->
+                <section class="chapter" id="related">
+                    <header class="section-head">
+                        <p class="kicker"><span class="kicker-num">08</span> Related</p>
+                        <h2 class="section-title">Related case studies and articles</h2>
+                    </header>
+                    <div class="chapter-body">
+                        <p>The other case studies in this set, from API testing to payment gateway testing.</p>
+                        <ul>
+                            <li><a href="/projects/restful-booker-api-automation/">RESTful Booker API Automation</a>: 47 Playwright and TypeScript API tests, built on an API client layer.</li>
+                            <li><a href="/projects/automation-exercise/">Automation Exercise</a>: 26 test definitions (16 API, 10 UI) with Playwright, the Page Object Model and GitHub Actions.</li>
+                            <li><a href="/projects/razorpay-payment-gateway-qa-automation/">Razorpay Payment Gateway QA &amp; Automation</a>: Playwright tests for signatures, webhooks and order state, with two defects found in my own demo app.</li>
+                            <li><a href="/proof-of-work/">QA automation case studies</a>: all four projects side by side, with the counting method and the last recorded CI results.</li>
+                        </ul>
+                    </div>
+                </section>
+
             </div>
         </div>
 
@@ -609,7 +669,7 @@
                     </a>
                     <a href="/proof-of-work/" class="btn btn-quiet">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i>
-                        Back to Proof of Work
+                        Back to QA Automation Case Studies
                     </a>
                 </div>
             </div>

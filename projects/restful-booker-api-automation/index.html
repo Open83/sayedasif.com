@@ -40,9 +40,42 @@
         "@type": "TechArticle",
         "headline": "RESTful Booker API Automation Framework",
         "description": "Independent project: Playwright and TypeScript API tests for the public RESTful Booker practice API, covering authentication, CRUD operations, negative cases and workflows, run in GitHub Actions.",
-        "author": {"@type": "Person", "name": "Sayed Asif", "url": "https://sayedasif.com/"},
+        "author": {
+          "@type": "Person",
+          "@id": "https://sayedasif.com/#person",
+          "name": "Sayed Asif",
+          "url": "https://sayedasif.com/"
+        },
         "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sayedasif.com/projects/restful-booker-api-automation/"},
         "keywords": ["API Testing", "Playwright", "TypeScript", "REST API", "CRUD Testing", "CI/CD", "GitHub Actions"]
+    }
+    </script>
+
+    <!-- Structured Data: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://sayedasif.com/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "QA Automation Case Studies",
+                "item": "https://sayedasif.com/proof-of-work/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "RESTful Booker API Automation",
+                "item": "https://sayedasif.com/projects/restful-booker-api-automation/"
+            }
+        ]
     }
     </script>
 
@@ -112,7 +145,7 @@
                 <nav class="project-breadcrumb" aria-label="Breadcrumb">
                     <a href="/proof-of-work/" class="back-link">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i>
-                        Back to Proof of Work
+                        Back to QA Automation Case Studies
                     </a>
                 </nav>
 
@@ -159,7 +192,7 @@
                             <strong>47</strong>
                             <span>Automated Tests</span>
                         </div>
-                        <div class="result-label">Last CI run: <a href="https://github.com/Open83/restful-booker-api-automation/actions/runs/39747765779" target="_blank" rel="noopener noreferrer">22 Oct 2026, commit 1e7f137</a>, passed with 0 failed. My reading of the job log is that 47 passed and no test was retried; job logs need a GitHub sign-in, so you cannot check that part. CI allows 1 retry. That commit only added a manual workflow trigger, so the test code is the same as at a385240, the commit the code excerpts on this page are taken from. This is a historical result, not a current execution status.</div>
+                        <div class="result-label">Last CI run: <a href="https://github.com/Open83/restful-booker-api-automation/actions/runs/39747765779" target="_blank" rel="noopener noreferrer">22 Oct 2026, commit 1e7f137</a>, passed with 0 failed. This is a historical result, not a current execution status. <a href="#limitations">How to read this result</a>.</div>
                     </aside>
                 </div>
 
@@ -244,6 +277,8 @@
                     <li><a href="#negative-testing"><span>08</span> Negative tests</a></li>
                     <li><a href="#demonstrates"><span>09</span> Skills</a></li>
                     <li><a href="#evidence"><span>10</span> Evidence</a></li>
+                    <li><a href="#limitations"><span>11</span> Limitations</a></li>
+                    <li><a href="#related"><span>12</span> Related</a></li>
                 </ol>
             </nav>
 
@@ -533,7 +568,7 @@ playwright.config.ts
                                 input this practice API accepts: zero and negative prices, an invalid date, a checkout before the check-in,
                                 special characters in the login and a 1,000-character name. Three of those six use
                                 <code>expect(response.ok).toBeTruthy()</code> without calling <code>ok()</code>, so the assertion cannot fail.
-                                The <a href="/blog/api-testing-best-practices/">article</a> explains what I would change.
+                                The <a href="/blog/api-testing-best-practices/">API testing lessons article</a> explains what I would change.
                             </p>
                         </div>
                     </div>
@@ -601,6 +636,37 @@ playwright.config.ts
                     </ul>
                 </section>
 
+                <!-- 11. LIMITATIONS AND NOTES -->
+                <section class="chapter" id="limitations">
+                    <header class="section-head">
+                        <p class="kicker"><span class="kicker-num">11</span> Limitations</p>
+                        <h2 class="section-title">Limitations and notes</h2>
+                    </header>
+                    <div class="chapter-body">
+                        <p>
+                            <strong>How to read the 22 October 2026 CI result.</strong>
+                            My reading of the job log is that 47 passed and no test was retried; job logs need a GitHub sign-in, so you cannot check that part. CI allows 1 retry. That commit only added a manual workflow trigger, so the test code is the same as at a385240, the commit the code excerpts on this page are taken from. This is a historical result, not a current execution status.
+                        </p>
+                    </div>
+                </section>
+                <!-- 12. RELATED -->
+                <section class="chapter" id="related">
+                    <header class="section-head">
+                        <p class="kicker"><span class="kicker-num">12</span> Related</p>
+                        <h2 class="section-title">Related case studies and articles</h2>
+                    </header>
+                    <div class="chapter-body">
+                        <p>The article behind this project, and the other case studies in this set.</p>
+                        <ul>
+                            <li><a href="/blog/api-testing-best-practices/">API Testing Lessons from a Playwright and TypeScript Suite</a>: what this 47-test suite taught me about assertions, test isolation, negative tests and CI, and what it does not cover.</li>
+                            <li><a href="/projects/automation-exercise/">Automation Exercise</a>: 26 test definitions (16 API, 10 UI) with Playwright, the Page Object Model and GitHub Actions.</li>
+                            <li><a href="/projects/razorpay-payment-gateway-qa-automation/">Razorpay Payment Gateway QA &amp; Automation</a>: Playwright tests for signatures, webhooks and order state, with two defects found in my own demo app.</li>
+                            <li><a href="/projects/erpnext-qa-automation/">ERPNext QA Automation &amp; Engineering</a>: 6 Playwright UI tests for three ERPNext workflows, using the Page Object Model.</li>
+                            <li><a href="/proof-of-work/">QA automation case studies</a>: all four projects side by side, with the counting method and the last recorded CI results.</li>
+                        </ul>
+                    </div>
+                </section>
+
             </div>
         </div>
 
@@ -627,7 +693,7 @@ playwright.config.ts
                     </a>
                     <a href="/proof-of-work/" class="btn btn-quiet">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i>
-                        Back to Proof of Work
+                        Back to QA Automation Case Studies
                     </a>
                 </div>
             </div>
