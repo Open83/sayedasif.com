@@ -121,6 +121,35 @@ async function run(ctx) {
   }
   r.expect(ldBad.length === 0, `${ldCount} JSON-LD blocks parse, have @context/@type, FAQ entries complete, every site URL in them is a real page`, ldBad.slice(0, 4).join(' | ') || `${ldCount} blocks`);
 
+  // single source of truth for the entity graph: the Person (#person) is defined once, on the homepage; every other
+  // page only references it by @id; a bare {"@id": X} reference must resolve to a node defined somewhere on the site
+  const PERSON_ID = 'https://sayedasif.com/#person';
+  const defined = new Map(); // @id -> [pages that define it (node has @type and more than @id)]
+  const idRefs = []; // [page, @id] for reference-only nodes
+  const profileFields = []; // Person nodes carrying profile fields outside the one definition
+  for (const p of pages) {
+    for (const j of models[p.url].jsonld) {
+      let data;
+      try { data = JSON.parse(j); } catch { continue; } // already reported above
+      const visit = (v) => {
+        if (Array.isArray(v)) return v.forEach(visit);
+        if (!v || typeof v !== 'object') return;
+        const keys = Object.keys(v);
+        if (v['@id'] && keys.length === 1) idRefs.push([p.url, v['@id']]);
+        else if (v['@id'] && v['@type']) (defined.get(v['@id']) || defined.set(v['@id'], []).get(v['@id'])).push(p.url);
+        const types = [].concat(v['@type'] || []);
+        if (types.includes('Person') && !(v['@id'] === PERSON_ID && p.url === '/') && ['jobTitle', 'knowsAbout', 'worksFor', 'sameAs'].some((k) => k in v)) profileFields.push(`${p.url}: Person node with ${['jobTitle', 'knowsAbout', 'worksFor', 'sameAs'].filter((k) => k in v).join('/')}`);
+        Object.values(v).forEach(visit);
+      };
+      visit(data);
+    }
+  }
+  const personDefs = defined.get(PERSON_ID) || [];
+  const dangling = idRefs.filter(([, id]) => !defined.has(id)).map(([u, id]) => `${u}: ${id}`);
+  r.expect(personDefs.length === 1 && personDefs[0] === '/', 'the #person Person is defined exactly once, on the homepage', `defined on: ${personDefs.join(', ') || 'nowhere'}`);
+  r.expect(profileFields.length === 0, 'no second Person definition: other pages carry no jobTitle/knowsAbout/worksFor/sameAs', profileFields.slice(0, 4).join(' | ') || 'none');
+  r.expect(dangling.length === 0 && idRefs.some(([u, id]) => u === '/about/' && id === PERSON_ID), 'every JSON-LD @id reference resolves, and /about/ references #person', dangling.join(' | ') || `${idRefs.length} references: ${idRefs.map(([u, id]) => `${u} -> ${id.replace('https://sayedasif.com', '')}`).join(', ')}`);
+
   // ------------------------------------------------------------ external hosts (informational + hard 404s)
   if (!ctx.args.skipNetwork) {
     const failures = [];
