@@ -152,7 +152,10 @@ function withActionsScript(text, rel) {
 
 // Shared <head> assets, written directly before the global-nav.css link on every page:
 // colour-scheme hint, font preloads (the two faces used above the fold), the design system and the
-// theme script. theme.js is NOT deferred: it applies a stored light/dark choice before the first paint.
+// theme script and the Google Analytics loader. theme.js is NOT deferred: it applies a stored light/dark choice
+// before the first paint. analytics.js is async and only acts on the live hostnames (see that file); the GA4
+// Measurement ID lives only here, in data-ga4.
+const GA4_ID = 'G-BB81P8QC1J';
 const NAV_CSS = '<link rel="stylesheet" href="/assets/css/global-nav.css">';
 const HEAD_ASSETS = [
   '<meta name="color-scheme" content="light dark">',
@@ -162,6 +165,7 @@ const HEAD_ASSETS = [
   '<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>',
   '<link rel="stylesheet" href="/assets/css/site.css">',
   '<script src="/assets/js/theme.js"></script>',
+  `<script src="/assets/js/analytics.js" data-ga4="${GA4_ID}" async></script>`,
 ];
 
 function withHeadAssets(text, rel) {
