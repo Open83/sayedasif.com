@@ -1,7 +1,7 @@
 'use strict';
 /*
  * 4. Homepage structure: the six intended sections, one stat bar, no duplicated counters.
- * 7. Project order on the homepage and on Proof of Work.
+ * 7. Project order on the homepage (three featured projects, ERPNext is on Proof of Work only) and on Proof of Work (all four).
  * 8. Every project card and case-study header uses a different image (hash comparison).
  */
 const fs = require('fs');
@@ -48,14 +48,13 @@ async function run(ctx) {
   out.push(r4.finish());
 
   // ------------------------------------------------------------------ 7
-  const r7 = result(7, 'Project order: Razorpay, WooCommerce, RESTful Booker, ERPNext, Automation Exercise');
+  const r7 = result(7, 'Project order: Razorpay, WooCommerce, RESTful Booker, ERPNext, Automation Exercise (the homepage features the projects in homepageProjectOrder)');
   const order = async (url, sel) => { await page.goto(baseUrl + url, { waitUntil: 'load' }); return page.$$eval(sel, (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim())); };
-  const match = (titles) => ex.projectOrder.map((p) => titles.findIndex((t) => t.includes(p)));
   const homeTitles = await order('/', '#projects .featured-card h3');
   const powTitles = await order('/proof-of-work/', '.project-grid .project-title');
-  for (const [label, titles] of [['homepage', homeTitles], ['Proof of Work', powTitles]]) {
-    const idx = match(titles);
-    r7.expect(titles.length === 5 && idx.join() === '0,1,2,3,4', `${label} order`, titles.join(' > '));
+  for (const [label, titles, want] of [['homepage', homeTitles, ex.homepageProjectOrder], ['Proof of Work', powTitles, ex.projectOrder]]) {
+    const idx = want.map((p) => titles.findIndex((t) => t.includes(p)));
+    r7.expect(titles.length === want.length && idx.join() === want.map((_, i) => i).join(), `${label} order`, titles.join(' > '));
   }
   out.push(r7.finish());
 
@@ -72,11 +71,12 @@ async function run(ctx) {
     for (const c of await page.evaluate(grab('.project-cover'))) placements.push({ where: 'case-study header', ...c, title: p.name });
   }
   const withHash = placements.map((p) => ({ ...p, hash: p.svg ? sha1(p.svg) : null }));
-  r8.expect(withHash.length === 15 && withHash.every((p) => p.svg), '15 placements, each an inline SVG cover (5 home + 5 Proof of Work + 5 case studies)', `${withHash.length} found`);
+  const homeN = ex.homepageProjectOrder.length, powN = ex.projectOrder.length;
+  r8.expect(withHash.length === homeN + 2 * powN && withHash.every((p) => p.svg), `${homeN + 2 * powN} placements, each an inline SVG cover (${homeN} home + ${powN} Proof of Work + ${powN} case studies)`, `${withHash.length} found`);
   r8.expect(withHash.every((p) => p.imgs.length === 0), 'no raster <img> inside any project card or header', withHash.filter((p) => p.imgs.length).map((p) => p.where + ': ' + p.imgs).join(', ') || 'none');
-  for (const where of ['home card', 'proof-of-work card']) {
+  for (const [where, n] of [['home card', homeN], ['proof-of-work card', powN]]) {
     const hs = withHash.filter((p) => p.where === where).map((p) => p.hash);
-    r8.expect(hs.length === 5 && new Set(hs).size === 5, `${where}s: 5 different images`, hs.join(', '));
+    r8.expect(hs.length === n && new Set(hs).size === n, `${where}s: ${n} different images`, hs.join(', '));
   }
   const byProject = {};
   for (const p of withHash) (byProject[p.slug] ||= new Set()).add(p.hash);

@@ -49,6 +49,7 @@
     "statNumbers": ["1+", "6", "5", "136"]
   },
   "projectOrder": ["Razorpay", "WooCommerce", "RESTful Booker", "ERPNext", "Automation Exercise"],
+  "homepageProjectOrder": ["Razorpay", "WooCommerce", "RESTful Booker", "Automation Exercise"],
 
   "projects": {
     "razorpay": { "name": "Razorpay Payment Gateway QA & Automation", "page": "/projects/razorpay-payment-gateway-qa-automation/", "total": 37, "ci": 34, "live": 3 },

@@ -75,11 +75,10 @@ async function run(ctx) {
   const statements = [
     { url: '/', re: /(\d+) test definitions · (\d+) run in CI/, want: [D.razorpay.total, D.razorpay.ci], label: 'home: Razorpay card' },
     { url: '/', re: /RESTful Booker TypeScript API Automation[\s\S]*?(\d+) test definitions/, want: [D['restful-booker'].total], label: 'home: RESTful Booker card' },
-    { url: '/', re: /(\d+) test definitions · (\d+) UI, (\d+) auth setup/, want: [D.erpnext.total, D.erpnext.ui, D.erpnext.setup], label: 'home: ERPNext card' },
+    { url: '/', re: /A fifth project, ERPNext QA Automation \((\d+) test definitions\)/, want: [D.erpnext.total], label: 'home: ERPNext note (no longer a card)' },
     { url: '/', re: /(\d+) test definitions · (\d+) API, (\d+) UI/, want: [D['automation-exercise'].total, D['automation-exercise'].api, D['automation-exercise'].ui], label: 'home: Automation Exercise card' },
     { url: '/', re: /(\d+) test definitions · (\d+) scenarios \+ (\d+) smoke/, want: [D.woocommerce.total, D.woocommerce.scenarios, D.woocommerce.smoke], label: 'home: WooCommerce card' },
     { url: '/', re: /(\d+)\s+Test Definitions in (\d+) Public Projects/i, want: [ex.totalAcrossProjects, Object.keys(ex.projects).length], label: 'home: stat bar total and project count' },
-    { url: '/', re: /(\d+) counts unique test definitions in the five public repositories/i, want: [ex.totalAcrossProjects], label: 'home: stat note (total, five repositories)' },
     { url: '/proof-of-work/', re: /(\d+)\s+Test Definitions in (\d+) Public Projects/i, want: [ex.totalAcrossProjects, Object.keys(ex.projects).length], label: 'proof of work: ledger total and project count' },
     { url: ex.projects.woocommerce.page, re: /(\d+) Test Definitions: (\d+) Scenarios \+ (\d+) Smoke/, want: [D.woocommerce.total, D.woocommerce.scenarios, D.woocommerce.smoke], label: 'WooCommerce case study: snapshot' },
     { url: ex.projects.woocommerce.page, re: /(\d+) of the (\d+) Scenarios Have a Fault Run/, want: [ex.woocommerceCi.faultScenarios, D.woocommerce.scenarios], label: 'WooCommerce case study: fault-run scope' },

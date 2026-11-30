@@ -25,7 +25,7 @@
     src: url("/assets/fonts/source-serif-4-latin-wght.woff2") format("woff2");
     font-weight: 200 900;
     font-style: normal;
-    font-display: swap;
+    font-display: fallback;
 }
 
 @font-face {
@@ -33,7 +33,7 @@
     src: url("/assets/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2");
     font-weight: 100 700;
     font-style: normal;
-    font-display: swap;
+    font-display: fallback;
 }
 
 @font-face {

@@ -48,7 +48,7 @@ shell before node sees it. Use `MSYS_NO_PATHCONV=1` or leave out the leading sla
 | 4 | Homepage has the six sections, one stat bar, no duplicate counters | rendered DOM |
 | 5 | The availability message and the notice-period answer are identical everywhere; other availability wording is flagged | text comparison |
 | 6 | Exactly one confidentiality disclaimer (footer) | rendered text |
-| 7 | Project order is Razorpay, WooCommerce, RESTful Booker, ERPNext, Automation Exercise on the homepage and on Proof of Work | rendered DOM |
+| 7 | Project order is Razorpay, WooCommerce, RESTful Booker, ERPNext, Automation Exercise on Proof of Work; the homepage features the projects listed in `homepageProjectOrder` (no ERPNext), in the same order | rendered DOM |
 | 8 | Every project card and case-study header uses a different image | hashes of each cover's inline SVG and of the social images |
 | 9 | Test counts on the site equal the counts in the five public repositories (136 in total, WooCommerce 20 = 19 + 1 smoke); the WooCommerce CI run IDs and the 120 executions are cited on the case study and the Evidence Library; the coverage matrix totals 37 (34 + 3) | counted again from the spec files at the commits the site cites |
 | 10 | Code excerpts are byte-identical to the repository files they link to; every GitHub link answers 200 | re-derived from the cited commits |

@@ -8,7 +8,7 @@
 
     <meta
         name="description"
-        content="Part-time freelance software testing and QA automation: manual, API, Playwright and payment workflow testing, with scope agreed before any work begins."
+        content="Freelance software testing and QA automation: manual, API, Playwright and payment workflow testing, with scope agreed before work begins."
     >
 
     <meta name="author" content="Sayed Asif">
@@ -170,8 +170,6 @@
         }
 
         .svc-scope {
-            margin-top: var(--space-3);
-            padding-left: calc(8px + 0.7em);
             font-size: var(--text-sm);
             line-height: 1.55;
             color: var(--color-text-muted);
@@ -516,6 +514,44 @@
             border-top: 1px solid var(--color-border);
         }
 
+        .pilot-terms {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--space-5) var(--space-9);
+            margin-bottom: var(--space-7);
+            padding-block: var(--space-5);
+            border-top: 1px solid var(--color-heading);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .pilot-terms dt {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        .pilot-terms dd {
+            margin-top: var(--space-1);
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--color-heading);
+        }
+
+        .pilot-terms small {
+            display: block;
+            margin-top: var(--space-1);
+            font-family: var(--font-sans);
+            font-size: var(--text-sm);
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--color-text-muted);
+        }
+
         .compare {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -656,7 +692,23 @@
         }
 
         .compare-ledger {
+            grid-template-columns: 1fr;
             gap: var(--space-6) var(--space-7);
+        }
+
+        .faq-list {
+            border-top: 1px solid var(--color-heading);
+        }
+
+        .faq-item summary {
+            font-size: var(--text-md);
+        }
+
+        .faq-item p {
+            max-width: 62ch;
+            padding-bottom: var(--space-5);
+            line-height: 1.7;
+            color: var(--color-text);
         }
 
         .compare-ledger .compare-col {
@@ -671,6 +723,11 @@
 
         .enquiry {
             background: var(--color-surface-soft);
+        }
+
+        .enquiry .svc-status {
+            max-width: 60ch;
+            margin-top: var(--space-5);
         }
 
         .enquiry .section-title {
@@ -842,7 +899,8 @@
         }
 
         @media (max-width: 768px) {
-            .compare {
+            .compare,
+            .pilot-terms {
                 grid-template-columns: 1fr;
             }
 
@@ -985,7 +1043,6 @@
 
                 <div class="svc-brief panel">
 
-                    <p class="svc-status">Currently employed. Open to strong full-time QA Engineer offers and available for freelance QA projects on a part-time basis.</p>
                     <p class="svc-scope">Scope, access and deliverables are agreed before any work begins.</p>
 
                     <nav class="svc-index" aria-labelledby="svc-index-label">
@@ -1330,6 +1387,17 @@
                     </p>
                 </header>
 
+                <dl class="pilot-terms">
+                    <div>
+                        <dt>Starting price</dt>
+                        <dd>Pilot from &#8377;15,000<small>A fixed price for one pilot: one feature, one API area or one user journey.</small></dd>
+                    </div>
+                    <div>
+                        <dt>Reply time</dt>
+                        <dd>Typical reply within 2 working days (IST)</dd>
+                    </div>
+                </dl>
+
                 <div class="compare">
 
                     <div class="compare-col">
@@ -1346,7 +1414,7 @@
                         <h3>How to ask for one</h3>
                         <ul>
                             <li>Use the form below and describe the application and the area you are worried about</li>
-                            <li>I do not publish a rate card. A quote follows the scope discussion</li>
+                            <li>Larger or ongoing work is quoted after the scope discussion.</li>
                             <li>Nothing starts until the scope, access and deliverables are agreed</li>
                             <li>Work from my current employer is never part of an engagement</li>
                         </ul>
@@ -1463,7 +1531,7 @@
 
 
         <!-- =====================================================
-             6. EXPECTATIONS: what I need / what I will not promise
+             6. EXPECTATIONS: what I need from you
         ====================================================== -->
 
         <section class="section-padding expect-section" aria-labelledby="expect-heading">
@@ -1486,20 +1554,51 @@
                         </ul>
                     </div>
 
-                    <div class="compare-col compare-not">
-                        <h3>What I will not promise</h3>
-                        <ul>
-                            <li>A bug-free release. Testing reduces risk; it cannot prove defects are absent</li>
-                            <li>A fixed number of defects found</li>
-                            <li>Turnaround times before the scope is known</li>
-                            <li>Coverage of anything outside the agreed scope</li>
-                        </ul>
-                    </div>
-
                 </div>
 
             </div>
         </section>
+
+
+        <!-- =====================================================
+             6b. COMMON QUESTIONS: what I will not promise, as questions
+        ====================================================== -->
+
+        <section id="faq" class="section-padding expect-section" aria-labelledby="faq-heading">
+            <div class="container expect-layout">
+
+                <header class="section-head expect-head">
+                    <p class="kicker"><span class="kicker-num">06</span> Questions</p>
+                    <h2 id="faq-heading" class="section-title">Common Questions</h2>
+                </header>
+
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Can you promise a bug-free release?</summary>
+                        <p>No. Testing reduces risk; it cannot prove defects are absent.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How many defects will you find?</summary>
+                        <p>I do not promise a fixed number of defects found.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How long will the work take?</summary>
+                        <p>I do not give turnaround times before the scope is known. The timeline is agreed together with the scope. The reply time in the pilot section is how long my first answer to your enquiry takes, not a delivery time.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What if something I need is outside the agreed scope?</summary>
+                        <p>I do not promise coverage of anything outside the agreed scope. If something falls outside it, we discuss it first. It is not added silently.</p>
+                    </details>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             TESTIMONIALS: reserved spot. Real LinkedIn recommendations go
+             here once supplied. Nothing is rendered until then.
+        ====================================================== -->
 
 
         <!-- =====================================================
@@ -1510,12 +1609,13 @@
             <div class="container">
 
                 <header class="section-head">
-                    <p class="kicker"><span class="kicker-num">06</span> Enquiry</p>
+                    <p class="kicker"><span class="kicker-num">07</span> Enquiry</p>
                     <h2 id="contact-heading" class="section-title">Let&rsquo;s Discuss What Needs Testing</h2>
                     <p class="section-intro">
                         Tell me what you are building and what worries you about it. I will reply
                         to talk through scope before anything is agreed.
                     </p>
+                    <p class="svc-status">Currently employed. Open to strong full-time QA Engineer offers and available for freelance QA projects on a part-time basis.</p>
                 </header>
 
                 <div class="enquiry-layout contact-wrapper">

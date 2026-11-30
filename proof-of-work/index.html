@@ -647,7 +647,7 @@
 
                 </div>
 
-                <div class="ledger-note">
+                <div class="ledger-note" id="counting-method">
                     <p class="kicker">Counting method</p>
                     <p>
                         136 counts unique test definitions, counted from each repository’s test files at the commit shown here and cited on its project page (the same list <code>playwright test --list</code> prints): Automation Exercise 26 (<code>789d413</code>), ERPNext 6 (<code>8990014</code>), RESTful Booker 47 (<code>a385240</code>), Razorpay 37 (<code>da9e7a2</code>), WooCommerce 20 (<code>83db4c1</code>). It is not a coverage measure, not a count of executions and says nothing about whether those tests pass. ERPNext’s 6 includes 1 authentication setup test, 3 of Razorpay’s 37 are live-mode tests run separately (34 run in CI), and WooCommerce’s 20 is 19 scenarios plus 1 smoke test. CI results are historical. The last runs were 29 August (Automation Exercise), 14 September (Razorpay), 22 October 2026 (RESTful Booker, whose latest commit only added a manual workflow trigger) and 1 December 2026 (WooCommerce, on commit <code>67abc28</code>, a documentation-only commit after the counted one), and all four passed. ERPNext’s last green run was 4 September; its latest run, on 22 October 2026, failed because the hosted test instance it needs is gone (by my reading of the job log). I checked the four older run lists on 22 October 2026 and the WooCommerce run list on 1 December 2026. CI is configured with retries in the four older projects; the WooCommerce suite runs with retries 0.
