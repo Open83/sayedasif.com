@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Playwright Tests That Pass Without Checking | Sayed Asif</title>
+
+    <meta
+        name="description"
+        content="Four ways my Playwright tests went green without checking anything, from public repos, and a method to audit your own suite for tests that cannot fail."
+    >
+
+    <meta name="author" content="Sayed Asif">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="canonical" href="https://sayedasif.com/blog/playwright-tests-that-cannot-fail/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Playwright Tests That Pass Without Checking | Sayed Asif">
+    <meta property="og:description" content="A matcher with no parentheses, assertions inside an if, rejection-only tests and a catch that presses Enter: four cases from my public repos, then a method and checklist for auditing a suite.">
+    <meta property="og:url" content="https://sayedasif.com/blog/playwright-tests-that-cannot-fail/">
+    <meta property="og:image" content="https://sayedasif.com/image/og-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Sayed Asif, Software QA Engineer: Playwright, API Testing, Payment Testing">
+    <meta property="og:site_name" content="Sayed Asif">
+    <meta property="article:published_time" content="2026-11-30">
+    <meta property="article:modified_time" content="2026-11-30">
+    <meta property="article:author" content="Sayed Asif">
+    <meta property="article:section" content="Test Automation">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Playwright Tests That Pass Without Checking | Sayed Asif">
+    <meta name="twitter:description" content="Four ways my Playwright tests passed without checking anything, and how to audit a suite for tests that cannot fail.">
+    <meta name="twitter:image" content="https://sayedasif.com/image/og-share.jpg">
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://sayedasif.com/blog/playwright-tests-that-cannot-fail/"
+                },
+                "headline": "Green Doesn't Mean Tested: 4 Ways My Playwright Tests Passed Without Checking Anything",
+                "description": "Four ways my Playwright tests went green without checking anything, from public repos, and a method to audit your own suite for tests that cannot fail.",
+                "image": "https://sayedasif.com/image/og-share.jpg",
+                "author": {
+                  "@type": "Person",
+                  "@id": "https://sayedasif.com/#person",
+                  "name": "Sayed Asif",
+                  "url": "https://sayedasif.com/"
+                },
+                "publisher": {
+                  "@type": "Person",
+                  "@id": "https://sayedasif.com/#person",
+                  "name": "Sayed Asif",
+                  "url": "https://sayedasif.com/"
+                },
+                "datePublished": "2026-11-30",
+                "dateModified": "2026-11-30",
+                "articleSection": "Test Automation",
+                "keywords": [
+                    "Playwright",
+                    "test automation",
+                    "tests that cannot fail",
+                    "test audit",
+                    "false positive tests",
+                    "API testing"
+                ]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sayedasif.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sayedasif.com/blog/" },
+                    { "@type": "ListItem", "position": 3, "name": "Tests That Cannot Fail", "item": "https://sayedasif.com/blog/playwright-tests-that-cannot-fail/" }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- Global header/footer styles (single source of truth) -->
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F8F8F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="/assets/fonts/source-serif-4-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/analytics.js" data-ga4="G-BB81P8QC1J" async></script>
+    <link rel="stylesheet" href="/assets/css/global-nav.css">
+    <style>
+
+        /* =========================================================
+           ARTICLE TEMPLATE: page layout only. Shared, unchanged, by
+           every article in /blog/ (keep the copies identical).
+           Tokens, type, .prose, .code-block, .table-wrap, .callout,
+           .status and .breadcrumb live in /assets/css/site.css.
+           Tokens only, no colour values.
+        ========================================================= */
+
+
+        /* =========================================================
+           1. ARTICLE HEADER: back link, topic, serif title, mono meta
+        ========================================================= */
+
+        .article-hero {
+            padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 3vw, 3.5rem));
+        }
+
+        .article-hero .breadcrumb {
+            margin-bottom: var(--space-6);
+        }
+
+        .article-head {
+            max-width: 52rem;
+            padding-bottom: var(--space-6);
+            border-bottom: 1px solid var(--color-heading);
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: var(--space-4);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            text-transform: uppercase;
+            color: var(--color-link);
+        }
+
+        .article-title {
+            font-size: clamp(2.125rem, 1.45rem + 2.6vw, 3.5rem);
+            line-height: 1.06;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-5);
+            margin-top: var(--space-5);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-text-muted);
+        }
+
+        .article-meta > * {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.5em;
+        }
+
+        .article-meta .ic {
+            align-self: center;
+            font-size: var(--text-xs);
+        }
+
+        .article-meta a {
+            font-weight: 500;
+        }
+
+
+        /* =========================================================
+           2. READING LAYOUT: a ~68ch prose column; the contents list
+              is an inline block on small screens and a sticky
+              margin column from 1100px.
+        ========================================================= */
+
+        .article-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 44rem);
+            gap: 0 var(--space-9);
+            padding-top: var(--space-2);
+            padding-bottom: var(--section-y);
+        }
+
+        .article-shell > * {
+            min-width: 0;
+        }
+
+        .article-body {
+            font-size: var(--text-md);
+        }
+
+        .article-body .article-lede {
+            font-size: var(--text-lg);
+            line-height: 1.65;
+            color: var(--color-heading);
+        }
+
+        .article-body h2 {
+            scroll-margin-top: calc(var(--header-h) + var(--space-5));
+            margin-top: 2.4em;
+            line-height: 1.15;
+        }
+
+        .article-body h3 {
+            margin-top: 2em;
+        }
+
+        .article-body a:not(.btn) {
+            font-weight: 500;
+        }
+
+        .article-body strong {
+            color: var(--color-heading);
+        }
+
+        /* code panels: dark in both themes, scroll inside */
+        .article-body pre.code-block {
+            margin-top: 1.6em;
+        }
+
+        .article-body > pre.code-block + .code-caption {
+            margin-top: var(--space-2);
+        }
+
+        .code-caption {
+            font-size: var(--text-sm);
+            line-height: 1.55;
+            color: var(--color-text-muted);
+        }
+
+        .article-body > pre.code-block + .code-caption + * {
+            margin-top: 1.6em;
+        }
+
+        /* tables */
+        .article-body .table-wrap {
+            margin-top: 1.6em;
+        }
+
+        .article-body .table-wrap table {
+            min-width: 40rem;
+        }
+
+        .article-body .table-wrap td .status {
+            white-space: normal;
+            align-items: baseline;
+        }
+
+        .article-body .table-wrap caption {
+            font-size: var(--text-sm);
+        }
+
+        .article-body .callout {
+            margin-top: 1.6em;
+            font-size: var(--text-base);
+        }
+
+        .article-body .callout + * {
+            margin-top: 1.6em;
+        }
+
+        /* contents */
+        .toc {
+            margin-bottom: var(--space-7);
+            padding-block: var(--space-5);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .toc h2 {
+            margin-bottom: var(--space-3);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            line-height: 1.4;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc;
+            border-left: 1px solid var(--color-border);
+        }
+
+        .toc li {
+            counter-increment: toc;
+        }
+
+        .toc a {
+            display: flex;
+            gap: 0.75em;
+            min-height: 44px;
+            align-items: center;
+            margin-left: -1px;
+            padding: var(--space-1) 0 var(--space-1) var(--space-4);
+            border-left: 2px solid transparent;
+            font-size: var(--text-sm);
+            line-height: 1.4;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .toc-numbered a::before {
+            content: counter(toc, decimal-leading-zero);
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+        }
+
+        .toc a:hover {
+            border-left-color: var(--color-brand);
+            color: var(--color-link);
+        }
+
+        @media (min-width: 1100px) {
+            .article-shell {
+                grid-template-columns: minmax(0, 44rem) minmax(15rem, 19rem);
+                justify-content: space-between;
+                padding-top: var(--space-7);
+            }
+            .article-shell > * {
+                grid-column: 1;
+            }
+            .article-shell > .toc {
+                grid-column: 2;
+                grid-row: 1;
+                position: sticky;
+                top: calc(var(--header-h) + var(--space-6));
+                align-self: start;
+                max-height: calc(100vh - var(--header-h) - var(--space-8));
+                overflow-y: auto;
+                margin: 0;
+                padding: 0 var(--space-8) 0 0;
+                border: 0;
+            }
+            .article-shell > .article-body {
+                grid-row: 1;
+            }
+            .toc a {
+                min-height: 36px;
+            }
+        }
+
+
+        /* =========================================================
+           3. AFTER THE ARTICLE: related as a ruled list, a quiet
+              CTA, the way back
+        ========================================================= */
+
+        .related {
+            margin-top: var(--space-9);
+        }
+
+        .related h2 {
+            margin-bottom: var(--space-4);
+            font-size: var(--text-2xl);
+        }
+
+        .related-list {
+            list-style: none;
+            border-top: 1px solid var(--color-heading);
+        }
+
+        .related-card {
+            display: grid;
+            grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+            gap: var(--space-1) var(--space-5);
+            align-items: baseline;
+            padding-block: var(--space-4);
+            border-bottom: 1px solid var(--color-border);
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .related-card > span:first-child {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        .related-card strong {
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--color-heading);
+            transition: color var(--dur-fast) var(--ease);
+        }
+
+        .related-card::after {
+            content: "\2192";
+            font-family: var(--font-mono);
+            color: var(--color-link);
+            transition: transform var(--dur-fast) var(--ease);
+        }
+
+        .related-card:hover strong {
+            color: var(--color-link);
+        }
+
+        .related-card:hover::after {
+            transform: translateX(3px);
+        }
+
+        .article-cta {
+            margin-top: var(--space-8);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            background: var(--color-surface-soft);
+        }
+
+        .article-cta h2 {
+            font-size: var(--text-xl);
+        }
+
+        .article-cta p {
+            max-width: 58ch;
+            margin: var(--space-3) 0 var(--space-5);
+        }
+
+        .back-to-blog {
+            margin-top: var(--space-8);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .back-to-blog a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            min-height: 44px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-to-blog a:hover {
+            text-decoration: underline;
+        }
+
+        .back-to-blog .ic {
+            transition: transform var(--dur-fast) var(--ease);
+        }
+
+        .back-to-blog a:hover .ic {
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 560px) {
+            .related-card {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+            .related-card > span:first-child {
+                grid-column: 1 / -1;
+            }
+            .article-cta {
+                padding: var(--space-5);
+            }
+            .article-cta .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+    <nav aria-label="Main navigation">
+
+        <div class="container nav-inner">
+
+            <a href="/" class="logo" aria-label="SayedAsif home">Sayed<span>Asif</span></a>
+
+            <!-- The button comes BEFORE the links in the DOM so keyboard focus moves into the opened menu. -->
+            <button class="hamburger" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/proof-of-work/">Proof of Work</a>
+                <a href="/about/">About</a>
+                <a href="/services/">Services</a>
+                <a href="/blog/" class="active">Blog</a>
+                <a href="/resume/">Resume</a>
+                <a href="/contact/" class="nav-cta">Contact</a>
+            </div>
+
+            <!-- After the links so keyboard order matches the desktop layout. Hidden until /assets/js/theme.js runs (it cannot work without JavaScript). -->
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+
+        </div>
+
+    </nav>
+    </header>
+
+    <main id="main-content">
+
+        <header class="container article-hero">
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a> / <a href="/blog/">Blog</a> / Tests that cannot fail
+            </nav>
+
+            <div class="article-head">
+                <span class="article-category">Test Automation</span>
+                <h1 class="article-title">Green Doesn't Mean Tested: 4 Ways My Playwright Tests Passed Without Checking Anything</h1>
+
+                <div class="article-meta">
+                    <span><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#calendar"/></svg></i><time datetime="2026-11-30">November 30, 2026</time></span>
+                    <span><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#user"/></svg></i>By <a href="/about/">Sayed Asif</a></span>
+                    <span><i class="ic" aria-hidden="true"><svg focusable="false" width="1em" height="1em"><use href="/assets/icons.svg#clock"/></svg></i>12 min read</span>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="container article-shell">
+
+            <nav class="toc" aria-labelledby="toc-heading">
+                <h2 id="toc-heading">In this article</h2>
+                <ol class="toc-numbered">
+                    <li><a href="#why">Why a green run proves little</a></li>
+                    <li><a href="#case-1">Case 1: a matcher with no parentheses</a></li>
+                    <li><a href="#case-2">Case 2: assertions inside an if</a></li>
+                    <li><a href="#case-3">Case 3: tests that can only reject</a></li>
+                    <li><a href="#case-4">Case 4: a catch that presses Enter</a></li>
+                    <li><a href="#common">What the four cases have in common</a></li>
+                    <li><a href="#method">A method for auditing your own suite</a></li>
+                    <li><a href="#checklist">A checklist you can copy</a></li>
+                    <li><a href="#limits">What this does not show</a></li>
+                </ol>
+            </nav>
+
+            <article class="article-body prose">
+
+                <p class="article-lede">
+                    A green test run tells you that no assertion failed. It does not tell you that any assertion ran.
+                    I found that out about my own work. In three small public projects, four different mechanisms let
+                    tests pass without checking what their names claim. This article walks through each one, shows how
+                    I confirmed it, and turns the confirmation steps into a method you can run on your own suite.
+                </p>
+
+                <p>
+                    The code comes from my public repositories:
+                    <a href="https://github.com/Open83/restful-booker-api-automation/tree/a385240" target="_blank" rel="noopener noreferrer">RESTful Booker API automation<span class="sr-only"> (opens in a new tab)</span></a> at commit <code>a385240</code>,
+                    <a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/tree/da9e7a2" target="_blank" rel="noopener noreferrer">Razorpay payment gateway QA<span class="sr-only"> (opens in a new tab)</span></a> at <code>da9e7a2</code>
+                    and <a href="https://github.com/Open83/ERPNext-QA-Automation/tree/8990014" target="_blank" rel="noopener noreferrer">ERPNext QA automation<span class="sr-only"> (opens in a new tab)</span></a> at <code>8990014</code>.
+                    Every excerpt links to the exact lines at the commit it came from.
+                </p>
+
+                <div class="callout callout-warn">
+                    <p><strong>Read this first.</strong> I ran RESTful Booker and Razorpay on 30 November 2026 with Playwright 1.63.0 and retries off. Every change I made to prove a point was in a scratch copy, and I have not changed any of the public repositories. <strong>Case 4 was not run.</strong> The ERPNext instance the project used is offline, so that case comes from reading the code and the repository's own root-cause document.</p>
+                    <p>Four cases from three small projects show that each mechanism exists, not how common it is.</p>
+                </div>
+
+
+                <h2 id="why">1. Why a green run proves little</h2>
+
+                <p>
+                    Most reviews of a test suite ask what the tests do when they fail. The harder question is whether
+                    they can fail. A test can be green because the application is right, because the test never reached
+                    an assertion, or because the assertion cannot be false. On a CI dashboard those three look the same.
+                </p>
+
+                <p>
+                    All four cases are in code I wrote. I confirmed three of them by breaking the application, or the test, on purpose and watching what stayed green, and the fourth by reading the code. The breaking technique is what this article is really about.
+                </p>
+
+
+                <h2 id="case-1">2. Case 1: a matcher with no parentheses</h2>
+
+                <p>
+                    In the RESTful Booker suite, three negative tests record that the API accepts unusual input: a
+                    negative price, an invalid date string and a checkout date before the check-in. Each one ends with
+                    the same assertion.
+                </p>
+
+                <figure class="code-figure">
+                        <pre class="code-block" tabindex="0"><code class="hljs"><span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;POST /booking with negative price is accepted by API&#x27;</span>, <span class="hljs-title function_">async</span> ({ request }) =&gt; {
+  <span class="hljs-keyword">const</span> bookingWithNegativePrice = {
+    ...validBooking,
+    <span class="hljs-attr">totalprice</span>: -<span class="hljs-number">100</span>,
+  };
+
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> bookingClient.<span class="hljs-title function_">postResponse</span>(<span class="hljs-string">&#x27;/booking&#x27;</span>, bookingWithNegativePrice);
+  <span class="hljs-title function_">expect</span>(response.<span class="hljs-property">ok</span>).<span class="hljs-title function_">toBeTruthy</span>();
+});</code></pre>
+                        <figcaption>One of the three tests. The same assertion is on lines 48 and 61. <a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/negative-testing.spec.ts#L28-L36" target="_blank" rel="noopener noreferrer">tests/api/negative-testing.spec.ts, lines 28&ndash;36 @ a385240<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                    </figure>
+
+                <p>
+                    In Playwright, <code>response.ok</code> is a method. Without the call parentheses the expression is
+                    the function itself, which is always truthy, so <code>toBeTruthy()</code> can never fail. I covered
+                    the bug in <a href="/blog/api-testing-best-practices/#negative">section 4 of the API testing lessons article</a>.
+                    Here is what I added for this one.
+                </p>
+
+                <p>
+                    I pointed the three tests at a local server that answers <code>500</code> to everything, using the
+                    <code>BASE_URL</code> variable the suite already reads. As written, all three passed. After I changed
+                    the three lines to <code>response.ok()</code>, all three failed with <code>Received: false</code>.
+                    Against the real API the corrected versions still pass, so the fix changes only whether the suite could notice a change. The whole
+                    suite, untouched, passed 47 of 47. Three of those 47 could not have failed.
+                </p>
+
+
+                <h2 id="case-2">3. Case 2: assertions inside an if</h2>
+
+                <p>
+                    The Razorpay project has a test, <code>ORDER-003</code>, that checks the server ignores an amount
+                    and currency sent by the client. Its assertions sit inside an <code>if</code>.
+                </p>
+
+                <figure class="code-figure">
+                        <pre class="code-block" tabindex="0"><code class="hljs"><span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;ORDER-003: client-supplied amount/currency cannot override the backend-controlled order amount&#x27;</span>, <span class="hljs-title function_">async</span> ({ request }) =&gt; {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> request.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/api/payments/create-order&#x27;</span>, {
+    <span class="hljs-attr">data</span>: { <span class="hljs-attr">amount</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">currency</span>: <span class="hljs-string">&#x27;USD&#x27;</span> },
+  });
+
+  <span class="hljs-keyword">if</span> (response.<span class="hljs-title function_">status</span>() === <span class="hljs-number">200</span>) {
+    <span class="hljs-keyword">const</span> body = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+    <span class="hljs-comment">// Backend ignores whatever the client sent and always uses config.js&#x27;s amount/currency</span>
+    <span class="hljs-title function_">expect</span>(body.<span class="hljs-property">amount</span>).<span class="hljs-title function_">toBe</span>(<span class="hljs-number">50000</span>);
+    <span class="hljs-title function_">expect</span>(body.<span class="hljs-property">currency</span>).<span class="hljs-title function_">toBe</span>(<span class="hljs-string">&#x27;INR&#x27;</span>);
+  }
+});</code></pre>
+                        <figcaption>The assertions run only when the status is 200. <a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/blob/da9e7a2/tests/api/orders.spec.js#L26-L37" target="_blank" rel="noopener noreferrer">tests/api/orders.spec.js, lines 26&ndash;37 @ da9e7a2<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                    </figure>
+
+                <p>
+                    In CI the workflow supplies placeholder credentials so the app's validation paths run. With them,
+                    the call to Razorpay fails (the server log shows <code>Authentication failed</code>) and the app answers
+                    <code>400</code> to <code>create-order</code>.
+                    I called the endpoint to check: <code>400</code>, "Failed to create order". So <code>ORDER-003</code>
+                    never reaches its assertions in CI. <code>ORDER-001</code> has the same shape. It asserts only when
+                    the status is 200 or 503, gets 400, and asserts nothing either.
+                </p>
+
+                <p>
+                    To see what that costs, I edited the two lines in <code>create-order</code> that set the amount and
+                    currency so they took the client's values from <code>req.body</code>. The CI-safe suite still
+                    passed 34 of 34. As a control, I also replaced the gateway call in that scratch copy with a stub so
+                    order creation succeeds. <code>ORDER-003</code> then failed with <code>Expected: 50000, Received: 1</code>.
+                    The assertion is correct. It just never runs where CI can see it.
+                </p>
+
+                <p>
+                    The payment article covers this as
+                    <a href="/blog/payment-gateway-testing-playwright/#lessons">lesson 5</a>. The point I add is about reporting: a test that cannot reach its assertions should say <code>skipped</code>, because <code>passed</code> is a claim, and here it is a false one.
+                </p>
+
+
+                <h2 id="case-3">4. Case 3: tests that can only reject</h2>
+
+                <p>
+                    <code>DEF-002</code> was the best defect in the Razorpay project. A global
+                    <code>express.json()</code> parser was mounted before the webhook route, so no correctly signed
+                    webhook could ever be accepted. The story is in the
+                    <a href="/blog/payment-gateway-testing-playwright/#webhooks">payment article</a> and the defect
+                    report is in the <a href="/evidence/">Evidence Library</a>. Its regression tests make a good test
+                    of the test suite, because I can put the bug back.
+                </p>
+
+                <figure class="code-figure">
+                        <pre class="code-block" tabindex="0"><code class="hljs"><span class="hljs-comment">// The webhook route needs the exact raw request body to verify Razorpay&#x27;s</span>
+<span class="hljs-comment">// HMAC signature (see docs/DEFECTS.md, DEF-002). It must be mounted BEFORE</span>
+<span class="hljs-comment">// the global express.json() parser below - otherwise express.json() would</span>
+<span class="hljs-comment">// consume and parse the body first, and the webhook route&#x27;s own</span>
+<span class="hljs-comment">// express.raw() middleware (src/routes/webhooks.js) would never see the</span>
+<span class="hljs-comment">// original bytes. Every other route still gets normal JSON parsing via the</span>
+<span class="hljs-comment">// global middleware mounted after this.</span>
+app.<span class="hljs-title function_">use</span>(<span class="hljs-string">&#x27;/api/webhooks&#x27;</span>, webhooksRouter);
+<span class="hljs-comment">// ...</span>
+app.<span class="hljs-title function_">use</span>(express.<span class="hljs-title function_">json</span>());</code></pre>
+                        <figcaption>Condensed: the comment and the two lines whose order is the fix. <a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/blob/da9e7a2/src/app.js#L9-L19" target="_blank" rel="noopener noreferrer">src/app.js, lines 9&ndash;16, 19 @ da9e7a2<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                    </figure>
+
+                <p>
+                    In a scratch copy I moved the webhook router line to after <code>express.json()</code> and changed
+                    nothing else. Then I ran the 11 tests in <code>webhook-validation.spec.js</code>, with the placeholder
+                    environment and retries off.
+                </p>
+
+                <div class="table-wrap table-wrap-ids" role="region" aria-label="Webhook tests with the DEF-002 fix reverted" tabindex="0">
+                    <table>
+                        <caption>The 11 webhook tests with the fix reverted</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Test</th>
+                                <th scope="col">What it needs from the route</th>
+                                <th scope="col">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>WEB-001</code>, <code>WEB-005</code>, <code>WEB-006</code>, <code>WEB-FIX-001</code>, <code>WEB-FIX-004</code></td><td>A valid webhook is accepted</td><td><span class="status status-fail">All 5 failed</span></td></tr>
+                            <tr><td><code>WEB-002</code>, <code>WEB-FIX-002</code>, <code>WEB-FIX-003</code></td><td>A signature that does not match is rejected</td><td><span class="status status-pass">Still passed</span></td></tr>
+                            <tr><td><code>WEB-003</code>, <code>WEB-004</code></td><td>A missing header is rejected</td><td><span class="status status-pass">Still passed</span></td></tr>
+                            <tr><td><code>WEB-007</code></td><td>A tampered payload is rejected</td><td><span class="status status-fail">Failed, for the wrong reason</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    Six failed and five passed. Every test that needs the route to <em>accept</em> a valid webhook
+                    failed: 5 of 5. Of the six tests that only check rejection, 5 still passed. A correctly signed
+                    webhook got <code>401 Webhook signature validation failed</code>, so the app was rejecting
+                    everything, including the requests those tests expect it to reject. <code>WEB-003</code> and
+                    <code>WEB-004</code> are turned away by header checks that run before the body is read, so the
+                    parser order cannot touch them.
+                </p>
+
+                <figure class="code-figure">
+                        <pre class="code-block" tabindex="0"><code class="hljs"><span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;WEB-FIX-003: an invalid signature is rejected&#x27;</span>, <span class="hljs-title function_">async</span> ({ request }) =&gt; {
+  <span class="hljs-keyword">const</span> orderId = <span class="hljs-string">&#x27;order_webfix_&#x27;</span> + <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">const</span> paymentId = <span class="hljs-string">&#x27;pay_webfix_&#x27;</span> + <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">const</span> eventId = <span class="hljs-string">&#x27;evt_webfix_invalid_&#x27;</span> + <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">const</span> payload = <span class="hljs-title function_">shapedPayload</span>(orderId, paymentId);
+
+  <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> request.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/api/webhooks/razorpay&#x27;</span>, {
+    <span class="hljs-attr">data</span>: payload,
+    <span class="hljs-attr">headers</span>: {
+      <span class="hljs-string">&#x27;X-Razorpay-Signature&#x27;</span>: <span class="hljs-string">&#x27;f&#x27;</span>.<span class="hljs-title function_">repeat</span>(<span class="hljs-number">64</span>),
+      <span class="hljs-string">&#x27;X-Razorpay-Event-Id&#x27;</span>: eventId,
+      <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span>,
+    },
+  });
+
+  <span class="hljs-title function_">expect</span>(response.<span class="hljs-title function_">status</span>()).<span class="hljs-title function_">toBe</span>(<span class="hljs-number">401</span>);
+  <span class="hljs-keyword">const</span> body = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+  <span class="hljs-title function_">expect</span>(body.<span class="hljs-property">error</span>).<span class="hljs-title function_">toBe</span>(<span class="hljs-string">&#x27;Unauthorized&#x27;</span>);
+});</code></pre>
+                        <figcaption>A typical rejection test. It proves the guard exists and says nothing about whether valid signatures work. <a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/blob/da9e7a2/tests/security/webhook-validation.spec.js#L316-L334" target="_blank" rel="noopener noreferrer">tests/security/webhook-validation.spec.js, lines 316&ndash;334 @ da9e7a2<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                    </figure>
+
+                <p>
+                    <code>WEB-007</code> is the mirror image. It appends a character to the payload, which makes the body
+                    invalid JSON. With the bug present, the JSON parser answers <code>400</code> before the route runs,
+                    and the test expects <code>401</code> (<code>Expected: 401, Received: 400</code>). The others pass for
+                    the wrong reason, and this one fails for the wrong reason. In both directions the result says nothing
+                    about the signature check.
+                </p>
+
+                <p>
+                    A rejection test tells you the guard exists. Only an acceptance test tells you the door still opens.
+                    A suite with only the first kind can stay green through a defect that locks everyone out.
+                </p>
+
+
+                <h2 id="case-4">5. Case 4: a catch that presses Enter</h2>
+
+                <p>
+                    <strong>This case is from reading code, not from a run.</strong> The ERPNext project drives a hosted
+                    ERPNext instance that is offline. I could not execute anything, so I cannot show whether a wrong
+                    selection would have got through.
+                </p>
+
+                <p>
+                    In the Quotation page object, <code>setCustomer</code> waits up to three seconds for the matching
+                    autocomplete option and clicks it. If the wait or the click fails, it presses Enter instead.
+                </p>
+
+                <figure class="code-figure">
+                        <pre class="code-block" tabindex="0"><code class="hljs"><span class="hljs-keyword">const</span> autocompleteOption = <span class="hljs-variable language_">this</span>.<span class="hljs-property">page</span>.<span class="hljs-title function_">locator</span>(<span class="hljs-string">&#x27;[role=&quot;option&quot;]:has-text(&quot;&#x27;</span> + customerName + <span class="hljs-string">&#x27;&quot;)&#x27;</span>).<span class="hljs-title function_">first</span>();
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-keyword">await</span> autocompleteOption.<span class="hljs-title function_">waitFor</span>({ <span class="hljs-attr">state</span>: <span class="hljs-string">&#x27;visible&#x27;</span>, <span class="hljs-attr">timeout</span>: <span class="hljs-number">3000</span> });
+  <span class="hljs-comment">// Click the matching option</span>
+  <span class="hljs-keyword">await</span> autocompleteOption.<span class="hljs-title function_">click</span>();
+} <span class="hljs-keyword">catch</span> {
+  <span class="hljs-comment">// If autocomplete doesn&#x27;t appear, try pressing Enter</span>
+  <span class="hljs-keyword">await</span> input.<span class="hljs-title function_">press</span>(<span class="hljs-string">&#x27;Enter&#x27;</span>);
+}</code></pre>
+                        <figcaption>The fallback in the Quotation page object. <a href="https://github.com/Open83/ERPNext-QA-Automation/blob/8990014/pages/quotation.page.js#L91-L99" target="_blank" rel="noopener noreferrer">pages/quotation.page.js, lines 91&ndash;99 @ 8990014<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                    </figure>
+
+                <p>
+                    The Sales Order page object has the same pattern in
+                    <a href="https://github.com/Open83/ERPNext-QA-Automation/blob/8990014/pages/sales-order.page.js#L78-L84" target="_blank" rel="noopener noreferrer">its <code>setCustomer</code>, lines 78 to 84<span class="sr-only"> (opens in a new tab)</span></a>.
+                    Both came in with the repository's first commit
+                    (<a href="https://github.com/Open83/ERPNext-QA-Automation/blob/4e13b0c/pages/quotation.page.js#L91-L99" target="_blank" rel="noopener noreferrer"><code>4e13b0c</code><span class="sr-only"> (opens in a new tab)</span></a>)
+                    and are <strong>still there on <code>main</code></strong>
+                    (<a href="https://github.com/Open83/ERPNext-QA-Automation/blob/bd3846a/pages/quotation.page.js#L91-L99" target="_blank" rel="noopener noreferrer"><code>bd3846a</code>, 22 October 2026<span class="sr-only"> (opens in a new tab)</span></a>,
+                    which only changed the CI workflow).
+                </p>
+
+                <p>
+                    The repository did fix a related problem. Item selection used to have a similar fallback
+                    <a href="https://github.com/Open83/ERPNext-QA-Automation/blob/4e13b0c/pages/quotation.page.js#L160-L163" target="_blank" rel="noopener noreferrer"><code>.click().catch(async () =&gt; { await input.press('Enter') })</code><span class="sr-only"> (opens in a new tab)</span></a>, and commits <code>94d2045</code> and <code>2fdd673</code> replaced it with typed input and keyboard selection. They did not touch <code>setCustomer</code>. The
+                    <a href="/projects/erpnext-qa-automation/#investigation">ERPNext case study</a> describes that fix,
+                    and I have now scoped its wording to item selection.
+                </p>
+
+                <p>
+                    What do the specs check? Both workflow specs call <code>setCustomer</code> and then print
+                    <code>Step 3: Selected customer</code> whether or not anything was selected. The only assertion in each
+                    is that the URL after saving is not <code>/new</code>. The same specs have a step labelled "Verify
+                    amount calculation" that computes <code>expectedAmount</code>
+                    (<a href="https://github.com/Open83/ERPNext-QA-Automation/blob/8990014/tests/modules/quotation/ui/quotation-workflow.spec.js#L57-L59" target="_blank" rel="noopener noreferrer">quotation spec, lines 57 to 59<span class="sr-only"> (opens in a new tab)</span></a>)
+                    and never asserts on it.
+                </p>
+
+                <p>
+                    So the accurate statement is this: <strong>the specs passed without verifying the customer, and I
+                    cannot show whether a wrong selection would have got through.</strong> ERPNext may reject a missing or
+                    invalid customer when the document is saved, which would stop the test. I would find out by running
+                    it against a live instance, and I cannot do that today.
+                </p>
+
+
+                <h2 id="common">6. What the four cases have in common</h2>
+
+                <div class="table-wrap" role="region" aria-label="The four cases compared" tabindex="0">
+                    <table>
+                        <caption>Four mechanisms, one symptom: green</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Case</th>
+                                <th scope="col">Why it stayed green</th>
+                                <th scope="col">How I checked it</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1. <code>response.ok</code></td><td>The assertion is on a function, which is always truthy</td><td>A server that answers 500</td></tr>
+                            <tr><td>2. Assertions in an <code>if</code></td><td>CI never takes the branch, so no assertion runs</td><td>Counting <code>expect</code> calls, and a client-trusting scratch copy</td></tr>
+                            <tr><td>3. Rejection-only tests</td><td>A broken app rejects everything, so the rejections still pass</td><td>Putting the bug back</td></tr>
+                            <tr><td>4. Catch that presses Enter</td><td>A fallback keeps the test moving after a failed step, and a log line reports success anyway</td><td>Reading the code (not run)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    None of the four shows up as a failure, a flake or a skip. A suite like this reports the
+                    same thing whether the application is right or wrong, and that is the property to look for.
+                </p>
+
+
+                <h2 id="method">7. A method for auditing your own suite</h2>
+
+                <h3>Break it on purpose</h3>
+
+                <p>
+                    Pick a behaviour the suite claims to protect and break it in a scratch copy. Revert a fix, hard-code
+                    a wrong value, or point the tests at a stub that answers 500. Run the suite and list what stayed
+                    green. Then ask which of those tests claim to protect the thing you broke. I confirmed cases 1, 2 and 3 above this way, and each break was one to three lines. Do it in a copy, never in the
+                    repository you ship from.
+                </p>
+
+                <h3>Run it with retries off, and more than once</h3>
+
+                <pre class="code-block" tabindex="0"><code>npx playwright test --retries=0 --repeat-each=3</code></pre>
+                <p class="code-caption">Razorpay's config retries twice in CI. With retries off and each test repeated three times, its CI-safe suite gave 102 passed on 30 November 2026.</p>
+
+                <p>
+                    Retries turn a flaky test green, and repeating each test makes a flaky one fail more often.
+                    Playwright 1.63.0, the version I ran, also has <code>--fail-on-flaky-tests</code>, which fails the run when a test only passed on a retry. Its config form, <code>failOnFlakyTests</code>, is listed as added in v1.52 in the
+                    <a href="https://playwright.dev/docs/api/class-testconfig#test-config-fail-on-flaky-tests" target="_blank" rel="noopener noreferrer">TestConfig reference<span class="sr-only"> (opens in a new tab)</span></a>.
+                    Check your own version. None of the four cases was flaky, so this step alone would not have found them.
+                </p>
+
+                <h3>Grep for the usual shapes</h3>
+
+                <pre class="code-block" tabindex="0"><code># 1. a method used without its parentheses
+grep -rnE "expect\(\w*[rR]esponse\.(ok|status|json|text)\)" tests
+
+# 2. assertions near an if (candidates to read, not verdicts)
+grep -rnE -A8 "^\s*(\} else )?if \(" tests | grep "expect("
+
+# 3. every catch, to read one by one
+grep -rnE "\.catch\(|catch *(\(|\{)" tests pages
+
+# 4. fixed sleeps
+grep -rn "waitForTimeout" tests pages</code></pre>
+                <p class="code-caption">My own starting points, run from each repository's root. They are heuristics, not detectors.</p>
+
+                <p>
+                    On the three repositories at the commits above, the first pattern matched exactly lines 35, 48 and 61
+                    of the RESTful Booker spec and nothing in the other two. The second listed the <code>ORDER</code>
+                    tests in Razorpay, plus some tests that assert in both branches and are fine. The third matched
+                    33 lines in ERPNext, most of them harmless, such as <code>.isVisible().catch(() =&gt; false)</code>, plus the
+                    two <code>setCustomer</code> fallbacks, and none in the other two. The fourth found 23 fixed sleeps
+                    in ERPNext and none elsewhere. The first pattern only matches a variable named <code>response</code>,
+                    so adjust all four to your code.
+                </p>
+
+                <h3>Count the assertions that actually ran</h3>
+
+                <pre class="code-block" tabindex="0"><code>class CountExpects {
+  counts = new Map();
+  onStepEnd(test, result, step) {
+    if (step.category === 'expect')
+      this.counts.set(test.id, (this.counts.get(test.id) || 0) + 1);
+  }
+  onTestEnd(test, result) {
+    if (!this.counts.get(test.id)) console.log('ZERO-EXPECT', result.status, test.title);
+  }
+}
+module.exports = CountExpects;</code></pre>
+                <p class="code-caption">A scratch reporter I wrote for this article, not from any repository. Save it as <code>count-expects.cjs</code>, which keeps it working in projects set to <code>"type": "module"</code>, and run <code>npx playwright test --reporter=./count-expects.cjs</code>.</p>
+
+                <p>
+                    On Razorpay's CI-safe suite it printed two lines, for <code>ORDER-001</code> and <code>ORDER-003</code>,
+                    both with status <code>passed</code>. That is case 2, found without editing any code. It printed
+                    nothing for RESTful Booker, so <strong>it cannot catch case 1</strong>:
+                    <code>expect(response.ok).toBeTruthy()</code> is still an <code>expect</code> call. The reporter counts
+                    calls, and the grep in the previous step is what finds a call that cannot fail.
+                </p>
+
+                <h3>Pair every rejection with an acceptance</h3>
+
+                <p>
+                    For each test that proves something is refused, keep one that proves the same path accepts valid
+                    input, and have the second assert an effect, not just a status code. In the webhook spec,
+                    <code>WEB-FIX-001</code> sends a valid signature and checks the order became <code>paid</code>.
+                    <code>WEB-FIX-003</code> sends a bad one and expects <code>401</code>. Only the first one noticed the
+                    bug in case 3.
+                </p>
+
+
+                <h2 id="checklist">8. A checklist you can copy</h2>
+
+                <ul>
+                    <li>Break the application in a scratch copy and list every test that stays green.</li>
+                    <li>Run with <code>--retries=0 --repeat-each=3</code>. If your Playwright version has <code>--fail-on-flaky-tests</code>, consider it for CI.</li>
+                    <li>Grep for assertions on a method without its parentheses, such as <code>response.ok</code>.</li>
+                    <li>Find every assertion inside an <code>if</code>, <code>else</code> or <code>try</code>, and decide whether CI ever takes that branch.</li>
+                    <li>Read every <code>catch</code> and <code>.catch()</code>. Remove any that lets the test carry on after a failed step.</li>
+                    <li>Search for <code>waitForTimeout</code> and replace each one with an assertion on the state you are waiting for.</li>
+                    <li>Count the <code>expect</code> calls each test makes, and investigate every test with zero.</li>
+                    <li>For every rejection test, find its acceptance twin. If there is none, write it.</li>
+                    <li>Assert effects, such as the state after a call, not only status codes.</li>
+                    <li>If a test cannot reach its assertions in CI, make it report <code>skipped</code>, not <code>passed</code>.</li>
+                    <li>Do not count a log line such as "Step 3 passed" as an assertion.</li>
+                </ul>
+
+
+                <h2 id="limits">9. What this does not show</h2>
+
+                <ul>
+                    <li><strong>Frequency.</strong> Four cases from three small projects I wrote say nothing about how common these patterns are elsewhere, and I make no such claim.</li>
+                    <li><strong>Case 4 was not run.</strong> It is a reading of the code at the cited commits. Whether a wrong customer would have got through the save step is unknown.</li>
+                    <li><strong>The scratch changes are not published.</strong> Each was one to three lines, described above, and not committed anywhere.</li>
+                    <li><strong>Public repositories are unchanged.</strong> I have not fixed any of these issues there, so the links show the problems at the commits I cite.</li>
+                    <li><strong>Sandboxes, not production.</strong> RESTful Booker is a public practice API and Razorpay was used in Test Mode. Nothing here says how a production system behaves.</li>
+                    <li><strong>The tools are heuristics.</strong> The grep patterns are tuned to my code and will miss shapes I have not seen. The reporter counts <code>expect</code> calls, not how good they are.</li>
+                    <li><strong>No employer work.</strong> Every case here is from my own public repositories.</li>
+                </ul>
+
+            </article>
+
+            <section class="related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Related</h2>
+                <ul class="related-list">
+                    <li><a class="related-card" href="/blog/api-testing-best-practices/">
+                        <span>Article</span>
+                        <strong>API Testing Lessons from a Playwright and TypeScript Suite</strong>
+                    </a></li>
+                    <li><a class="related-card" href="/blog/payment-gateway-testing-playwright/">
+                        <span>Article</span>
+                        <strong>How to Test a Payment Gateway with Playwright: API, Webhooks, Refunds, and Failure Scenarios</strong>
+                    </a></li>
+                    <li><a class="related-card" href="/blog/payment-gateway-test-cases/">
+                        <span>Article</span>
+                        <strong>Payment Gateway Test Cases: A Practical Checklist for QA Engineers</strong>
+                    </a></li>
+                    <li><a class="related-card" href="/api-testing/">
+                        <span>Evidence map</span>
+                        <strong>API testing across my public projects, with the assertions that cannot fail marked</strong>
+                    </a></li>
+                    <li><a class="related-card" href="/evidence/">
+                        <span>Evidence</span>
+                        <strong>Defect report, coverage matrix and test runs</strong>
+                    </a></li>
+                </ul>
+            </section>
+
+            <aside class="article-cta" aria-labelledby="cta-heading">
+                <h2 id="cta-heading">Want a suite reviewed for tests that cannot fail?</h2>
+                <p>
+                    I offer scoped freelance testing for web applications, APIs and payment workflows in sandbox or
+                    test environments. Scope and deliverables are agreed before any work begins.
+                </p>
+                <div class="btn-group">
+                    <a href="/services/" class="btn btn-primary"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.75em" height="1em"><use href="/assets/icons.svg#clipboard-check"/></svg></i> Explore QA Services</a>
+                    <a href="/proof-of-work/" class="btn btn-outline">View Projects</a>
+                </div>
+            </aside>
+
+            <div class="back-to-blog">
+                <a href="/blog/"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i> Back to Blog</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <p class="brand-name">Sayed<span>Asif</span></p>
+                    <p class="brand-title">Software QA Engineer</p>
+                    <p class="brand-tagline">API Testing &bull; Playwright Automation</p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="/proof-of-work/">Proof of Work</a>
+                    <a href="/evidence/">Evidence</a>
+                    <a href="/about/">About</a>
+                    <a href="/services/">Services</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/resume/">Resume</a>
+                </nav>
+
+                <div class="footer-contact">
+                    <a href="/contact/" class="footer-contact-link">Contact</a>
+                    <div class="social-links">
+                        <a href="https://github.com/Open83" class="social-icon" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i></a>
+                        <a href="https://www.linkedin.com/in/asifsayed83/" class="social-icon" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#linkedin"/></svg></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="footer-disclaimer">Employer project work is confidential and shown only in general terms. No client names, data or system details are published.</p>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Sayed Asif. All rights reserved.</p>
+                <a href="/privacy/" class="privacy-link">Privacy Notice</a>
+            </div>
+
+        </div>
+
+        <!-- Floating WhatsApp button. No number here: contact-actions.js builds the link on click; without JavaScript it opens the contact page. -->
+        <a href="/contact/" class="wa-float" data-whatsapp aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+
+    </footer>
+
+    <script src="/assets/js/global-nav.js" defer></script>
+    <script src="/assets/js/contact-actions.js" defer></script>
+
+</body>
+</html>

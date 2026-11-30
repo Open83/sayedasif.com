@@ -109,6 +109,7 @@
             "@type": "WebPage",
             "@id": "https://sayedasif.com/projects/erpnext-qa-automation/"
         },
+        "dateModified": "2026-11-30",
         "keywords": [
             "QA Automation",
             "Playwright",
@@ -531,7 +532,7 @@
                                 <li>Type the search text key by key with a 50 ms delay (the repository calls <code>locator.type()</code>), so the autocomplete receives real key events</li>
                                 <li>Wait for the listbox with a Locator (<code>locator.waitFor({ state: 'attached' })</code>) rather than for it to be visible, because the options can be hidden by CSS</li>
                                 <li>Select the option with ArrowDown and Enter, as a user would</li>
-                                <li>Remove the silent fallback, so a failed selection surfaces as a failure</li>
+                                <li>Remove the silent fallback from item selection, so a failed item selection surfaces as a failure. The same try/catch Enter fallback is still in <code>setCustomer</code> in the Quotation and Sales Order page objects; <a href="/blog/playwright-tests-that-cannot-fail/#case-4">Green Doesn't Mean Tested</a> covers it</li>
                             </ul>
                             <p class="callout callout-neutral">
                                 <strong>What I would change next:</strong> <code>locator.type()</code> is deprecated in current Playwright in favour of
