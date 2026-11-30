@@ -79,3 +79,22 @@ await this.page.waitForTimeout(500);
 - If an element is in the DOM but "not visible", look at how the app decides to show it before adding timeouts.
 - Real input events for widgets that depend on them.
 - Never let error handling turn a failure into a pass. A passing test only counts if it exercised the intended path.
+
+## Corrections to make in the ERPNext repo later (found 30 Nov 2026; I did not edit that repo)
+
+Found while writing /blog/playwright-tests-that-cannot-fail/. Line numbers are at `8990014` unless stated.
+
+- **The RCA's "Initial Pattern" snippet is a paraphrase, not repo code.** `docs/root-cause-analysis.md` ("Initial Pattern (Unreliable)") and `docs/engineering-finding.md` ("Symptom 2: Silent Failures") show `.catch(() => { ... await itemInput.press('Enter'); })`. That is not valid JavaScript (`await` inside a non-async arrow function) and no commit contains it as code: `git log -S"If option wasn't visible, just press Enter"` finds only the docs commit `8990014`. The comment actually in the code is "If autocomplete doesn't appear, try pressing Enter" (`setCustomer`, first appears in `4e13b0c`). Replace it with the real code below, or label it "simplified".
+- **What the real code was.**
+  - Item selection, `pages/quotation.page.js` at `4e13b0c` lines 157-163: `.waitFor({ state: 'visible' }).catch(() => {})` then `.click().catch(async () => { await input.press('Enter'); })`. Fixed for Quotation and Sales Order in `94d2045`.
+  - Material Request never had an Enter fallback. Its old code (`94d2045` parent state) had a `try { input.fill } catch { itemCodeField.type }` fallback and `.catch(() => null)` on a hidden-wait. Fixed in `2fdd673`.
+- **The Enter fallback is still in the repo.** `setCustomer` has `try { waitFor visible 3000; click } catch { input.press('Enter') }` in `pages/quotation.page.js` lines 91-99 and `pages/sales-order.page.js` lines 78-84. Present in the initial commit `4e13b0c`, unchanged at `8990014` and at `main` (`bd3846a`, 22 Oct 2026, which only changed `.github/workflows/playwright.yml`).
+- **So these README/doc claims are too broad:** RCA "Remove silent error handlers", "NO silent catches on critical operations" and "No spurious Enter key fallbacks"; the case-study fix list "Remove the silent fallback". True for item selection, not for `setCustomer`. (Also still unsupported: "100% deterministic", see above.)
+- **Specs:** `quotation-workflow.spec.js` and `sales-order-workflow.spec.js` call `setCustomer` and print "Step 3: Selected customer" unconditionally. Their only assertion is that the URL after save is not `/new`. The "Step 8: Verify amount calculation" step computes `expectedAmount` and never asserts it (quotation spec lines 57-59, sales order spec lines 50-52).
+- **When the instance is back:** assert the customer field value after `setCustomer`; let the `catch` rethrow instead of pressing Enter; assert the amount. Then check whether a wrong or empty customer is stopped at save (ERPNext may reject it), which I could not determine.
+- **Site pages already updated (30 Nov 2026):** `/projects/erpnext-qa-automation/` now scopes the "Remove the silent fallback" line to item selection and links the new post.
+
+## Open gaps from the other drafts, now answered (30 Nov 2026)
+
+- 01, "why WEB-007 fails when reverted": confirmed. `payload + 'X'` is not valid JSON, so with the router after `express.json()` the parser answers 400 before the route runs. `Expected: 401, Received: 400`.
+- 03, "re-verify the ORDER-003 mutation test": re-run. Only the two `orderData` lines in `create-order` changed to take `req.body` values: CI-safe suite 34 of 34 passed. With a stubbed gateway so order creation succeeds, ORDER-003 fails (`Expected: 50000, Received: 1`).

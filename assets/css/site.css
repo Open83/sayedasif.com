@@ -932,6 +932,11 @@ table.data-table thead th {
     border-bottom: 0;
 }
 
+/* Opt-in for a table whose first column holds identifiers (test IDs) that must not break at hyphens */
+.table-wrap-ids td code {
+    white-space: nowrap;
+}
+
 .table-wrap caption {
     padding: 0.75rem 0.9rem;
     text-align: left;
