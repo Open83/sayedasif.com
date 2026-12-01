@@ -47,7 +47,7 @@ async function run(ctx) {
       const shown = decodeEntities(code[1].replace(/<[^>]+>/g, '')).replace(/\n$/, '');
       const [, github, sha, rel, hashFirst, hashLast, label, labelSha] = link;
       const key = keyOf(github);
-      if (!key) { problems.push(`${p.url}: repository ${github} is not one of the four project repos`); continue; }
+      if (!key) { problems.push(`${p.url}: repository ${github} is not one of the five project repos`); continue; }
       if (sha !== ex.repos[key].sha || labelSha !== sha) { problems.push(`${p.url}: cites ${sha}/${labelSha}, expected ${ex.repos[key].sha}`); continue; }
       const lines = repos.readRepoFile(dirs[key], rel).split('\n');
       const rs = label.replace(/&ndash;|–/g, '-').split(',').map((s) => s.trim()).map((s) => (s.includes('-') ? s.split('-').map(Number) : [Number(s), Number(s)]));

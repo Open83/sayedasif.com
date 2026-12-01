@@ -37,7 +37,7 @@
   ],
   "deletedPageFiles": ["capabilities/index.html", "payments/index.html", "blog/who-is-sayed-asif-qa-engineer/index.html", "resume/download/index.html", "resume/sayed-asif-qa-engineer-resume.html"],
 
-  "pages": ["/", "/about/", "/proof-of-work/", "/evidence/", "/services/", "/contact/", "/resume/", "/blog/", "/blog/payment-gateway-testing-playwright/", "/blog/payment-gateway-test-cases/", "/blog/api-testing-best-practices/", "/blog/playwright-tests-that-cannot-fail/", "/api-testing/", "/projects/razorpay-payment-gateway-qa-automation/", "/projects/restful-booker-api-automation/", "/projects/erpnext-qa-automation/", "/projects/automation-exercise/", "/privacy/"],
+  "pages": ["/", "/about/", "/proof-of-work/", "/evidence/", "/services/", "/contact/", "/resume/", "/blog/", "/blog/payment-gateway-testing-playwright/", "/blog/payment-gateway-test-cases/", "/blog/api-testing-best-practices/", "/blog/playwright-tests-that-cannot-fail/", "/api-testing/", "/projects/razorpay-payment-gateway-qa-automation/", "/projects/woocommerce-store-qa-automation/", "/projects/restful-booker-api-automation/", "/projects/erpnext-qa-automation/", "/projects/automation-exercise/", "/privacy/"],
   "pdfs": [
     { "file": "resume/Sayed-Asif-Software-QA-Engineer-Resume.pdf", "source": "scripts/resume-source/resume-print.html", "pages": 2, "mustContain": ["SAYED ASIF", "PROFESSIONAL SUMMARY", "Techno Serve Software Solutions", "SQUAD Infotech", "MVM College", "Playwright", "Postman", "Jira", "Razorpay Payment Gateway QA", "RESTful Booker API Automation", "37 tests", "47 tests"] },
     { "file": "resume/Sayed-Asif-Software-QA-Engineer-Resume-ATS.pdf", "source": "scripts/resume-source/resume-ats.html", "pages": 2, "mustContain": ["SAYED ASIF", "PROFESSIONAL SUMMARY", "Techno Serve Software Solutions", "SQUAD Infotech", "MVM College", "Playwright", "Postman", "Jira", "Razorpay Payment Gateway QA", "RESTful Booker API Automation", "37 tests", "47 tests"] }
@@ -46,23 +46,26 @@
   "navLabels": ["Home", "Proof of Work", "About", "Services", "Blog", "Resume", "Contact"],
   "homepage": {
     "sectionHeadings": ["Featured Proof of Work", "Professional Work", "Evidence Library", "Experience at a Glance", "Let’s Talk"],
-    "statNumbers": ["1+", "6", "4", "116"]
+    "statNumbers": ["1+", "6", "5", "136"]
   },
-  "projectOrder": ["Razorpay", "RESTful Booker", "ERPNext", "Automation Exercise"],
+  "projectOrder": ["Razorpay", "WooCommerce", "RESTful Booker", "ERPNext", "Automation Exercise"],
 
   "projects": {
     "razorpay": { "name": "Razorpay Payment Gateway QA & Automation", "page": "/projects/razorpay-payment-gateway-qa-automation/", "total": 37, "ci": 34, "live": 3 },
+    "woocommerce": { "name": "WooCommerce Store QA Automation", "page": "/projects/woocommerce-store-qa-automation/", "total": 20, "scenarios": 19, "smoke": 1 },
     "restful-booker": { "name": "RESTful Booker TypeScript API Automation", "page": "/projects/restful-booker-api-automation/", "total": 47 },
     "erpnext": { "name": "ERPNext QA Automation", "page": "/projects/erpnext-qa-automation/", "total": 6, "ui": 5, "setup": 1 },
     "automation-exercise": { "name": "Automation Exercise", "page": "/projects/automation-exercise/", "total": 26, "api": 16, "ui": 10 }
   },
   "repos": {
     "razorpay": { "github": "Open83/Razorpay-Payment-Gateway---QA---Automation", "sha": "da9e7a2", "testDir": "tests", "specPattern": "\\.spec\\.js$" },
+    "woocommerce": { "github": "Open83/woocommerce-pilot-qa", "sha": "83db4c1", "testDir": "tests", "specPattern": "\\.spec\\.ts$" },
     "restful-booker": { "github": "Open83/restful-booker-api-automation", "sha": "a385240", "testDir": "tests", "specPattern": "\\.spec\\.ts$" },
     "erpnext": { "github": "Open83/ERPNext-QA-Automation", "sha": "8990014", "testDir": "tests", "specPattern": "\\.(spec|setup)\\.js$" },
     "automation-exercise": { "github": "Open83/automationexercise", "sha": "789d413", "testDir": "tests", "specPattern": "\\.spec\\.js$" }
   },
-  "totalAcrossProjects": 116,
+  "totalAcrossProjects": 136,
+  "woocommerceCi": { "_comment": "Facts about the WooCommerce CI runs, written down independently; the run list and the counts come from the repository's own docs and GitHub (checked 1 Dec 2026).", "runs": ["46607455020", "46612741146", "46622672470", "46624806768"], "executions": 120, "laterRun": "46628589836", "faults": 3, "faultScenarios": 4, "scenarios": 19 },
 
   "apiTesting": {
     "_comment": "Independent expectations for /api-testing/ (check 21). The API-test counts are written down here and recomputed from the pinned repos; the tagging itself is in api-tagging.json.",

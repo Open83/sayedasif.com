@@ -12,8 +12,8 @@ Production: https://sayedasif.com/ (the `main` branch; a push to `main` deploys)
 |---|---|
 | `index.html` | Home: role, featured proof of work, employer experience, pathways |
 | `about/`, `resume/`, `services/`, `contact/`, `privacy/` | Profile, HTML resume with two PDFs, services and sample deliverables, contact form, privacy notice (`noindex`, not in the sitemap) |
-| `proof-of-work/`, `evidence/` | The four public test-automation projects, and the Razorpay defect report, coverage matrix and test-run evidence |
-| `projects/<name>/` | One case study per public project (Razorpay, RESTful Booker, ERPNext, Automation Exercise) |
+| `proof-of-work/`, `evidence/` | The five public test-automation projects, the Razorpay defect report, coverage matrix and test-run evidence, and the WooCommerce proof of failure and stability record |
+| `projects/<name>/` | One case study per public project (Razorpay, WooCommerce, RESTful Booker, ERPNext, Automation Exercise) |
 | `blog/` | Articles; unpublished drafts are in `drafts/blog/` and are never served |
 | `404.html`, `robots.txt`, `sitemap.xml`, `vercel.json` | Not-found page, crawler rules, sitemap, and Vercel redirects, headers and trailing-slash behaviour |
 | `resume/*.pdf` | Two public resume PDFs, built from `scripts/resume-source/` |
@@ -106,9 +106,9 @@ upload must leave out. Nothing below should ever be committed or deployed:
 
 - Local audit and working notes (`AUDIT.md`, `PROGRESS.md`, `PENDING-FACTS.md`). They are listed in `.gitignore` and `.vercelignore`.
 - `scripts/verify/out/` and `out-mutation/` (reports, screenshots). Check 11 prints the phone number as evidence, so do not share them.
-- `.env` files, `storageState.json`, and the local clones of the four test repositories, which sit in this folder but are separate
+- `.env` files, `storageState.json`, and the local clones of the five test repositories, which sit in this folder but are separate
   repositories (all git-ignored).
 - Any Vercel bypass token.
 
-The four test-automation projects live in their own public repositories and are linked from the site; their changes are
+The five test-automation projects live in their own public repositories and are linked from the site; their changes are
 committed there, never in this repository.

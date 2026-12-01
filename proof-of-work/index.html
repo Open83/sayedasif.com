@@ -11,7 +11,7 @@
 
     <meta
         name="description"
-        content="QA automation case studies with public code: four Playwright projects (UI, API, payment gateway), 116 test definitions, CI history and stated limits."
+        content="QA automation case studies with public code: five Playwright projects (UI, API, payment, e-commerce), 136 test definitions, CI history, stated limits."
     >
 
     <meta
@@ -42,7 +42,7 @@
 
     <meta
         property="og:description"
-        content="QA automation case studies with public code: four Playwright projects (UI, API, payment gateway), 116 test definitions, CI history and stated limits."
+        content="QA automation case studies with public code: five Playwright projects (UI, API, payment, e-commerce), 136 test definitions, CI history, stated limits."
     >
 
     <meta
@@ -58,7 +58,7 @@
     <meta property="og:site_name" content="Sayed Asif">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="QA Automation Case Studies: 4 Playwright Projects">
-    <meta name="twitter:description" content="QA automation case studies with public code: four Playwright projects (UI, API, payment gateway), 116 test definitions, CI history and stated limits.">
+    <meta name="twitter:description" content="QA automation case studies with public code: five Playwright projects (UI, API, payment, e-commerce), 136 test definitions, CI history, stated limits.">
 
     <!-- Favicon -->
     <link
@@ -283,6 +283,17 @@
             margin-bottom: var(--space-5);
             font-size: 0.9688rem;
             line-height: 1.65;
+        }
+
+        /* Caveat line under a description: same rule-and-muted treatment as the homepage cards */
+        .project-note {
+            max-width: 58ch;
+            margin-bottom: var(--space-5);
+            padding-left: var(--space-3);
+            border-left: 2px solid var(--color-border-strong);
+            font-size: var(--text-sm);
+            line-height: 1.55;
+            color: var(--color-text-muted);
         }
 
         /* Count + last CI run: a mono figure and a status chip (glyph + words) */
@@ -589,8 +600,8 @@
                 </div>
 
                 <p class="head-lede">
-                    These QA automation case studies cover four independent projects with public source code and
-                    <strong>116 automated tests</strong> (unique test definitions).
+                    These QA automation case studies cover five independent projects with public source code and
+                    <strong>136 automated tests</strong> (unique test definitions).
                     <strong>Every line of code, test, and CI/CD configuration is open on GitHub.</strong>
                     These projects demonstrate Playwright automation architecture (page objects in the UI projects, an API client layer in the API project),
                     testing methodology, negative testing strategy, and CI/CD integration.
@@ -615,13 +626,13 @@
                 <div class="ledger-grid">
 
                     <div class="ledger-item">
-                        <div class="ledger-num">4</div>
+                        <div class="ledger-num">5</div>
                         <div class="ledger-label">Public Projects</div>
                     </div>
 
                     <div class="ledger-item">
-                        <div class="ledger-num">116</div>
-                        <div class="ledger-label">Test Definitions in 4 Public Projects</div>
+                        <div class="ledger-num">136</div>
+                        <div class="ledger-label">Test Definitions in 5 Public Projects</div>
                     </div>
 
                     <div class="ledger-item">
@@ -630,7 +641,7 @@
                     </div>
 
                     <div class="ledger-item">
-                        <div class="ledger-num">3 of 4</div>
+                        <div class="ledger-num">4 of 5</div>
                         <div class="ledger-label">Last Recorded CI Runs Passed (ERPNext’s 22 Oct run failed: its test instance is gone)</div>
                     </div>
 
@@ -639,7 +650,7 @@
                 <div class="ledger-note">
                     <p class="kicker">Counting method</p>
                     <p>
-                        116 counts unique test definitions, counted from each repository’s test files at the commit shown here and cited on its project page (the same list <code>playwright test --list</code> prints): Automation Exercise 26 (<code>789d413</code>), ERPNext 6 (<code>8990014</code>), RESTful Booker 47 (<code>a385240</code>), Razorpay 37 (<code>da9e7a2</code>). It is not a coverage measure, not a count of executions and says nothing about whether those tests pass. ERPNext’s 6 includes 1 authentication setup test, and 3 of Razorpay’s 37 are live-mode tests run separately (34 run in CI). CI results are historical. The last runs were 29 August (Automation Exercise), 14 September (Razorpay) and 22 October 2026 (RESTful Booker, whose latest commit only added a manual workflow trigger), and all three passed. ERPNext’s last green run was 4 September; its latest run, on 22 October 2026, failed because the hosted test instance it needs is gone (by my reading of the job log). I checked all four run lists on 22 October 2026. CI is configured with retries.
+                        136 counts unique test definitions, counted from each repository’s test files at the commit shown here and cited on its project page (the same list <code>playwright test --list</code> prints): Automation Exercise 26 (<code>789d413</code>), ERPNext 6 (<code>8990014</code>), RESTful Booker 47 (<code>a385240</code>), Razorpay 37 (<code>da9e7a2</code>), WooCommerce 20 (<code>83db4c1</code>). It is not a coverage measure, not a count of executions and says nothing about whether those tests pass. ERPNext’s 6 includes 1 authentication setup test, 3 of Razorpay’s 37 are live-mode tests run separately (34 run in CI), and WooCommerce’s 20 is 19 scenarios plus 1 smoke test. CI results are historical. The last runs were 29 August (Automation Exercise), 14 September (Razorpay), 22 October 2026 (RESTful Booker, whose latest commit only added a manual workflow trigger) and 1 December 2026 (WooCommerce, on commit <code>67abc28</code>, a documentation-only commit after the counted one), and all four passed. ERPNext’s last green run was 4 September; its latest run, on 22 October 2026, failed because the hosted test instance it needs is gone (by my reading of the job log). I checked the four older run lists on 22 October 2026 and the WooCommerce run list on 1 December 2026. CI is configured with retries in the four older projects; the WooCommerce suite runs with retries 0.
                     </p>
                 </div>
 
@@ -670,7 +681,7 @@
                         </h2>
                     </div>
                     <p class="section-intro">
-                        Four independent GitHub projects showcasing 116 unique automated test definitions. These public projects demonstrate my testing approach, automation architecture, and technical decision-making across UI automation, API testing, payment gateway QA, and test infrastructure.
+                        Five independent GitHub projects showcasing 136 unique automated test definitions. These public projects demonstrate my testing approach, automation architecture, and technical decision-making across UI automation, API testing, payment gateway QA, and test infrastructure.
                     </p>
                 </header>
 
@@ -766,7 +777,110 @@
                     </article>
 
 
-                    <!-- PROJECT 2: RESTFUL BOOKER TYPESCRIPT API AUTOMATION -->
+                    <!-- PROJECT 2: WOOCOMMERCE STORE QA AUTOMATION -->
+
+                    <article class="project-card">
+
+                        <div class="project-img-wrapper cover-wrap"><!-- cover:woocommerce --><svg class="cv cv-woocommerce cv-wide" viewBox="0 0 1200 630" role="img" aria-labelledby="cv-woocommerce-wide-t cv-woocommerce-wide-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="cv-woocommerce-wide-t">WooCommerce Store QA Automation: project cover</title><desc id="cv-woocommerce-wide-d">Cover for WooCommerce Store QA Automation: 20 test definitions (19 scenarios + 1 smoke). Flow covered by the suite: boot a fresh store, check catalogue prices, the cart and stock rules, coupons and totals, then check the order in the customer's account and in wp-admin. Built with Playwright, TypeScript, WordPress Playground.</desc><style>:where(.cv){font-family:"IBM Plex Sans","Segoe UI",system-ui,Roboto,Arial,sans-serif;--cv-serif:"Source Serif 4",Georgia,serif;--cv-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;--cv-bg:#eff4f0;--cv-card:#fff;--cv-line:#b5c4bd;--cv-fg:#182522;--cv-mute:#53635f;--cv-on:#fff}
+:where(.cv-woocommerce){--cv-accent:#075e54;--cv-soft:#e5f3ef}
+@supports (color:light-dark(#000,#fff)){:where(.cv){--cv-bg:light-dark(#eff4f0,#141d1a);--cv-card:light-dark(#fff,#1a2521);--cv-line:light-dark(#b5c4bd,#3e504a);--cv-fg:light-dark(#182522,#eef3f0);--cv-mute:light-dark(#53635f,#a3b3ad);--cv-on:light-dark(#fff,#0e1513)}:where(.cv-woocommerce){--cv-accent:light-dark(#075e54,#4fc7b4);--cv-soft:light-dark(#e5f3ef,#173029)}}
+.cv-woocommerce.cv-wide{display:block;width:100%;height:auto}
+.cv-woocommerce.cv-wide .bg{fill:var(--cv-bg)}.cv-woocommerce.cv-wide .stripe{fill:var(--cv-accent)}.cv-woocommerce.cv-wide .panel{fill:var(--cv-card);stroke:var(--cv-line);stroke-width:2}
+.cv-woocommerce.cv-wide .node{fill:var(--cv-card);stroke:var(--cv-line);stroke-width:2}.cv-woocommerce.cv-wide .hot{fill:var(--cv-soft);stroke:var(--cv-accent);stroke-width:3}
+.cv-woocommerce.cv-wide .badge{fill:var(--cv-accent)}.cv-woocommerce.cv-wide .arrow{stroke:var(--cv-accent);stroke-width:3;fill:none}.cv-woocommerce.cv-wide .head{fill:var(--cv-accent)}
+.cv-woocommerce.cv-wide text{fill:var(--cv-fg);font-weight:600}
+.cv-woocommerce.cv-wide .mute{fill:var(--cv-mute);font-weight:500}.cv-woocommerce.cv-wide .num{fill:var(--cv-on);font-family:var(--cv-mono);font-size:17px;font-weight:500}
+.cv-woocommerce.cv-wide .title{font-family:var(--cv-serif);font-weight:600;letter-spacing:-0.5px}.cv-woocommerce.cv-wide .count{font-family:var(--cv-mono);font-weight:500;letter-spacing:-2px}
+.cv-woocommerce.cv-wide .countl,.cv-woocommerce.cv-wide .sub,.cv-woocommerce.cv-wide .stack,.cv-woocommerce.cv-wide .dom,.cv-woocommerce.cv-wide .ns{font-family:var(--cv-mono);font-weight:400}
+.cv-woocommerce.cv-wide .eyebrow{fill:var(--cv-accent);font-family:var(--cv-mono);font-size:22px;font-weight:500;letter-spacing:2px}
+.cv-woocommerce.cv-wide .title{font-size:60px}.cv-woocommerce.cv-wide .count{fill:var(--cv-accent);font-size:148px}
+.cv-woocommerce.cv-wide .countl{font-size:26px}.cv-woocommerce.cv-wide .sub{font-size:22px}.cv-woocommerce.cv-wide .stack{font-size:23px}.cv-woocommerce.cv-wide .cap{font-size:25px;font-weight:500}.cv-woocommerce.cv-wide .dom{font-size:20px}
+.cv-woocommerce.cv-wide .nl{font-size:31px;font-weight:600}.cv-woocommerce.cv-wide .ns{font-size:19px}
+@container (max-width:559px){.cv-woocommerce.cv-wide{display:none}}</style><defs><marker id="cv-woocommerce-wide-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bg" width="1200" height="630"/><rect class="stripe" width="16" height="630"/><text class="eyebrow" x="64" y="76">E2E TEST AUTOMATION · E-COMMERCE</text><text class="title" x="64" y="150">WooCommerce</text><text class="title" x="64" y="214">Store QA</text><text class="title" x="64" y="278">Automation</text><text class="stack mute" x="64" y="334">Playwright · TypeScript · WordPress Playground</text><text class="count" x="1136" y="200" text-anchor="end">20</text><text class="countl" x="1136" y="246" text-anchor="end">test definitions</text><text class="sub mute" x="1136" y="286" text-anchor="end">19 scenarios + 1 smoke</text><rect class="panel" x="40" y="348" width="1120" height="206" rx="20"/><rect class="node" x="64" y="372" width="180" height="108" rx="12"/><circle class="badge" cx="88" cy="396" r="14"/><text class="num" x="88" y="396" text-anchor="middle" dominant-baseline="central">1</text><text class="nl" x="154" y="442" text-anchor="middle">Store</text><text class="ns mute" x="154" y="468" text-anchor="middle">fresh boot</text><path class="arrow" d="M250 426H277" marker-end="url(#cv-woocommerce-wide-a)"/><rect class="node" x="287" y="372" width="180" height="108" rx="12"/><circle class="badge" cx="311" cy="396" r="14"/><text class="num" x="311" y="396" text-anchor="middle" dominant-baseline="central">2</text><text class="nl" x="377" y="442" text-anchor="middle">Catalogue</text><text class="ns mute" x="377" y="468" text-anchor="middle">prices</text><path class="arrow" d="M473 426H500" marker-end="url(#cv-woocommerce-wide-a)"/><rect class="node" x="510" y="372" width="180" height="108" rx="12"/><circle class="badge" cx="534" cy="396" r="14"/><text class="num" x="534" y="396" text-anchor="middle" dominant-baseline="central">3</text><text class="nl" x="600" y="442" text-anchor="middle">Cart</text><text class="ns mute" x="600" y="468" text-anchor="middle">stock</text><path class="arrow" d="M696 426H723" marker-end="url(#cv-woocommerce-wide-a)"/><rect class="node" x="733" y="372" width="180" height="108" rx="12"/><circle class="badge" cx="757" cy="396" r="14"/><text class="num" x="757" y="396" text-anchor="middle" dominant-baseline="central">4</text><text class="nl" x="823" y="442" text-anchor="middle">Coupons</text><text class="ns mute" x="823" y="468" text-anchor="middle">totals</text><path class="arrow" d="M919 426H946" marker-end="url(#cv-woocommerce-wide-a)"/><rect class="node" x="956" y="372" width="180" height="108" rx="12"/><circle class="badge" cx="980" cy="396" r="14"/><text class="num" x="980" y="396" text-anchor="middle" dominant-baseline="central">5</text><text class="nl" x="1046" y="442" text-anchor="middle">Order</text><text class="ns mute" x="1046" y="468" text-anchor="middle">account + admin</text><text class="cap mute" x="64" y="528">Three injected faults, each caught by its intended tests</text><text class="dom mute" x="1136" y="598" text-anchor="end">sayedasif.com</text></svg><svg class="cv cv-woocommerce cv-narrow" viewBox="0 0 640 604" role="img" aria-labelledby="cv-woocommerce-narrow-t cv-woocommerce-narrow-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="cv-woocommerce-narrow-t">WooCommerce Store QA Automation: project cover</title><desc id="cv-woocommerce-narrow-d">Cover for WooCommerce Store QA Automation: 20 test definitions (19 scenarios + 1 smoke). Flow covered by the suite: boot a fresh store, check catalogue prices, the cart and stock rules, coupons and totals, then check the order in the customer's account and in wp-admin. Built with Playwright, TypeScript, WordPress Playground.</desc><style>:where(.cv){font-family:"IBM Plex Sans","Segoe UI",system-ui,Roboto,Arial,sans-serif;--cv-serif:"Source Serif 4",Georgia,serif;--cv-mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;--cv-bg:#eff4f0;--cv-card:#fff;--cv-line:#b5c4bd;--cv-fg:#182522;--cv-mute:#53635f;--cv-on:#fff}
+:where(.cv-woocommerce){--cv-accent:#075e54;--cv-soft:#e5f3ef}
+@supports (color:light-dark(#000,#fff)){:where(.cv){--cv-bg:light-dark(#eff4f0,#141d1a);--cv-card:light-dark(#fff,#1a2521);--cv-line:light-dark(#b5c4bd,#3e504a);--cv-fg:light-dark(#182522,#eef3f0);--cv-mute:light-dark(#53635f,#a3b3ad);--cv-on:light-dark(#fff,#0e1513)}:where(.cv-woocommerce){--cv-accent:light-dark(#075e54,#4fc7b4);--cv-soft:light-dark(#e5f3ef,#173029)}}
+.cv-woocommerce.cv-narrow{display:block;width:100%;height:auto}
+.cv-woocommerce.cv-narrow .bg{fill:var(--cv-bg)}.cv-woocommerce.cv-narrow .stripe{fill:var(--cv-accent)}.cv-woocommerce.cv-narrow .panel{fill:var(--cv-card);stroke:var(--cv-line);stroke-width:2}
+.cv-woocommerce.cv-narrow .node{fill:var(--cv-card);stroke:var(--cv-line);stroke-width:2}.cv-woocommerce.cv-narrow .hot{fill:var(--cv-soft);stroke:var(--cv-accent);stroke-width:3}
+.cv-woocommerce.cv-narrow .badge{fill:var(--cv-accent)}.cv-woocommerce.cv-narrow .arrow{stroke:var(--cv-accent);stroke-width:3;fill:none}.cv-woocommerce.cv-narrow .head{fill:var(--cv-accent)}
+.cv-woocommerce.cv-narrow text{fill:var(--cv-fg);font-weight:600}
+.cv-woocommerce.cv-narrow .mute{fill:var(--cv-mute);font-weight:500}.cv-woocommerce.cv-narrow .num{fill:var(--cv-on);font-family:var(--cv-mono);font-size:17px;font-weight:500}
+.cv-woocommerce.cv-narrow .title{font-family:var(--cv-serif);font-weight:600;letter-spacing:-0.5px}.cv-woocommerce.cv-narrow .count{font-family:var(--cv-mono);font-weight:500;letter-spacing:-2px}
+.cv-woocommerce.cv-narrow .countl,.cv-woocommerce.cv-narrow .sub,.cv-woocommerce.cv-narrow .stack,.cv-woocommerce.cv-narrow .dom,.cv-woocommerce.cv-narrow .ns{font-family:var(--cv-mono);font-weight:400}
+.cv-woocommerce.cv-narrow .title{font-size:54px}.cv-woocommerce.cv-narrow .count{fill:var(--cv-accent);font-size:100px}
+.cv-woocommerce.cv-narrow .countl{font-size:26px}.cv-woocommerce.cv-narrow .sub{font-size:22px}.cv-woocommerce.cv-narrow .stack{font-size:20px}.cv-woocommerce.cv-narrow .nl{font-size:30px;font-weight:600}
+.cv-woocommerce.cv-narrow{display:none}
+@container (max-width:559px){.cv-woocommerce.cv-narrow{display:block}}</style><defs><marker id="cv-woocommerce-narrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bg" width="640" height="604"/><rect class="stripe" width="14" height="604"/><text class="title" x="40" y="88">WooCommerce</text><text class="title" x="40" y="146">Store QA</text><text class="title" x="40" y="204">Automation</text><text class="count" x="40" y="304">20</text><text class="countl" x="176" y="304">test definitions</text><text class="sub mute" x="40" y="344">19 scenarios + 1 smoke</text><text class="stack mute" x="40" y="384">Playwright · TypeScript · WordPress Playground</text><rect class="node" x="40" y="414" width="168" height="72" rx="12"/><text class="nl" x="124" y="461" text-anchor="middle">Store</text><path class="arrow" d="M211 450H238" marker-end="url(#cv-woocommerce-narrow-a)"/><rect class="node" x="242" y="414" width="168" height="72" rx="12"/><text class="nl" x="326" y="461" text-anchor="middle">Catalogue</text><path class="arrow" d="M413 450H440" marker-end="url(#cv-woocommerce-narrow-a)"/><rect class="node" x="444" y="414" width="168" height="72" rx="12"/><text class="nl" x="528" y="461" text-anchor="middle">Cart</text><rect class="node" x="40" y="508" width="168" height="72" rx="12"/><text class="nl" x="124" y="555" text-anchor="middle">Coupons</text><path class="arrow" d="M211 544H238" marker-end="url(#cv-woocommerce-narrow-a)"/><rect class="node" x="242" y="508" width="168" height="72" rx="12"/><text class="nl" x="326" y="555" text-anchor="middle">Order</text><path class="arrow" d="M528 488V498H124V506" marker-end="url(#cv-woocommerce-narrow-a)"/></svg><!-- /cover:woocommerce --></div>
+
+                        <div class="project-content">
+
+                            <p class="project-category">E2E Test Automation &middot; E-commerce</p>
+
+                            <h3 class="project-title">
+                                WooCommerce Store QA Automation
+                            </h3>
+
+                            <p class="project-desc">
+                                Independent sample pilot: Playwright and TypeScript tests for a WooCommerce store that
+                                WordPress Playground rebuilds from scratch on every run. 19 scenarios cover catalogue
+                                prices, cart and stock rules, coupons, totals, guest and logged-in checkout, and the
+                                order in My Account and wp-admin; one smoke test checks the environment. Three injected
+                                faults were each caught by the tests meant to catch them. Counted at commit
+                                <code>83db4c1</code>.
+                            </p>
+
+                            <p class="project-note">
+                                Limits: a disposable test store on SQLite, not production; Cash on Delivery only, no
+                                online gateway tested; no WooCommerce product defects found; a critical error seen in
+                                CHK-02 during development has not been reproduced since; faults were injected for only
+                                4 of the 19 scenarios; a non-fatal SQLite error on the wp-admin Orders month filter is
+                                an environment limitation.
+                            </p>
+
+                            <p class="project-metrics">
+                                <span class="project-count">20 Tests</span>
+                                <span class="status status-pass">Last CI Run: Passed (1 Dec 2026); 120 of 120 executions in 4 runs passed, retries 0</span>
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-pill">Playwright Test</span>
+                                <span class="tech-pill">TypeScript</span>
+                                <span class="tech-pill">WordPress Playground</span>
+                                <span class="tech-pill">SQLite</span>
+                                <span class="tech-pill">GitHub Actions</span>
+                            </div>
+
+                            <div class="project-actions">
+                                <a
+                                    href="https://github.com/Open83/woocommerce-pilot-qa"
+                                    class="btn btn-primary"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i>
+                                    Inspect on GitHub
+                                </a>
+                                <a
+                                    href="/projects/woocommerce-store-qa-automation/"
+                                    class="btn btn-secondary"
+                                >
+                                    Case Study
+                                </a>
+                                <a
+                                    href="https://github.com/Open83/woocommerce-pilot-qa/actions/workflows/e2e.yml"
+                                    class="arrow-link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    CI Run History
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PROJECT 3: RESTFUL BOOKER TYPESCRIPT API AUTOMATION -->
 
                     <article class="project-card">
 
@@ -858,7 +972,7 @@
                     </article>
 
 
-                    <!-- PROJECT 3: ERPNEXT QA AUTOMATION -->
+                    <!-- PROJECT 4: ERPNEXT QA AUTOMATION -->
 
                     <article class="project-card">
 
@@ -945,7 +1059,7 @@
                     </article>
 
 
-                    <!-- PROJECT 4: AUTOMATION EXERCISE (PRACTICE SITE) -->
+                    <!-- PROJECT 5: AUTOMATION EXERCISE (PRACTICE SITE) -->
 
                     <article class="project-card">
 

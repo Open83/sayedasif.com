@@ -21,6 +21,25 @@
       "desc": "Flow covered by the suite: create an order, verify the payment signature, receive a webhook, check its HMAC over the raw request body, update the order state."
     },
     {
+      "slug": "woocommerce",
+      "name": "WooCommerce Store QA Automation",
+      "eyebrow": "E2E TEST AUTOMATION · E-COMMERCE",
+      "title": ["WooCommerce", "Store QA", "Automation"],
+      "count": 20,
+      "countSub": "19 scenarios + 1 smoke",
+      "stack": "Playwright · TypeScript · WordPress Playground",
+      "caption": "Three injected faults, each caught by its intended tests",
+      "colors": { "accent": "#075e54", "soft": "#e5f3ef", "accentDark": "#4fc7b4", "softDark": "#173029" },
+      "flow": [
+        ["Store", "fresh boot"],
+        ["Catalogue", "prices"],
+        ["Cart", "stock"],
+        ["Coupons", "totals"],
+        ["Order", "account + admin"]
+      ],
+      "desc": "Flow covered by the suite: boot a fresh store, check catalogue prices, the cart and stock rules, coupons and totals, then check the order in the customer's account and in wp-admin."
+    },
+    {
       "slug": "restful-booker",
       "name": "RESTful Booker TypeScript API Automation",
       "eyebrow": "API AUTOMATION",

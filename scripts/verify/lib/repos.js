@@ -1,5 +1,5 @@
 'use strict';
-/* Clones the four public project repositories at the commits the site cites, and counts their tests from the spec files. */
+/* Clones the five public project repositories at the commits the site cites, and counts their tests from the spec files. */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -42,7 +42,7 @@ function walk(dir, out = []) {
 /**
  * Counts test definitions from the source files: lines that open test('...'), it('...') or setup('...').
  * test.describe(...) and commented-out lines are not counted. This matches `playwright test --list` for these repos,
- * which have no parametrised or looped tests (checked when this was written: 37 / 47 / 6 / 26).
+ * which have no parametrised or looped tests (checked when this was written: 37 / 47 / 6 / 26; WooCommerce 20 added later and confirmed with playwright test --list).
  */
 function countTests(dir, repo) {
   // test( / it( / setup( at the start of a line, with the title string on the same line or the next
