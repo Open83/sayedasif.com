@@ -7,7 +7,7 @@
   "footerDisclaimer": "Employer project work is confidential and shown only in general terms. No client names, data or system details are published.",
 
   "whatsapp": {
-    "message": "Hi Sayed, I found your portfolio (sayedasif.com) and would like to discuss a QA opportunity."
+    "message": "Hi Sayed, I found your website sayedasif.com and would like to discuss a QA opportunity with you.\n\nI'm reaching out about: (a job role / a testing project)\n\nName:\nCompany:"
   },
   "_phone": "Kept in pieces so the repository never holds the number as one searchable string; run.js assembles digits, display and the wa.me prefix.",
   "phone": { "parts": ["98", "675", "74386"], "countryCode": "91", "email": "sayedasif83838@gmail.com" },

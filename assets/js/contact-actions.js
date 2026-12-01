@@ -13,10 +13,13 @@
     "use strict";
 
     /* ---- Pre-filled WhatsApp message: edit it here. The visitor still taps send. ---- */
-    var WA_MESSAGE = "Hi Sayed, I found your portfolio (sayedasif.com) and would like to discuss a QA opportunity.";
+    var WA_MESSAGE = "Hi Sayed, I found your website sayedasif.com and would like to discuss a QA opportunity with you.\n\nI'm reaching out about: (a job role / a testing project)\n\nName:\nCompany:";
 
     /* Country code first, then the ten digits in pieces. */
     var PARTS = ["91", "98", "675", "74386"];
+
+    /* encodeURIComponent leaves the apostrophe as it is; browsers write it as %27 in a query, so encode it here too. */
+    function encodeText(text) { return encodeURIComponent(text).replace(/'/g, "%27"); }
 
     function allDigits() { return PARTS.join(""); }
     function displayNumber() { return "+" + PARTS[0] + " " + PARTS.slice(1).join(""); }
@@ -33,7 +36,7 @@
         wa.addEventListener("click", function (event) {
             event.preventDefault();
 
-            var url = "https://wa.me/" + allDigits() + "?text=" + encodeURIComponent(WA_MESSAGE);
+            var url = "https://wa.me/" + allDigits() + "?text=" + encodeText(WA_MESSAGE);
 
             /* "noopener" is deliberately not in the features string: it makes window.open()
                return null even when the tab opened, so a blocked popup could not be told

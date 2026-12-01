@@ -45,6 +45,8 @@ async function run(ctx) {
   const r = result(13, 'WhatsApp button: every page, no number in markup, click URL/text, 44px, no overlap at 1280/390');
   const URL_PREFIX = ex.whatsapp.urlPrefix;
   const MESSAGE = ex.whatsapp.message;
+  // encodeURIComponent plus the apostrophe as %27, which is how the button writes it and how browsers serialise a query
+  const ENCODED = encodeURIComponent(MESSAGE).replace(/'/g, "%27");
   const PHONE_DIGITS = ex.phone.digits;
 
   // ------------------------------------------------------------------ A. static markup on every page
@@ -191,7 +193,7 @@ async function run(ctx) {
     await popup.waitForURL((u) => u.toString().startsWith(URL_PREFIX), { timeout: 5000 }).catch(() => {});
     const opened = popup.url();
     const text = (() => { try { return new URL(opened).searchParams.get('text'); } catch { return null; } })();
-    r.expect(opened === URL_PREFIX + encodeURIComponent(MESSAGE), `${vp.name}: click opens exactly ${URL_PREFIX}<encodeURIComponent(message)>`, opened.replace(/%20/g, ' ').slice(0, 110));
+    r.expect(opened === URL_PREFIX + ENCODED, `${vp.name}: click opens exactly ${URL_PREFIX}<encodeURIComponent(message)>`, opened.replace(/%20/g, ' ').slice(0, 110));
     r.expect(text === MESSAGE, `${vp.name}: decoded text equals the agreed message`, text);
     r.expect(page.url() === baseUrl + url && context.pages().length === before + 1, `${vp.name}: current tab stays on the page; exactly one new tab`, `${page.url().replace(baseUrl, '')}, tabs ${before} -> ${context.pages().length}`);
     r.expect(await popup.evaluate(() => window.opener === null), `${vp.name}: new tab has no opener (noopener behaviour kept)`, 'window.opener === null');
@@ -204,7 +206,7 @@ async function run(ctx) {
     r.expect(ring.matches && ring.style !== 'none' && ring.width >= 2 && ratio(ring.color, 'rgb(255,255,255)') >= 3, `${vp.name}: visible focus ring (${ring.width}px ${ring.style}, ${ring.color}, ${ratio(ring.color, 'rgb(255,255,255)').toFixed(1)}:1 on white)`, JSON.stringify(ring));
     const [popup2] = await Promise.all([context.waitForEvent('page'), page.keyboard.press('Enter')]);
     await popup2.waitForURL((u) => u.toString().startsWith(URL_PREFIX), { timeout: 5000 }).catch(() => {});
-    r.expect(popup2.url() === URL_PREFIX + encodeURIComponent(MESSAGE), `${vp.name}: Enter on the focused button does the same`, popup2.url().slice(0, 60) + '…');
+    r.expect(popup2.url() === URL_PREFIX + ENCODED, `${vp.name}: Enter on the focused button does the same`, popup2.url().slice(0, 60) + '…');
     await context.close();
 
     // popup blocked: the same URL opens in the current tab
@@ -216,7 +218,7 @@ async function run(ctx) {
     await page.waitForTimeout(500);
     await page.click('[data-whatsapp]');
     await page.waitForURL((u) => u.toString().startsWith(URL_PREFIX), { timeout: 5000 }).catch(() => {});
-    r.expect(page.url() === URL_PREFIX + encodeURIComponent(MESSAGE), `${vp.name}: popup blocked (window.open returns null) -> same URL in the current tab`, page.url().slice(0, 60) + '…');
+    r.expect(page.url() === URL_PREFIX + ENCODED, `${vp.name}: popup blocked (window.open returns null) -> same URL in the current tab`, page.url().slice(0, 60) + '…');
     await context.close();
   }
 
