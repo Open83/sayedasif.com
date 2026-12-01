@@ -104,7 +104,7 @@
         /* =========================================================
            1. PAGE HEADER: editorial split. Problem-first statement
               and actions on the left; a white brief on the right
-              (availability, scope rule, index of the four services).
+              (availability, scope rule, index of the five services).
         ========================================================= */
 
         .svc-hero {
@@ -1052,6 +1052,7 @@
                             <li><a href="#svc-api"><span class="svc-num">02</span> API Testing</a></li>
                             <li><a href="#svc-automation"><span class="svc-num">03</span> Playwright Test Automation</a></li>
                             <li><a href="#svc-payments"><span class="svc-num">04</span> Payment Workflow Testing</a></li>
+                            <li><a href="#svc-pilot"><span class="svc-num">05</span> Fixed-scope automation pilot</a></li>
                         </ol>
                     </nav>
 
@@ -1074,7 +1075,7 @@
                         <h2 id="core-services-heading" class="section-title">What I Can Test For You</h2>
                     </div>
                     <p class="section-intro">
-                        Four focused services. Each engagement is scoped to your application
+                        Five focused services. Each engagement is scoped to your application
                         and agreed up front, so you know what is covered and what you will receive.
                     </p>
                 </header>
@@ -1214,6 +1215,40 @@
                         </div>
                     </li>
 
+                    <li class="svc-row" id="svc-pilot">
+                        <!-- TODO(owner): pricing and duration for the fixed-scope automation pilot package. Left out on purpose: this service states no price, duration or guarantee until you fill it in. -->
+                        <div class="svc-name">
+                            <span class="svc-num">05</span>
+                            <span class="svc-icon" aria-hidden="true"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#flask"/></svg></i></span>
+                            <h3>Fixed-scope automation pilot</h3>
+                        </div>
+
+                        <div class="svc-col">
+                            <h4>What is covered</h4>
+                            <ul>
+                                <li>A short scope, agreed and written down first, with what is out of scope</li>
+                                <li>Playwright tests for that scope</li>
+                                <li>The tests run in CI on every change</li>
+                                <li>Proof that the tests can fail: the system under test is deliberately broken and the unchanged tests are run</li>
+                                <li>A report of the results that also lists what was not tested</li>
+                            </ul>
+                        </div>
+
+                        <div class="svc-col">
+                            <h4>Typical deliverables</h4>
+                            <ul>
+                                <li>Scope document</li>
+                                <li>Test suite (source code)</li>
+                                <li>CI workflow</li>
+                                <li>Results and limits report</li>
+                            </ul>
+                        </div>
+
+                        <div class="svc-proof">
+                            <a class="service-link" href="#proof-pilot">Related proof of work &darr;</a>
+                        </div>
+                    </li>
+
                 </ol>
 
             </div>
@@ -1312,6 +1347,25 @@
                             <div><dt>Tools</dt><dd>Playwright Test (API and UI), Express, SQLite, GitHub Actions.</dd></div>
                             <div><dt>What was automated</dt><dd>37 test definitions; 34 run in CI, 3 need live Test Mode credentials and are run manually.</dd></div>
                             <div class="proof-limit"><dt>Limitations</dt><dd>Sandbox only. Playwright drove a real Checkout payment in one documented session, but that session is not a committed, repeatable test. No webhook from Razorpay itself was observed arriving, and no successful live refund was completed.</dd></div>
+                        </dl>
+                    </article>
+
+                    <article class="proof-pair" id="proof-pilot">
+                        <div class="proof-pair-head">
+                            <p class="kicker"><span class="kicker-num">05</span> <span class="proof-tag">Fixed-scope automation pilot</span></p>
+                            <h3>WooCommerce Store QA Automation</h3>
+                            <div class="proof-links">
+                                <a class="arrow-link" href="/projects/woocommerce-store-qa-automation/">Project page</a>
+                                <a class="arrow-link" href="/evidence/#proof-of-failure">Proof of failure</a>
+                                <a class="arrow-link" href="https://github.com/Open83/woocommerce-pilot-qa" target="_blank" rel="noopener noreferrer">GitHub repository<span class="sr-only"> (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                        <dl class="meta-list proof-facts">
+                            <div><dt>What was tested</dt><dd>A sample WooCommerce store, rebuilt from scratch on every run: catalogue prices, cart and stock rules, coupons, totals, guest and logged-in checkout, and the order in My Account and wp-admin. 19 scenarios plus one smoke test.</dd></div>
+                            <div><dt>Why it matters</dt><dd>It is the whole pilot sequence on a small, controlled system: a written scope, Playwright tests, CI on every change, three injected faults each caught by the tests meant to catch them, and a report that lists what was not tested.</dd></div>
+                            <div><dt>Tools</dt><dd>Playwright Test, TypeScript, WordPress Playground, GitHub Actions.</dd></div>
+                            <div><dt>What was automated</dt><dd>20 test definitions (19 scenarios + 1 smoke). Four CI runs on 1 December 2026: 120 of 120 executions passed, retries 0.</dd></div>
+                            <div class="proof-limit"><dt>Limitations</dt><dd>A sample pilot on a disposable test store (SQLite), not client work or production. Cash on Delivery only: no online payment gateway was tested. No WooCommerce product defects were found. Faults were injected for only 4 of the 19 scenarios. A WordPress critical error seen in CHK-02 during development has not been reproduced, and its cause is unknown.</dd></div>
                         </dl>
                     </article>
 
@@ -1658,6 +1712,7 @@
                                     <option value="API testing">API testing</option>
                                     <option value="Playwright test automation">Playwright test automation</option>
                                     <option value="Payment workflow testing">Payment workflow testing</option>
+                                    <option value="Fixed-scope automation pilot">Fixed-scope automation pilot</option>
                                     <option value="Not sure yet">Not sure yet</option>
                                 </select>
                                 <span class="field-error" id="svc-service-error" aria-live="polite"></span>
