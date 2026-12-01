@@ -12,9 +12,7 @@
   "_phone": "Kept in pieces so the repository never holds the number as one searchable string; run.js assembles digits, display and the wa.me prefix.",
   "phone": { "parts": ["98", "675", "74386"], "countryCode": "91", "email": "sayedasif83838@gmail.com" },
 
-  "pendingTodos": [
-    { "file": "services/index.html", "text": "pricing and duration for the fixed-scope automation pilot package" }
-  ],
+  "pendingTodos": [],
 
   "redirects": [
     { "from": "/capabilities/", "to": "/" },

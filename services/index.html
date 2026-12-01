@@ -8,7 +8,7 @@
 
     <meta
         name="description"
-        content="Freelance software testing and QA automation: manual, API, Playwright and payment workflow testing, with scope agreed before work begins."
+        content="Freelance software testing and QA automation: manual, API, Playwright and payment workflow testing, with scope agreed before work begins. Starter check from ₹15,000, fixed-scope automation pilot from ₹45,000."
     >
 
     <meta name="author" content="Sayed Asif">
@@ -73,7 +73,9 @@
                         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manual and Functional Testing" } },
                         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "API Testing" } },
                         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Playwright Test Automation" } },
-                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Payment Workflow Testing" } }
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Payment Workflow Testing" } },
+                        { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 15000, "priceCurrency": "INR" }, "description": "Up to 5 critical flows, Playwright tests and CI, and a short results note. International from 250 USD.", "itemOffered": { "@type": "Service", "name": "Starter check" } },
+                        { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 45000, "priceCurrency": "INR" }, "description": "Up to 15 scenarios, scope document, test suite, CI workflow, proof of failure, and a results and limits report. Typical duration about 4 weeks, part-time. International from 750 USD.", "itemOffered": { "@type": "Service", "name": "Fixed-scope automation pilot" } }
                     ]
                 }
             }
@@ -324,6 +326,63 @@
 
         .svc-col .callout {
             font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+
+        /* Price line in the pilot row, above its proof link */
+        .svc-price {
+            margin-bottom: var(--space-3);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-text-muted);
+        }
+
+        .svc-price strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--color-heading);
+        }
+
+        /* Pricing table under the service rows */
+        .pricing {
+            margin-top: var(--space-8);
+        }
+
+        .pricing-title {
+            margin-bottom: var(--space-4);
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .pricing .table-wrap tbody th {
+            min-width: 11rem;
+            vertical-align: top;
+        }
+
+        .pricing .price-line {
+            display: block;
+            margin-top: var(--space-1);
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--color-heading);
+        }
+
+        .pricing .price-intl {
+            display: block;
+            font-size: var(--text-sm);
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        .pricing-note {
+            max-width: 72ch;
+            margin-top: var(--space-4);
+            font-size: var(--text-base);
             line-height: 1.6;
         }
 
@@ -1217,7 +1276,6 @@
                     </li>
 
                     <li class="svc-row" id="svc-pilot">
-                        <!-- TODO(owner): pricing and duration for the fixed-scope automation pilot package. Left out on purpose: this service states no price, duration or guarantee until you fill it in. -->
                         <div class="svc-name">
                             <span class="svc-num">05</span>
                             <span class="svc-icon" aria-hidden="true"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#flask"/></svg></i></span>
@@ -1227,7 +1285,7 @@
                         <div class="svc-col">
                             <h4>What is covered</h4>
                             <ul>
-                                <li>A short scope, agreed and written down first, with what is out of scope</li>
+                                <li>Up to 15 scenarios, with a short scope agreed and written down first, including what is out of scope</li>
                                 <li>Playwright tests for that scope</li>
                                 <li>The tests run in CI on every change</li>
                                 <li>Proof that the tests can fail: the system under test is deliberately broken and the unchanged tests are run</li>
@@ -1241,16 +1299,62 @@
                                 <li>Scope document</li>
                                 <li>Test suite (source code)</li>
                                 <li>CI workflow</li>
+                                <li>Proof of failure</li>
                                 <li>Results and limits report</li>
                             </ul>
                         </div>
 
                         <div class="svc-proof">
+                            <p class="svc-price"><strong>From &#8377;45,000</strong> International from $750. Typical duration: about 4 weeks, part-time. <a href="#pricing">See pricing</a>.</p>
                             <a class="service-link" href="#proof-pilot">Related proof of work &darr;</a>
                         </div>
                     </li>
 
                 </ol>
+
+                <div class="pricing" id="pricing">
+                    <h3 class="pricing-title">Pricing</h3>
+
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Pricing">
+                        <table>
+                            <caption class="sr-only">Prices for the Starter check, the fixed-scope automation pilot and additional work</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Package and price</th>
+                                    <th scope="col">What it covers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">
+                                        <a href="#pilot">Starter check</a>
+                                        <span class="price-line">From &#8377;15,000</span>
+                                        <span class="price-intl">International from $250</span>
+                                    </th>
+                                    <td>Up to 5 critical flows, Playwright tests and CI, and a short results note.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">
+                                        <a href="#svc-pilot">Fixed-scope automation pilot</a>
+                                        <span class="price-line">From &#8377;45,000</span>
+                                        <span class="price-intl">International from $750</span>
+                                    </th>
+                                    <td>Up to 15 scenarios, scope document, test suite, CI workflow, proof of failure, and a results and limits report. Typical duration: about 4 weeks, part-time.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">
+                                        Additional work
+                                        <span class="price-line">&#8377;600/hour</span>
+                                        <span class="price-intl">International $15/hour</span>
+                                    </th>
+                                    <td>Agreed in writing before starting.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="pricing-note">Final price is fixed after a short scoping call, once I&rsquo;ve seen the application.</p>
+                </div>
 
             </div>
         </section>
@@ -1366,7 +1470,7 @@
                             <div><dt>Why it matters</dt><dd>It is the whole pilot sequence on a small, controlled system: a written scope, Playwright tests, CI on every change, three injected faults each caught by the tests meant to catch them, and a report that lists what was not tested.</dd></div>
                             <div><dt>Tools</dt><dd>Playwright Test, TypeScript, WordPress Playground, GitHub Actions.</dd></div>
                             <div><dt>What was automated</dt><dd>20 test definitions (19 scenarios + 1 smoke). Four CI runs on 1 December 2026: 120 of 120 executions passed, retries 0.</dd></div>
-                            <div class="proof-limit"><dt>Limitations</dt><dd>A sample pilot on a disposable test store (SQLite), not client work or production. Cash on Delivery only: no online payment gateway was tested. No WooCommerce product defects were found. Faults were injected for only 4 of the 19 scenarios. A WordPress critical error seen in CHK-02 during development has not been reproduced, and its cause is unknown.</dd></div>
+                            <div class="proof-limit"><dt>Limitations</dt><dd>A sample pilot on a disposable test store (SQLite), not client work or production. Cash on Delivery only: no online payment gateway was tested. No WooCommerce product defects were found. Faults were injected for only 4 of the 19 scenarios. A WordPress critical error seen in CHK-02 during development has not been reproduced, and its cause is unknown. This sample has 19 scenarios; the pilot package covers up to 15.</dd></div>
                         </dl>
                     </article>
 
@@ -1434,18 +1538,19 @@
                 <header class="section-head section-head-split">
                     <div>
                         <p class="kicker"><span class="kicker-num">04</span> First engagement</p>
-                        <h2 id="pilot-heading" class="section-title">A Small First Engagement</h2>
+                        <h2 id="pilot-heading" class="section-title">Starter check</h2>
                     </div>
                     <p class="section-intro">
-                        If you are not sure how much testing you need, start with a fixed-scope pilot: one limited piece of
-                        work, so you can see how I work on your product before committing to more.
+                        If you are not sure how much testing you need, start with a Starter check: a small, fixed-scope
+                        piece of work, so you can see how I work on your product before committing to more. The larger
+                        <a href="#svc-pilot">fixed-scope automation pilot</a> is listed with the services above.
                     </p>
                 </header>
 
                 <dl class="pilot-terms">
                     <div>
                         <dt>Starting price</dt>
-                        <dd>Pilot from &#8377;15,000<small>A fixed price for one pilot: one feature, one API area or one user journey.</small></dd>
+                        <dd>From &#8377;15,000<small>International from $250. Up to 5 critical flows, Playwright tests and CI, and a short results note.</small></dd>
                     </div>
                     <div>
                         <dt>Reply time</dt>
@@ -1456,20 +1561,19 @@
                 <div class="compare">
 
                     <div class="compare-col">
-                        <h3>What a pilot could look like</h3>
+                        <h3>What a Starter check includes</h3>
                         <ul>
-                            <li>One feature, one API area or one user journey, with the scope and exclusions written down first</li>
-                            <li>Test scenarios for that area, or an automated check if automation is in scope</li>
-                            <li>Reproducible defect reports with evidence</li>
-                            <li>A short summary of what was tested, what was not, and what I would do next</li>
+                            <li>Up to 5 critical flows, with the scope and exclusions written down first</li>
+                            <li>Playwright tests for those flows, run in CI</li>
+                            <li>A short results note: what was tested, what was not, any defects found with steps to reproduce them, and what I would do next</li>
                         </ul>
                     </div>
 
                     <div class="compare-col">
                         <h3>How to ask for one</h3>
                         <ul>
-                            <li>Use the form below and describe the application and the area you are worried about</li>
-                            <li>Larger or ongoing work is quoted after the scope discussion.</li>
+                            <li>Use the form below and describe the application and the flows you are worried about</li>
+                            <li>Anything beyond the Starter check is priced as in the pricing table above</li>
                             <li>Nothing starts until the scope, access and deliverables are agreed</li>
                             <li>Work from my current employer is never part of an engagement</li>
                         </ul>
@@ -1638,11 +1742,11 @@
                     </details>
                     <details class="faq-item">
                         <summary>How long will the work take?</summary>
-                        <p>I do not give turnaround times before the scope is known. The timeline is agreed together with the scope. The reply time in the pilot section is how long my first answer to your enquiry takes, not a delivery time.</p>
+                        <p>I do not give a delivery date before the scope is known; the timeline is agreed together with the scope. A fixed-scope automation pilot typically takes about 4 weeks, part-time. The reply time in the Starter check section is how long my first answer to your enquiry takes, not a delivery time.</p>
                     </details>
                     <details class="faq-item">
                         <summary>What if something I need is outside the agreed scope?</summary>
-                        <p>I do not promise coverage of anything outside the agreed scope. If something falls outside it, we discuss it first. It is not added silently.</p>
+                        <p>I do not promise coverage of anything outside the agreed scope. If something falls outside it, we discuss it first. It is not added silently. Additional work is &#8377;600/hour (international $15/hour) and is agreed in writing before it starts.</p>
                     </details>
                 </div>
 
@@ -1713,6 +1817,7 @@
                                     <option value="API testing">API testing</option>
                                     <option value="Playwright test automation">Playwright test automation</option>
                                     <option value="Payment workflow testing">Payment workflow testing</option>
+                                    <option value="Starter check">Starter check</option>
                                     <option value="Fixed-scope automation pilot">Fixed-scope automation pilot</option>
                                     <option value="Not sure yet">Not sure yet</option>
                                 </select>
