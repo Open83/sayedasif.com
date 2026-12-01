@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>An Error I Could Not Reproduce | Sayed Asif</title>
+
+    <meta
+        name="description"
+        content="A WordPress critical error in a checkout test I could not reproduce: the debug switch I added, my mistake in its first version, and why the cause stays unknown."
+    >
+
+    <meta name="author" content="Sayed Asif">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="canonical" href="https://sayedasif.com/blog/investigating-an-error-i-could-not-reproduce/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="An Error I Could Not Reproduce | Sayed Asif">
+    <meta property="og:description" content="A critical error appeared in a checkout test during development and has not been reproduced. What I added to catch it, what I got wrong, and why I left the cause marked unknown.">
+    <meta property="og:url" content="https://sayedasif.com/blog/investigating-an-error-i-could-not-reproduce/">
+    <meta property="og:image" content="https://sayedasif.com/image/og-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Sayed Asif, Software QA Engineer: Playwright, API Testing, Payment Testing">
+    <meta property="og:site_name" content="Sayed Asif">
+    <meta property="article:published_time" content="2026-12-01">
+    <meta property="article:modified_time" content="2026-12-01">
+    <meta property="article:author" content="Sayed Asif">
+    <meta property="article:section" content="Test Automation">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="An Error I Could Not Reproduce | Sayed Asif">
+    <meta name="twitter:description" content="A checkout test hit a WordPress critical error that has not been reproduced. What I did, what I got wrong, and why the cause stays unknown.">
+    <meta name="twitter:image" content="https://sayedasif.com/image/og-share.jpg">
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://sayedasif.com/blog/investigating-an-error-i-could-not-reproduce/"
+                },
+                "headline": "Investigating an Error I Could Not Reproduce",
+                "description": "A WordPress critical error in a checkout test I could not reproduce: the debug switch I added, my mistake in its first version, and why the cause stays unknown.",
+                "image": "https://sayedasif.com/image/og-share.jpg",
+                "author": {
+                  "@type": "Person",
+                  "@id": "https://sayedasif.com/#person",
+                  "name": "Sayed Asif",
+                  "url": "https://sayedasif.com/"
+                },
+                "publisher": {
+                  "@type": "Person",
+                  "@id": "https://sayedasif.com/#person",
+                  "name": "Sayed Asif",
+                  "url": "https://sayedasif.com/"
+                },
+                "datePublished": "2026-12-01",
+                "dateModified": "2026-12-01",
+                "articleSection": "Test Automation",
+                "keywords": ["Playwright","test automation","flaky test investigation","debugging","WooCommerce","retries"]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sayedasif.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sayedasif.com/blog/" },
+                    { "@type": "ListItem", "position": 3, "name": "An error I could not reproduce", "item": "https://sayedasif.com/blog/investigating-an-error-i-could-not-reproduce/" }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- Global header/footer styles (single source of truth) -->
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F8F8F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="/assets/fonts/source-serif-4-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/analytics.js" data-ga4="G-BB81P8QC1J" async></script>
+    <script src="/assets/js/vercel-analytics.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/global-nav.css">
+    <style>
+
+        /* =========================================================
+           ARTICLE TEMPLATE: page layout only. Shared, unchanged, by
+           every article in /blog/ (keep the copies identical).
+           Tokens, type, .prose, .code-block, .table-wrap, .callout,
+           .status and .breadcrumb live in /assets/css/site.css.
+           Tokens only, no colour values.
+        ========================================================= */
+
+
+        /* =========================================================
+           1. ARTICLE HEADER: back link, topic, serif title, mono meta
+        ========================================================= */
+
+        .article-hero {
+            padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 3vw, 3.5rem));
+        }
+
+        .article-hero .breadcrumb {
+            margin-bottom: var(--space-6);
+        }
+
+        .article-head {
+            max-width: 52rem;
+            padding-bottom: var(--space-6);
+            border-bottom: 1px solid var(--color-heading);
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: var(--space-4);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            text-transform: uppercase;
+            color: var(--color-link);
+        }
+
+        .article-title {
+            font-size: clamp(2.125rem, 1.45rem + 2.6vw, 3.5rem);
+            line-height: 1.06;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-5);
+            margin-top: var(--space-5);
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            color: var(--color-text-muted);
+        }
+
+        .article-meta > * {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.5em;
+        }
+
+        .article-meta .ic {
+            align-self: center;
+            font-size: var(--text-xs);
+        }
+
+        .article-meta a {
+            font-weight: 500;
+        }
+
+
+        /* =========================================================
+           2. READING LAYOUT: a ~68ch prose column; the contents list
+              is an inline block on small screens and a sticky
+              margin column from 1100px.
+        ========================================================= */
+
+        .article-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 44rem);
+            gap: 0 var(--space-9);
+            padding-top: var(--space-2);
+            padding-bottom: var(--section-y);
+        }
+
+        .article-shell > * {
+            min-width: 0;
+        }
+
+        .article-body {
+            font-size: var(--text-md);
+        }
+
+        .article-body .article-lede {
+            font-size: var(--text-lg);
+            line-height: 1.65;
+            color: var(--color-heading);
+        }
+
+        .article-body h2 {
+            scroll-margin-top: calc(var(--header-h) + var(--space-5));
+            margin-top: 2.4em;
+            line-height: 1.15;
+        }
+
+        .article-body h3 {
+            margin-top: 2em;
+        }
+
+        .article-body a:not(.btn) {
+            font-weight: 500;
+        }
+
+        .article-body strong {
+            color: var(--color-heading);
+        }
+
+        /* code panels: dark in both themes, scroll inside */
+        .article-body pre.code-block {
+            margin-top: 1.6em;
+        }
+
+        .article-body > pre.code-block + .code-caption {
+            margin-top: var(--space-2);
+        }
+
+        .code-caption {
+            font-size: var(--text-sm);
+            line-height: 1.55;
+            color: var(--color-text-muted);
+        }
+
+        .article-body > pre.code-block + .code-caption + * {
+            margin-top: 1.6em;
+        }
+
+        /* tables */
+        .article-body .table-wrap {
+            margin-top: 1.6em;
+        }
+
+        .article-body .table-wrap table {
+            min-width: 40rem;
+        }
+
+        .article-body .table-wrap td .status {
+            white-space: normal;
+            align-items: baseline;
+        }
+
+        .article-body .table-wrap caption {
+            font-size: var(--text-sm);
+        }
+
+        .article-body .callout {
+            margin-top: 1.6em;
+            font-size: var(--text-base);
+        }
+
+        .article-body .callout + * {
+            margin-top: 1.6em;
+        }
+
+        /* contents */
+        .toc {
+            margin-bottom: var(--space-7);
+            padding-block: var(--space-5);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .toc h2 {
+            margin-bottom: var(--space-3);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            line-height: 1.4;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc;
+            border-left: 1px solid var(--color-border);
+        }
+
+        .toc li {
+            counter-increment: toc;
+        }
+
+        .toc a {
+            display: flex;
+            gap: 0.75em;
+            min-height: 44px;
+            align-items: center;
+            margin-left: -1px;
+            padding: var(--space-1) 0 var(--space-1) var(--space-4);
+            border-left: 2px solid transparent;
+            font-size: var(--text-sm);
+            line-height: 1.4;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .toc-numbered a::before {
+            content: counter(toc, decimal-leading-zero);
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--color-text-muted);
+        }
+
+        .toc a:hover {
+            border-left-color: var(--color-brand);
+            color: var(--color-link);
+        }
+
+        @media (min-width: 1100px) {
+            .article-shell {
+                grid-template-columns: minmax(0, 44rem) minmax(15rem, 19rem);
+                justify-content: space-between;
+                padding-top: var(--space-7);
+            }
+            .article-shell > * {
+                grid-column: 1;
+            }
+            .article-shell > .toc {
+                grid-column: 2;
+                grid-row: 1;
+                position: sticky;
+                top: calc(var(--header-h) + var(--space-6));
+                align-self: start;
+                max-height: calc(100vh - var(--header-h) - var(--space-8));
+                overflow-y: auto;
+                margin: 0;
+                padding: 0 var(--space-8) 0 0;
+                border: 0;
+            }
+            .article-shell > .article-body {
+                grid-row: 1;
+            }
+            .toc a {
+                min-height: 36px;
+            }
+        }
+
+
+        /* =========================================================
+           3. AFTER THE ARTICLE: related as a ruled list, a quiet
+              CTA, the way back
+        ========================================================= */
+
+        .related {
+            margin-top: var(--space-9);
+        }
+
+        .related h2 {
+            margin-bottom: var(--space-4);
+            font-size: var(--text-2xl);
+        }
+
+        .related-list {
+            list-style: none;
+            border-top: 1px solid var(--color-heading);
+        }
+
+        .related-card {
+            display: grid;
+            grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+            gap: var(--space-1) var(--space-5);
+            align-items: baseline;
+            padding-block: var(--space-4);
+            border-bottom: 1px solid var(--color-border);
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .related-card > span:first-child {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            letter-spacing: var(--tracking-label);
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        .related-card strong {
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--color-heading);
+            transition: color var(--dur-fast) var(--ease);
+        }
+
+        .related-card::after {
+            content: "\2192";
+            font-family: var(--font-mono);
+            color: var(--color-link);
+            transition: transform var(--dur-fast) var(--ease);
+        }
+
+        .related-card:hover strong {
+            color: var(--color-link);
+        }
+
+        .related-card:hover::after {
+            transform: translateX(3px);
+        }
+
+        .article-cta {
+            margin-top: var(--space-8);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            background: var(--color-surface-soft);
+        }
+
+        .article-cta h2 {
+            font-size: var(--text-xl);
+        }
+
+        .article-cta p {
+            max-width: 58ch;
+            margin: var(--space-3) 0 var(--space-5);
+        }
+
+        .back-to-blog {
+            margin-top: var(--space-8);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .back-to-blog a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5em;
+            min-height: 44px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-to-blog a:hover {
+            text-decoration: underline;
+        }
+
+        .back-to-blog .ic {
+            transition: transform var(--dur-fast) var(--ease);
+        }
+
+        .back-to-blog a:hover .ic {
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 560px) {
+            .related-card {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+            .related-card > span:first-child {
+                grid-column: 1 / -1;
+            }
+            .article-cta {
+                padding: var(--space-5);
+            }
+            .article-cta .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+    <nav aria-label="Main navigation">
+
+        <div class="container nav-inner">
+
+            <a href="/" class="logo" aria-label="SayedAsif home">Sayed<span>Asif</span></a>
+
+            <!-- The button comes BEFORE the links in the DOM so keyboard focus moves into the opened menu. -->
+            <button class="hamburger" id="menuButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/proof-of-work/">Proof of Work</a>
+                <a href="/about/">About</a>
+                <a href="/services/">Services</a>
+                <a href="/blog/" class="active">Blog</a>
+                <a href="/resume/">Resume</a>
+                <a href="/contact/" class="nav-cta">Contact</a>
+            </div>
+
+            <!-- After the links so keyboard order matches the desktop layout. Hidden until /assets/js/theme.js runs (it cannot work without JavaScript). -->
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+
+        </div>
+
+    </nav>
+    </header>
+
+    <main id="main-content">
+
+        <header class="container article-hero">
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/">Home</a> / <a href="/blog/">Blog</a> / An error I could not reproduce
+            </nav>
+
+            <div class="article-head">
+                <span class="article-category">Test Automation</span>
+                <h1 class="article-title">Investigating an Error I Could Not Reproduce</h1>
+
+                <div class="article-meta">
+                    <span><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#calendar"/></svg></i><time datetime="2026-12-01">December 1, 2026</time></span>
+                    <span><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#user"/></svg></i>By <a href="/about/">Sayed Asif</a></span>
+                    <span><i class="ic" aria-hidden="true"><svg focusable="false" width="1em" height="1em"><use href="/assets/icons.svg#clock"/></svg></i>5 min read</span>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="container article-shell">
+
+            <nav class="toc" aria-labelledby="toc-heading">
+                <h2 id="toc-heading">In this article</h2>
+                <ol class="toc-numbered">
+                    <li><a href="#seen">What I saw</a></li>
+                    <li><a href="#no-retries">What I did not do</a></li>
+                    <li><a href="#switch">The debug switch</a></li>
+                    <li><a href="#mistake">My mistake in the first version</a></li>
+                    <li><a href="#check">Checking the checker</a></li>
+                    <li><a href="#result">What happened next</a></li>
+                    <li><a href="#limits">Where it stands, and what this does not show</a></li>
+                </ol>
+            </nav>
+
+            <article class="article-body prose">
+
+                <p class="article-lede">
+                    While building a WooCommerce test suite, one test ended on a WordPress &ldquo;critical error&rdquo; page. It
+                    has not happened again, and I still do not know why it happened. This post is about what I did with
+                    an error I could not reproduce: I added a way to catch it next time, got that wrong at first, checked
+                    the fix, and left the cause marked as unknown instead of choosing an explanation.
+                </p>
+
+                <p>
+                    The project is described in the
+                    <a href="/projects/woocommerce-store-qa-automation/#findings">WooCommerce case study</a>, and the
+                    full write-up is in
+                    <a href="https://github.com/Open83/woocommerce-pilot-qa/blob/67abc28/docs/CASE_STUDY.md" target="_blank" rel="noopener noreferrer">docs/CASE_STUDY.md<span class="sr-only"> (opens in a new tab)</span></a>.
+                </p>
+
+                <div class="callout callout-warn">
+                    <p><strong>Read this first.</strong> The project is a sample pilot on a disposable WordPress Playground store (SQLite), not client work and not production. The cause of the critical error is unknown. I have not classified it as a product defect, an environment limitation or a test fault, because I have no evidence for any of them.</p>
+                </div>
+
+
+                <h2 id="seen">1. What I saw</h2>
+
+                <p>
+                    CHK-02 is the guest checkout scenario. During development of the suite it ended on a WordPress
+                    &ldquo;critical error&rdquo; page. There was no PHP error logging at that point, so I did not know what had been
+                    thrown.
+                </p>
+
+
+                <h2 id="no-retries">2. What I did not do</h2>
+
+                <p>
+                    I did not add retries. The suite runs with retries 0 on purpose, so a failure is reported, not
+                    retried away. My reasoning is that a retry would have turned an unexplained failure into a green run
+                    and left nothing to investigate.
+                </p>
+
+                <p>
+                    I did not mark CHK-02 <code>test.fail()</code> either, because there was nothing reproducible to
+                    mark. And I did not call it a bug. The project classifies a problem as a product defect, an
+                    environment limitation or a test fault, and only a product defect is called a defect.
+                </p>
+
+
+                <h2 id="switch">3. The debug switch</h2>
+
+                <p>
+                    What I could do was make the next occurrence diagnosable. I added a switch to the test-only plugin,
+                    <code>PILOT_DEBUG=1</code>, that does two things:
+                </p>
+
+                <ul>
+                    <li>It redirects PHP's error log to <code>/wp-content/uploads/pilot-debug.log</code>. The file is served over HTTP, because the Playground filesystem is not otherwise reachable.</li>
+                    <li>It adds a shutdown handler that records fatal errors.</li>
+                </ul>
+
+                <p>It is off by default and never set in CI.</p>
+
+
+                <h2 id="mistake">4. My mistake in the first version</h2>
+
+                <p>
+                    My first version redefined the <code>WP_DEBUG</code> constants that Playground already defines. That
+                    printed warnings into responses and broke the REST helper's admin login. The failure that followed
+                    was caused by my debug switch, not by the store. That was my mistake.
+                </p>
+
+                <p>
+                    I replaced it with <code>ini_set</code> plus the shutdown handler. I am including the mistake
+                    because a diagnostic that changes the thing it observes is easy to write, and a reader checking my
+                    work should know to look for it.
+                </p>
+
+
+                <h2 id="check">5. Checking the checker</h2>
+
+                <p>
+                    A log that stays empty proves nothing unless you know it can fill. I raised a deliberate fatal error
+                    (an undefined function in a throwaway plugin, since deleted and never committed). The log received
+                    both PHP's own <code>Fatal error</code> entry and the handler's <code>[FATAL &hellip;]</code> line. With that, an
+                    empty log in the other runs can be read as &ldquo;no fatal&rdquo;, not as &ldquo;a broken logger&rdquo;.
+                </p>
+
+
+                <h2 id="result">6. What happened next</h2>
+
+                <ul>
+                    <li>CHK-02 passed in all 6 local runs I recorded afterwards: 5 with the log switched on and 1 without.</li>
+                    <li>CHK-02 passed in CI run 46607455020, and all four recorded CI runs passed every test.</li>
+                    <li>No PHP fatal was logged in the 5 runs with logging on.</li>
+                </ul>
+
+                <p>
+                    The log did record one error, a different one. Each time the WooCommerce Orders list in wp-admin
+                    opens, SQLite cannot parse a parenthesised <code>UNION ALL</code> in the month-filter dropdown query,
+                    and a non-fatal database error is logged. The page still renders, the order list is correct and
+                    ADM-01 passes. I classified it as an environment limitation (SQLite instead of MySQL), not a product
+                    defect.
+                </p>
+
+
+                <h2 id="limits">7. Where it stands, and what this does not show</h2>
+
+                <p>
+                    <strong>Cause unknown; not reproduced.</strong> If it happens again, the next step is already written
+                    down: start the store with <code>PILOT_DEBUG=1</code> and read the log.
+                </p>
+
+                <ul>
+                    <li><strong>It is not explained.</strong> Passing local and CI runs do not show that the error is gone, and I do not claim that.</li>
+                    <li><strong>The cause could be anywhere.</strong> A product defect, the environment and a test fault are all still possible.</li>
+                    <li><strong>The passing runs are a small sample.</strong> All recorded CI runs were on one day and on one runner type.</li>
+                    <li><strong>A disposable store, not production.</strong> WordPress Playground on SQLite, Cash on Delivery only, no online payment gateway tested.</li>
+                    <li><strong>No WooCommerce product defect was found</strong> in this project.</li>
+                </ul>
+
+                <p>
+                    <strong>What you can take from this:</strong> when you cannot reproduce a failure, add a way to
+                    catch it, test that the catcher works, and write the cause down as unknown rather than guessing.
+                </p>
+
+            </article>
+
+            <section class="related" aria-labelledby="related-heading">
+                <h2 id="related-heading">Related</h2>
+                <ul class="related-list">
+                    <li><a class="related-card" href="/projects/woocommerce-store-qa-automation/#findings">
+                        <span>Case study</span>
+                        <strong>WooCommerce Store QA Automation: findings and investigations</strong>
+                    </a></li>
+                    <li><a class="related-card" href="/evidence/#stability-record">
+                        <span>Evidence</span>
+                        <strong>Stability record: four CI runs, 120 of 120 executions passed</strong>
+                    </a></li>
+                    <li><a class="related-card" href="/blog/playwright-tests-that-cannot-fail/">
+                        <span>Article</span>
+                        <strong>Green Doesn't Mean Tested: 4 Ways My Playwright Tests Passed Without Checking Anything</strong>
+                    </a></li>
+                </ul>
+            </section>
+
+            <aside class="article-cta" aria-labelledby="cta-heading">
+                <h2 id="cta-heading">Want failures reported with what is known and what is not?</h2>
+                <p>
+                    I offer scoped freelance testing for web applications, APIs and payment workflows in sandbox or
+                    test environments. Results are reported with their limits. Scope and deliverables are agreed before
+                    any work begins.
+                </p>
+                <div class="btn-group">
+                    <a href="/services/" class="btn btn-primary"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.75em" height="1em"><use href="/assets/icons.svg#clipboard-check"/></svg></i> Explore QA Services</a>
+                    <a href="/proof-of-work/" class="btn btn-outline">View Projects</a>
+                </div>
+            </aside>
+
+            <div class="back-to-blog">
+                <a href="/blog/"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i> Back to Blog</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <p class="brand-name">Sayed<span>Asif</span></p>
+                    <p class="brand-title">Software QA Engineer</p>
+                    <p class="brand-tagline">API, Payment &amp; End-to-End Testing &bull; Playwright</p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="/proof-of-work/">Proof of Work</a>
+                    <a href="/evidence/">Evidence</a>
+                    <a href="/about/">About</a>
+                    <a href="/services/">Services</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/resume/">Resume</a>
+                </nav>
+
+                <div class="footer-contact">
+                    <a href="/contact/" class="footer-contact-link">Contact</a>
+                    <div class="social-links">
+                        <a href="https://github.com/Open83" class="social-icon" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i></a>
+                        <a href="https://www.linkedin.com/in/asifsayed83/" class="social-icon" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer"><i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#linkedin"/></svg></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="footer-disclaimer">Employer project work is confidential and shown only in general terms. No client names, data or system details are published.</p>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Sayed Asif. All rights reserved.</p>
+                <a href="/privacy/" class="privacy-link">Privacy Notice</a>
+            </div>
+
+        </div>
+
+        <!-- Floating WhatsApp button. No number here: contact-actions.js builds the link on click; without JavaScript it opens the contact page. -->
+        <a href="/contact/" class="wa-float" data-whatsapp aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+
+    </footer>
+
+    <script src="/assets/js/global-nav.js" defer></script>
+    <script src="/assets/js/contact-actions.js" defer></script>
+
+</body>
+</html>
