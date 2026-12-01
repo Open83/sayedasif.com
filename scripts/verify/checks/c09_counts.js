@@ -75,8 +75,7 @@ async function run(ctx) {
   const statements = [
     { url: '/', re: /(\d+) test definitions · (\d+) run in CI/, want: [D.razorpay.total, D.razorpay.ci], label: 'home: Razorpay card' },
     { url: '/', re: /RESTful Booker TypeScript API Automation[\s\S]*?(\d+) test definitions/, want: [D['restful-booker'].total], label: 'home: RESTful Booker card' },
-    { url: '/', re: /A fifth project, ERPNext QA Automation \((\d+) test definitions\)/, want: [D.erpnext.total], label: 'home: ERPNext note (no longer a card)' },
-    { url: '/', re: /(\d+) test definitions · (\d+) API, (\d+) UI/, want: [D['automation-exercise'].total, D['automation-exercise'].api, D['automation-exercise'].ui], label: 'home: Automation Exercise card' },
+    { url: '/', re: /Automation Exercise \((\d+) test definitions\) and ERPNext QA Automation \((\d+) test definitions\), are on Proof of Work/, want: [D['automation-exercise'].total, D.erpnext.total], label: 'home: note naming the two projects that are only on Proof of Work' },
     { url: '/', re: /(\d+) test definitions · (\d+) scenarios \+ (\d+) smoke/, want: [D.woocommerce.total, D.woocommerce.scenarios, D.woocommerce.smoke], label: 'home: WooCommerce card' },
     { url: '/', re: /(\d+)\s+Test Definitions in (\d+) Public Projects/i, want: [ex.totalAcrossProjects, Object.keys(ex.projects).length], label: 'home: stat bar total and project count' },
     { url: '/proof-of-work/', re: /(\d+)\s+Test Definitions in (\d+) Public Projects/i, want: [ex.totalAcrossProjects, Object.keys(ex.projects).length], label: 'proof of work: ledger total and project count' },
