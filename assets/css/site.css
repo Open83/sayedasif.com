@@ -1290,3 +1290,81 @@ details.faq-item,
 .theme-switching * {
     transition: none !important;
 }
+
+/* -------------------------------------------------------------
+   EXTERNAL BUG REPORTS
+   A small ruled list, deliberately quieter than a project card.
+   Its markup is written by scripts/external-reports/build.js.
+   ------------------------------------------------------------- */
+.ext-reports {
+    margin-top: var(--space-7);
+}
+
+.ext-reports-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--color-heading);
+}
+
+.ext-reports-intro {
+    max-width: 72ch;
+    margin: var(--space-2) 0 var(--space-4);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.ext-list {
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+}
+
+.ext-item {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ext-item > * + * {
+    margin-top: var(--space-2);
+}
+
+.ext-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+.ext-title {
+    max-width: 72ch;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--color-heading);
+}
+
+.ext-summary {
+    max-width: 72ch;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.ext-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    font-size: var(--text-sm);
+}
+
+.ext-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}

@@ -6,7 +6,7 @@
 
     <title>Evidence Library | Sayed Asif, Software QA Engineer</title>
 
-    <meta name="description" content="A defect report, a test coverage matrix, and Playwright reports, traces and CI runs from my public Razorpay repository, plus a proof of failure and a CI stability record from a WooCommerce pilot.">
+    <meta name="description" content="A defect report, a test coverage matrix, and Playwright reports, traces and CI runs from my public Razorpay repository, plus a proof of failure and a CI stability record from a WooCommerce pilot, and an external bug report on Invoice Ninja.">
     <meta name="author" content="Sayed Asif">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://sayedasif.com/evidence/">
@@ -615,7 +615,8 @@
                         One defect report, one coverage matrix and the runs behind them, all from my public
                         Razorpay payment-testing repository (Test Mode, an independent project). Every ID links to the exact
                         file on GitHub at commit <code>da9e7a2</code>. A proof of failure and a stability record come from my
-                        public WooCommerce pilot repository, a sample project on a disposable test store.
+                        public WooCommerce pilot repository, a sample project on a disposable test store. The last
+                        entry is a bug report I made in someone else&rsquo;s open-source app, with its current status.
                     </p>
                     <nav class="jump" aria-label="On this page">
                         <ol>
@@ -624,6 +625,7 @@
                             <li><a href="#test-runs"><span class="jump-num">03</span> Test runs</a></li>
                             <li><a href="#proof-of-failure"><span class="jump-num">04</span> Proof of failure</a></li>
                             <li><a href="#stability-record"><span class="jump-num">05</span> Stability record</a></li>
+                            <li><a href="#external-bug-report"><span class="jump-num">06</span> External bug report</a></li>
                         </ol>
                     </nav>
                 </div>
@@ -1048,6 +1050,66 @@ app.<span class="hljs-title function_">use</span>(express.<span class="hljs-titl
                         <figcaption>The Playwright HTML report from run 46624806768 (downloaded artifact), as rendered, in the report&rsquo;s own order: 60 passed, 0 failed, 0 flaky, 0 skipped, total time 20.2 m. The slowest test (TOT-01, 44.5 s) is stated from the run log, not shown in this view. The workflow keeps report artifacts for 14 days, so the screenshot is the lasting record.</figcaption>
                     </figure>
                 </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             06. EXTERNAL BUG REPORT: Invoice Ninja #13547
+        ====================================================== -->
+
+        <section class="section band-muted runs-section" id="external-bug-report" aria-labelledby="external-heading">
+            <div class="container">
+
+                <header class="section-head section-head-split">
+                    <div>
+                        <p class="kicker"><span class="kicker-num">06</span> External bug report</p>
+                        <h2 id="external-heading" class="section-title">External bug report: Invoice Ninja #13547</h2>
+                    </div>
+                    <p class="section-intro">
+                        An issue I reported in someone else&rsquo;s open-source app after testing it by hand. It is a report, not a verdict:
+                        the status below is the state of the issue on GitHub. How I got there, including what I chose not to report,
+                        is in the <a href="/case-studies/invoice-ninja-exploratory-testing/">case study</a>.
+                    </p>
+                </header>
+
+                <!-- ext:evidence --><article class="report panel">
+                    <h3 class="report-title">Reducing a paid invoice&rsquo;s total below the amount paid leaves a negative balance and changes status from Paid to Sent</h3>
+
+                    <dl class="meta-list report-meta">
+                        <div><dt>Project</dt><dd>Invoice Ninja, an open-source invoicing app. Version tested: 5.14.1.</dd></div>
+                        <div><dt>Issue</dt><dd><a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">#13547 on GitHub<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+                        <div><dt>Reported</dt><dd><time datetime="2026-12-02">2 December 2026</time></dd></div>
+                        <div><dt>Status</dt><dd><span class="status status-info">Reported</span> awaiting triage. The issue carries the GitHub label &ldquo;triage&rdquo;. Status as of <time datetime="2026-12-02">2 December 2026</time>.</dd></div>
+                    </dl>
+
+                    <div class="report-part">
+                        <h3>Summary</h3>
+                        <div class="report-body">
+                            <p>Editing a fully paid invoice so that its total is lower than the amount paid leaves a negative balance and changes its status from Paid to Sent. Seen on a self-hosted install and on Invoice Ninja&rsquo;s official React demo. Whether this is intended is not known.</p>
+                            <p><a href="/case-studies/invoice-ninja-exploratory-testing/" class="arrow-link">Read the case study</a></p>
+                        </div>
+                    </div>
+                </article><!-- /ext:evidence -->
+
+                <h3 class="sub-head">Before and after, on the official demo</h3>
+
+                <div class="figure-grid">
+                    <figure class="shot">
+                        <img src="/image/evidence/invoice-ninja-13547-2-before-edit.webp" alt="Invoice list on Invoice Ninja's official React demo before the edit: invoice 0028 for Bernhard Inc, amount $100.00, balance $0.00, status Paid" width="1346" height="681" loading="lazy" decoding="async">
+                        <figcaption>Before the edit: invoice 0028 is Paid, $100.00, balance $0.00. Cropped to the app window.</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <img src="/image/evidence/invoice-ninja-13547-1-after-edit.webp" alt="The same invoice list after the edit: invoice 0028, amount $50.00, balance $-50.00, status Sent" width="1346" height="681" loading="lazy" decoding="async">
+                        <figcaption>After the total was edited down to $50.00: the invoice is Sent and the balance is $-50.00.</figcaption>
+                    </figure>
+                </div>
+
+                <p class="gap-note callout callout-neutral">
+                    <strong>Not shown:</strong> one self-hosted install (5.14.1) and the official demo only. The API, recurring invoices, refunds after the edit and email reminders were not tested,
+                    and I do not know whether the behaviour is intended. The totals box and the PDF preview are in the <a href="/case-studies/invoice-ninja-exploratory-testing/#paid-invoice">case study</a>.
+                </p>
 
             </div>
         </section>

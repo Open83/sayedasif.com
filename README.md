@@ -14,6 +14,7 @@ Production: https://sayedasif.com/ (the `main` branch; a push to `main` deploys)
 | `about/`, `resume/`, `services/`, `contact/`, `privacy/` | Profile, HTML resume with two PDFs, services and sample deliverables, contact form, privacy notice (`noindex`, not in the sitemap) |
 | `proof-of-work/`, `evidence/` | The five public test-automation projects, the Razorpay defect report, coverage matrix and test-run evidence, and the WooCommerce proof of failure and stability record |
 | `projects/<name>/` | One case study per public project (Razorpay, WooCommerce, RESTful Booker, ERPNext, Automation Exercise) |
+| `case-studies/<name>/` | Write-ups that are not one of the five public projects, such as manual exploratory testing of someone else's software. Not counted in the project or test totals |
 | `blog/` | Articles; unpublished drafts are in `drafts/blog/` and are never served |
 | `404.html`, `robots.txt`, `sitemap.xml`, `vercel.json` | Not-found page, crawler rules, sitemap, and Vercel redirects, headers and trailing-slash behaviour |
 | `resume/*.pdf` | Two public resume PDFs, built from `scripts/resume-source/` |
@@ -37,6 +38,7 @@ There is no inline JavaScript: `vercel.json` sets `script-src 'self'`.
 | Header and footer markup repeated in every page | `scripts/sync-site-chrome.js` | `node scripts/sync-site-chrome.js` (`--check` only reports) |
 | Project cover SVGs between `<!-- cover:... -->` markers; social images `image/og/` (project covers from `projects.json`, other pages such as `/api-testing/` from `pages.json`, drawn without a test count) | `scripts/covers/` | `node scripts/covers/build.js` (`--check`; `--og` also renders the PNGs; `--og=<slug>` renders one) |
 | Code excerpts copied from the public repositories | `scripts/excerpts/refresh.js` | `node scripts/excerpts/refresh.js` (`--check`; needs network) |
+| External bug reports (home, Proof of Work, Evidence Library, resume page and both resume sources, the case study's status panel), including the status of each | `scripts/external-reports/reports.json` | `node scripts/external-reports/build.js` (`--check` only reports); then rebuild the resume PDFs |
 | Resume PDFs | `scripts/resume-source/resume-print.html`, `resume-ats.html` | `node scripts/build-resume-pdfs.js`, then open every page of both PDFs |
 
 The covers and excerpt scripts need `npm ci` in `scripts/verify` first. After editing a resume source, rebuild the PDFs:
