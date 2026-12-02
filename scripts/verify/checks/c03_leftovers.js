@@ -7,7 +7,7 @@
  *  - "Payment Testing": links to the deleted page and anchor text naming it. "Payment Testing" as a skill label
  *    (resume skills, project tags, blog category) is legitimate content and is only counted, not failed.
  *  - "mutating" is checked in the deployed site AND in drafts/, as asked; "mutation test" (a different thing) is fine.
- *  - TODO markers that ship in the deployed files are an inventory, not a pass: they must be exactly the ones the owner knows
+ *  - TODO markers (and [ASIF: review] placeholders, which are drafts the owner must check) that ship in the deployed files are an inventory, not a pass: they must be exactly the ones the owner knows
  *    about (expected.json "pendingTodos"); `node run.js --release` fails while any remains.
  */
 const path = require('path');
@@ -77,7 +77,7 @@ async function run(ctx) {
   for (const o of pt) r.note(`  ${o.file}:${o.line} [${o.kind}${o.exact === 'Payment Testing' ? '' : ', variant "' + o.exact + '"'}] ${o.excerpt}`);
 
   // TODO markers that ship: an inventory, not a pass
-  const todos = occurrences(ctx.files.filter(isText), /TODO/);
+  const todos = occurrences(ctx.files.filter(isText), /TODO|\[ASIF: review\]/);
   const known = ctx.expected.pendingTodos || [];
   const unknown = todos.filter((t) => !known.some((k) => k.file === t.file && t.excerpt.includes(k.text)));
   r.expect(unknown.length === 0, `TODO markers in the deployed files are exactly the ${known.length} the owner knows about (a new one cannot slip in)`, unknown.slice(0, 3).map((t) => `${t.file}:${t.line} ${t.excerpt}`).join(' | ') || `${todos.length} found, all on the list`);

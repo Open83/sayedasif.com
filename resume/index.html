@@ -461,6 +461,13 @@
             margin-top: var(--space-2);
         }
 
+        .rs-external {
+            max-width: calc(64ch + var(--rs-col) + var(--space-4));
+            padding-left: calc(var(--rs-col) + var(--space-4));
+            margin-top: var(--space-5);
+            line-height: 1.65;
+        }
+
 
         /* =========================================================
            RESPONSIVE: below 1024px the rail becomes a compact bar
@@ -975,6 +982,8 @@
                             </div>
                         </li>
                     </ol>
+
+                    <!-- ext:resume --><p class="rs-external">External bug report: <a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">Invoice Ninja #13547<span class="sr-only"> (opens in a new tab)</span></a> (reported, awaiting triage)</p><!-- /ext:resume -->
 
                     <h3 class="project-group-title">Employer projects (general descriptions)</h3>
                     <ol class="rs-list rs-projects">

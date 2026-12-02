@@ -1,0 +1,29 @@
+{
+  "_comment": "The ONE place where the external bug reports are listed. Edit this file, then run: node scripts/external-reports/build.js. To change a status later, change `status` (reported | confirmed | fixed | closed-by-design), `statusDetail` and `statusAsOf` for that report and rebuild: every place that shows it (home, Proof of Work, Evidence Library, resume page and both resume PDF sources, the case study) is rewritten from this file. Then rebuild the PDFs (node scripts/build-resume-pdfs.js). Only facts that a reader can check on the issue page belong here. `status` is the state of the report on GitHub, never a verdict of mine.",
+
+  "statuses": {
+    "reported": { "label": "Reported", "chip": "status-info" },
+    "confirmed": { "label": "Confirmed by a maintainer", "chip": "status-info" },
+    "fixed": { "label": "Fixed", "chip": "status-pass" },
+    "closed-by-design": { "label": "Closed by design", "chip": "status-info" }
+  },
+
+  "reports": [
+    {
+      "id": "invoice-ninja-13547",
+      "project": "Invoice Ninja",
+      "projectNote": "open-source invoicing app",
+      "issueUrl": "https://github.com/invoiceninja/invoiceninja/issues/13547",
+      "title": "Reducing a paid invoice's total below the amount paid leaves a negative balance and changes status from Paid to Sent",
+      "summary": "Editing a fully paid invoice so that its total is lower than the amount paid leaves a negative balance and changes its status from Paid to Sent. Seen on a self-hosted install and on Invoice Ninja's official React demo. Whether this is intended is not known.",
+      "dateReported": "2026-12-02",
+      "status": "reported",
+      "statusDetail": "awaiting triage",
+      "statusNote": "The issue carries the GitHub label \"triage\".",
+      "statusAsOf": "2026-12-02",
+      "versionTested": "5.14.1",
+      "caseStudy": "/case-studies/invoice-ninja-exploratory-testing/",
+      "caseStudyTitle": "Exploratory testing of Invoice Ninja"
+    }
+  ]
+}
