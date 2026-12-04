@@ -10,6 +10,8 @@
  *   <!-- ext:VARIANT --> ... <!-- /ext:VARIANT -->                        every report, in the VARIANT layout
  *   <!-- ext:VARIANT:REPORT-ID --> ... <!-- /ext:VARIANT:REPORT-ID -->    one report
  * Variants: home, proof-of-work, evidence, resume, resume-print, resume-ats, case-study.
+ * Optional per report: "caseStudyAnchor" (section id the "Read the case study" links point to), "showOnResume": false
+ * (leave the report out of the three resume variants). A summary may contain [words](https://...) links.
  * After changing a status, rebuild the resume PDFs (node scripts/build-resume-pdfs.js); check 15 fails on a stale PDF.
  * No dependencies. Not deployed (see .vercelignore).
  */
@@ -36,6 +38,7 @@ function validate() {
     if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(r.issueUrl || '')) errs.push(`${where}: issueUrl is not a GitHub issue URL`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.dateReported || '')) errs.push(`${where}: dateReported must be YYYY-MM-DD`);
     if (r.statusAsOf && !/^\d{4}-\d{2}-\d{2}$/.test(r.statusAsOf)) errs.push(`${where}: statusAsOf must be YYYY-MM-DD`);
+    if (r.caseStudyAnchor && !/^[a-z0-9-]+$/.test(r.caseStudyAnchor)) errs.push(`${where}: caseStudyAnchor must be an id such as part-2 (no #)`);
     if (!/^\/case-studies\/[a-z0-9-]+\/$/.test(r.caseStudy || '')) errs.push(`${where}: caseStudy must look like /case-studies/<slug>/`);
     else if (!fs.existsSync(path.join(ROOT, r.caseStudy, 'index.html'))) errs.push(`${where}: ${r.caseStudy} has no index.html`);
   }
@@ -55,8 +58,14 @@ const number = (r) => r.issueUrl.match(/(\d+)$/)[1];
 const label = (r) => DATA.statuses[r.status].label;
 const chip = (r) => `<span class="status ${DATA.statuses[r.status].chip}">${esc(label(r))}</span>`;
 // "reported, awaiting triage": where a plain sentence is needed (resume)
-const plain = (r) => label(r).toLowerCase() + (r.statusDetail ? `, ${r.statusDetail}` : '');
+const plain = (r) => (r.statusDetail ? `${label(r).toLowerCase()}, ${r.statusDetail}` : label(r));
 const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only"> (opens in a new tab)</span></a>`;
+// summary text: [words](https://...) becomes an external link, everything else is escaped as display text
+const rich = (s) => String(s).split(/(\[[^\]]+\]\(https:\/\/[^)\s]+\))/).map((p) => { const m = p.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/); return m ? ext(m[2], typo(m[1])) : typo(p); }).join('');
+// where "Read the case study" points: the case study, or a section of it
+const csHref = (r) => esc(r.caseStudy + (r.caseStudyAnchor ? `#${r.caseStudyAnchor}` : ''));
+// the resume lists only the reports flagged for it ("showOnResume": false leaves one out)
+const onResume = (reports) => reports.filter((r) => r.showOnResume !== false);
 
 // ---------------------------------------------------------------------------------------------- layouts
 const meta = (r) => `${chip(r)}${r.statusDetail ? ` <span>${esc(r.statusDetail)}</span>` : ''}<span>${esc(r.project)} ${esc(r.versionTested)}</span><span>Reported <time datetime="${r.dateReported}">${dShort(r.dateReported)}</time></span>`;
@@ -71,15 +80,15 @@ const VARIANTS = {
 ${reports.map((r) => `                    <li class="ext-item">
                         <p class="ext-meta">${meta(r)}</p>
                         <p class="ext-title">${ext(r.issueUrl, `#${number(r)}: ${typo(r.title)}`)}</p>
-                        <p class="ext-summary">${typo(r.summary)}</p>
-                        <p class="ext-links"><a href="${esc(r.caseStudy)}" class="arrow-link">Read the case study</a>${ext(r.issueUrl, 'Issue on GitHub')}</p>
+                        <p class="ext-summary">${rich(r.summary)}</p>
+                        <p class="ext-links"><a href="${csHref(r)}" class="arrow-link">Read the case study</a>${ext(r.issueUrl, 'Issue on GitHub')}</p>
                     </li>`).join('\n')}
                 </ul>`,
 
   // Proof of Work: one short link per report
   'proof-of-work': (reports) => `<ul class="ext-list">
 ${reports.map((r) => `                    <li class="ext-item">
-                        <p class="ext-title"><a href="${esc(r.caseStudy)}">${typo(r.caseStudyTitle || r.project)}: issue #${number(r)}</a></p>
+                        <p class="ext-title"><a href="${csHref(r)}">${typo(r.caseStudyTitle || r.project)}: issue #${number(r)}</a></p>
                         <p class="ext-meta">${meta(r)}</p>
                     </li>`).join('\n')}
                 </ul>`,
@@ -98,18 +107,18 @@ ${reports.map((r) => `                    <li class="ext-item">
                     <div class="report-part">
                         <h3>Summary</h3>
                         <div class="report-body">
-                            <p>${typo(r.summary)}</p>
-                            <p><a href="${esc(r.caseStudy)}" class="arrow-link">Read the case study</a></p>
+                            <p>${rich(r.summary)}</p>
+                            <p><a href="${csHref(r)}" class="arrow-link">Read the case study</a></p>
                         </div>
                     </div>
                 </article>`).join('\n'),
 
   // resume page: one line
-  resume: (reports) => reports.map((r) => `<p class="rs-external">External bug report: ${ext(r.issueUrl, `${esc(r.project)} #${number(r)}`)} (${esc(plain(r))})</p>`).join('\n                    '),
+  resume: (reports) => onResume(reports).map((r) => `<p class="rs-external">External bug report: ${ext(r.issueUrl, `${esc(r.project)} #${number(r)}`)} (${esc(plain(r))})</p>`).join('\n                    '),
 
   // resume PDF sources: plain text, so the PDFs carry the same words
-  'resume-print': (reports) => reports.map((r) => `<div class="external-report">External bug report: <a href="${esc(r.issueUrl)}">${esc(r.project)} #${number(r)}</a> (${esc(plain(r))})</div>`).join('\n            '),
-  'resume-ats': (reports) => reports.map((r) => `<div class="external-report">${resumeText(r)}</div>`).join('\n        '),
+  'resume-print': (reports) => onResume(reports).map((r) => `<div class="external-report">External bug report: <a href="${esc(r.issueUrl)}">${esc(r.project)} #${number(r)}</a> (${esc(plain(r))})</div>`).join('\n            '),
+  'resume-ats': (reports) => onResume(reports).map((r) => `<div class="external-report">${resumeText(r)}</div>`).join('\n        '),
 
   // case study header: the facts a reader needs to judge the report
   'case-study': (reports) => reports.map((r) => `<dl class="meta-list">
