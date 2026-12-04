@@ -15,8 +15,8 @@
   "pendingTodos": [],
 
   "redirects": [
-    { "from": "/capabilities/", "to": "/" },
-    { "from": "/capabilities", "to": "/" },
+    { "from": "/capabilities/", "to": "/services/" },
+    { "from": "/capabilities", "to": "/services/" },
     { "from": "/payments/", "to": "/projects/razorpay-payment-gateway-qa-automation/#payment-scenarios" },
     { "from": "/payments", "to": "/projects/razorpay-payment-gateway-qa-automation/#payment-scenarios" },
     { "from": "/payments.html", "to": "/projects/razorpay-payment-gateway-qa-automation/#payment-scenarios" },
