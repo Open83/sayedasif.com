@@ -306,7 +306,7 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">Edited a fully paid invoice to a lower total</th>
-                                        <td><span class="status status-info">Closed · intended behaviour</span> Negative balance and status Paid to Sent. Seen on my install and on the <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">official demo<span class="sr-only"> (opens in a new tab)</span></a>; reported as #13547 and closed by the maintainer as intended behaviour.</td>
+                                        <td><span class="status status-info">Closed · intended behaviour</span> Negative balance and status Paid to Sent. Seen on my install and on the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>; reported as #13547 and closed by the maintainer as intended behaviour.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -506,7 +506,7 @@
                         <h3>The two reproductions</h3>
                         <div class="table-wrap" tabindex="0" role="region" aria-label="Reproductions of the paid-invoice edit">
                             <table>
-                                <caption class="sr-only">The same edit on the official demo and on my self-hosted install</caption>
+                                <caption class="sr-only">The same edit on the React demo and on my self-hosted install</caption>
                                 <thead>
                                     <tr>
                                         <th scope="col">Where</th>
@@ -517,7 +517,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <th scope="row"><a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Official demo<span class="sr-only"> (opens in a new tab)</span></a>, invoice 0028</th>
+                                        <th scope="row"><a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, invoice 0028</th>
                                         <td>$100 invoice, $100 paid, status Paid, balance $0.00</td>
                                         <td>Total changed to $50</td>
                                         <td>Balance $-50.00, status Sent</td>
@@ -535,8 +535,8 @@
                         <h3>The demo, step by step</h3>
                         <div class="shot-grid">
                             <figure class="shot">
-                                <img src="/image/evidence/invoice-ninja-13547-2-before-edit.webp" alt="Invoice list on Invoice Ninja's official demo before the edit: invoice 0028 for Bernhard Inc, amount $100.00, balance $0.00, status Paid" width="1346" height="681" loading="lazy" decoding="async">
-                                <figcaption>Before the edit: invoice 0028 is Paid, $100.00 with a balance of $0.00. The <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">official demo<span class="sr-only"> (opens in a new tab)</span></a>, cropped to the app window.</figcaption>
+                                <img src="/image/evidence/invoice-ninja-13547-2-before-edit.webp" alt="Invoice list on Invoice Ninja's React demo before the edit: invoice 0028 for Bernhard Inc, amount $100.00, balance $0.00, status Paid" width="1346" height="681" loading="lazy" decoding="async">
+                                <figcaption>Before the edit: invoice 0028 is Paid, $100.00 with a balance of $0.00. The <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, cropped to the app window.</figcaption>
                             </figure>
                             <figure class="shot">
                                 <img src="/image/evidence/invoice-ninja-13547-1-after-edit.webp" alt="The same invoice list after the edit: invoice 0028, amount $50.00, balance $-50.00, status Sent" width="1346" height="681" loading="lazy" decoding="async">
@@ -553,16 +553,16 @@
                         </div>
                         <p>
                             The screenshots are cropped to the app window, so the browser&rsquo;s tabs and toolbar are not shown.
-                            The data on the demo is the demo&rsquo;s own sample data.
+                            The demo is a shared public account.
                         </p>
 
                         <h3>Before I reported it</h3>
                         <ul>
-                            <li>I searched the existing issues four times. The closest match was
+                            <li>I searched the existing issues. The closest match was
                                 <a href="https://github.com/invoiceninja/invoiceninja/issues/11444" target="_blank" rel="noopener noreferrer">#11444<span class="sr-only"> (opens in a new tab)</span></a>,
                                 where an invoice with a negative total cannot be marked paid. That is a different scenario.</li>
-                            <li>I checked the application logs. They held errors only from a scheduled job that ran on the hour, which did not line up in time with my edits.</li>
-                            <li>I reproduced it on the <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">official demo<span class="sr-only"> (opens in a new tab)</span></a>, so it was not specific to my install.</li>
+                            <li>I checked the application logs and found no relevant errors.</li>
+                            <li>I reproduced it on the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, so it was not specific to my install.</li>
                         </ul>
 
                         <p>
@@ -624,8 +624,9 @@
                         <p>
                             I made two payments (₹600 and ₹400) on a ₹1,000 invoice, then a full refund of ₹600 and a
                             partial refund of ₹100. The status, the invoice balance (₹700), the client balance and the
-                            paid-to-date (₹907.92 across four payments) all reconciled to the paisa. Archiving and
-                            restoring a payment, and deleting an already deleted payment again, changed no money.
+                            paid-to-date (₹907.92 across four payments) all reconciled to the paisa. After archiving and
+                            restoring a payment, the invoice stayed Paid. Deleting an already deleted payment again
+                            changed no money.
                         </p>
                         <p>
                             Result: <span class="status status-pass">Pass</span>
@@ -634,7 +635,7 @@
                         <h3>Blocked and design-limited tests</h3>
                         <ul>
                             <li>&ldquo;Reverse&rdquo; was not offered for a paid invoice in this UI (it is available in the API), so that test is recorded as <span class="status status-info">Blocked</span>.</li>
-                            <li>Deleted payments cannot be restored. The app&rsquo;s message suggests restoring, but no Restore action exists. I recorded this as a minor UX inconsistency and did not report it.</li>
+                            <li>Deleted payments cannot be restored. The app&rsquo;s message suggests restoring, but there is no Restore option in the bulk actions menu. I recorded this as a minor UX inconsistency and did not report it.</li>
                         </ul>
 
                         <h3>Finding the anomaly</h3>
@@ -645,7 +646,7 @@
                         </p>
                         <ul>
                             <li>It was correct at $1,000 and at $1,333.33 (paid to date $46.59, balance $1,286.74).</li>
-                            <li>After the total was set to 99,999,999,999,999, the balance lost its cents: &hellip;952.00 instead of &hellip;952.41.</li>
+                            <li>After the total was set to 99,999,999,999,999, the balance lost its cents: &hellip;952.00 instead of &hellip;952.41. The History list labelled this version $1,000,000,000,000.00, while its snapshot showed a total of $99,999,999,999,999.00, a separate display inconsistency.</li>
                             <li>The $0.41 error persisted after the total changed to $0 (&minus;47.00 instead of &minus;46.59) and to &minus;$47 (&minus;94.00 instead of &minus;93.59).</li>
                         </ul>
                         <p>
@@ -654,9 +655,39 @@
 
                         <h3>Reproduction and threshold</h3>
                         <p>
-                            I reproduced it on the <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">official demo<span class="sr-only"> (opens in a new tab)</span></a> (v5.14.1-C204) with a fresh invoice. Step 1:
+                            I reproduced it on the <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> (v5.14.1-C204) with a fresh invoice. Step 1:
                             $1,000. Step 2: a payment of $0.41. Step 3: the line-item amount changed to a large value.
                             Step 4: changed back to 1000. I read the saved balance from the PDF.
+                        </p>
+
+                        <div class="shot-grid">
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-1-start.webp" alt="The Invoice Ninja demo showing the PDF view of invoice 0030 for Client A before any payment: Invoice Total $1,000.00, Paid to Date $0.00, Balance Due $1,000.00" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 1, the starting state: invoice 0030 for Client A, Total $1,000.00, Paid to Date $0.00, Balance Due $1,000.00.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-2-after-payment.webp" alt="The invoice editor for invoice 0030 after a payment of $0.41: Subtotal $1,000.00, Paid to Date $0.41, Balance Due $999.59" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 2, after the $0.41 payment: Paid to Date $0.41, Balance Due $999.59, which is the expected balance.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-3-editor-10t.webp" alt="The invoice editor with the line-item amount set to 10 trillion: Subtotal $10,000,000,000,000.00, Paid to Date $0.41, Balance Due $9,999,999,999,999.58984, with a Successfully updated invoice message" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 3, the editor with the amount at 10 trillion: Balance Due shown unrounded as $9,999,999,999,999.58984.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-4-pdf-10t.webp" alt="The saved invoice PDF with the line item at 10 trillion: Invoice Total $10,000,000,000,000.00, Paid to Date $0.41, Balance Due $9,999,999,999,999.60" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 3, the saved PDF at 10 trillion: Balance Due $9,999,999,999,999.60. The expected balance is $9,999,999,999,999.59.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-5-pdf-revert.webp" alt="The saved invoice PDF after the amount was changed back to 1000: Invoice Total $1,000.00, Paid to Date $0.41, Balance Due $999.60" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 4, the saved PDF after changing the amount back to 1000: Total $1,000.00, Paid to Date $0.41, Balance Due $999.60. The expected balance is $999.59.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-6-editor-revert.webp" alt="The invoice editor at the same moment, after the amount was changed back to 1000: Subtotal $1,000.00, Paid to Date $0.41, Balance Due $999.59" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 4, the editor at the same moment: Balance Due $999.59, which differs from the saved PDF in the previous figure.</figcaption>
+                            </figure>
+                        </div>
+                        <p>
+                            The screenshots are cropped to the app window, so the browser&rsquo;s tabs and toolbar are not shown.
                         </p>
 
                         <div class="table-wrap" tabindex="0" role="region" aria-label="Threshold results for the balance error">
@@ -705,8 +736,8 @@
                         </div>
 
                         <p>
-                            In every failing run the editor showed $999.59 while the saved PDF and the client record were
-                            wrong. At large amounts the editor also displayed unrounded balances, for example
+                            In both failing runs the editor showed $999.59 while the saved PDF was wrong; in the ~100 trillion
+                            run the client record was also wrong. At large amounts the editor also displayed unrounded balances, for example
                             $9,999,999,999,999.58984. The cause is not confirmed.
                         </p>
 
@@ -721,9 +752,9 @@
                         <h3>Environment note</h3>
                         <p>
                             The self-hosted Docker install in GitHub Codespaces lost containers to storage errors
-                            (&ldquo;RWLayer &hellip; is unexpectedly nil&rdquo;) after idle stops. I recreated the
+                            (&ldquo;RWLayer &hellip; is unexpectedly nil&rdquo;) after restarts of the Codespace. I recreated the
                             stateless containers (app, redis and nginx) without touching the MySQL volume, and used the
-                            <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">official demo<span class="sr-only"> (opens in a new tab)</span></a> for the final reproduction so that the result could not be
+                            <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> for the final reproduction so that the result could not be
                             attributed to my environment.
                         </p>
                     </div>
@@ -738,10 +769,10 @@
 
                     <div class="limit-list">
                         <div class="callout callout-neutral">
-                            <h3>One environment, plus the demo</h3>
+                            <h3>One environment, plus two public demos</h3>
                             <p>
-                                The findings come from one self-hosted install (5.14.1) and the <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">official demo<span class="sr-only"> (opens in a new tab)</span></a>. I did
-                                not test other setups.
+                                The findings come from one self-hosted install (5.14.1), the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a> (for #13547) and the
+                                <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> (for #13556). I did not test other setups.
                             </p>
                         </div>
 
