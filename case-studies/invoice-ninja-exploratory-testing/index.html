@@ -561,7 +561,7 @@
                             <li>I searched the existing issues. The closest match was
                                 <a href="https://github.com/invoiceninja/invoiceninja/issues/11444" target="_blank" rel="noopener noreferrer">#11444<span class="sr-only"> (opens in a new tab)</span></a>,
                                 where an invoice with a negative total cannot be marked paid. That is a different scenario.</li>
-                            <li>I checked the application logs and found no relevant errors.</li>
+                            <li>I did not check the application logs.</li>
                             <li>I reproduced it on the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, so it was not specific to my install.</li>
                         </ul>
 
@@ -640,8 +640,8 @@
 
                         <h3>Finding the anomaly</h3>
                         <p>
-                            An invoice showed Total &minus;$47.00 but Balance &minus;$94.00. The Activity tab showed four
-                            payments, not the two I remembered, a reminder to check the logs before concluding anything. I then
+                            On my self-hosted install, invoice 0009 showed Total &minus;$47.00 but Balance &minus;$94.00. The Activity tab showed four
+                            payments, not the two I remembered, a reminder to check the activity log before concluding anything. I then
                             applied balance = total &minus; paid to date to each History snapshot:
                         </p>
                         <ul>
@@ -812,7 +812,6 @@
                         <ul>
                             <li>Follow #13556 and add the maintainers&rsquo; response to Part 2.</li>
                             <li>Test the next edge case: overpay an invoice, apply the credit to another invoice, then refund the original payment.</li>
-                            <li>Look into a repeated &ldquo;Undefined variable $result&rdquo; error from a scheduled job in the application log (possibly environment-related; not yet investigated).</li>
                             <li>Test payments on a USD invoice in an INR company, and how they appear on the dashboard.</li>
                         </ul>
                     </div>
