@@ -6,14 +6,14 @@
     <title>Invoice Ninja Exploratory Testing Case Study | Sayed Asif</title>
     <meta
         name="description"
-        content="Exploratory testing of Invoice Ninja 5.14.1 by hand: the checks I ran, a dashboard behaviour I chose not to report, one issue I reported upstream, and what I did not test."
+        content="Exploratory testing of Invoice Ninja 5.14.1 by hand: the checks I ran, a dashboard behaviour I chose not to report, two issues I reported upstream, and what I did not test."
     >
     <meta name="author" content="Sayed Asif">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://sayedasif.com/case-studies/invoice-ninja-exploratory-testing/">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Invoice Ninja Exploratory Testing Case Study | Sayed Asif">
-    <meta property="og:description" content="Exploratory testing of Invoice Ninja 5.14.1 by hand: baseline checks, a dashboard behaviour I did not report, one issue I reported upstream, and what I did not test.">
+    <meta property="og:description" content="Exploratory testing of Invoice Ninja 5.14.1 by hand: baseline checks, a dashboard behaviour I did not report, two issues I reported upstream, and what I did not test.">
     <meta property="og:url" content="https://sayedasif.com/case-studies/invoice-ninja-exploratory-testing/">
     <meta property="og:image" content="https://sayedasif.com/image/og-share.jpg">
     <meta property="og:image:width" content="1200">
@@ -22,12 +22,12 @@
     <meta property="og:image:alt" content="Sayed Asif, Software QA Engineer: Playwright, API Testing, Payment Testing">
     <meta property="og:site_name" content="Sayed Asif">
     <meta property="article:published_time" content="2026-12-02">
-    <meta property="article:modified_time" content="2026-12-02">
+    <meta property="article:modified_time" content="2026-12-04">
     <meta property="article:author" content="Sayed Asif">
     <meta property="article:section" content="Exploratory Testing">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Invoice Ninja Exploratory Testing Case Study | Sayed Asif">
-    <meta name="twitter:description" content="Exploratory testing of Invoice Ninja 5.14.1 by hand: the checks, a dashboard behaviour I did not report, one issue I reported upstream, and what I did not test.">
+    <meta name="twitter:description" content="Exploratory testing of Invoice Ninja 5.14.1 by hand: the checks, a dashboard behaviour I did not report, two issues I reported upstream, and what I did not test.">
     <meta name="twitter:image" content="https://sayedasif.com/image/og-share.jpg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <script type="application/ld+json">
@@ -35,7 +35,7 @@
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "headline": "Exploratory Testing of Invoice Ninja",
-        "description": "Manual exploratory testing of the open-source invoicing app Invoice Ninja 5.14.1: setup, baseline checks, a dashboard chart behaviour that was already a known design limitation, and one issue reported upstream, with what was not tested.",
+        "description": "Manual exploratory testing of the open-source invoicing app Invoice Ninja 5.14.1: setup, baseline checks, a dashboard chart behaviour that was already a known design limitation, and two issues reported upstream, with what was not tested.",
         "image": "https://sayedasif.com/image/og-share.jpg",
         "author": {
           "@type": "Person",
@@ -50,7 +50,7 @@
           "url": "https://sayedasif.com/"
         },
         "datePublished": "2026-12-02",
-        "dateModified": "2026-12-02",
+        "dateModified": "2026-12-04",
         "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sayedasif.com/case-studies/invoice-ninja-exploratory-testing/"},
         "keywords": ["exploratory testing", "manual testing", "Invoice Ninja", "bug report", "open-source software testing"]
     }
@@ -199,30 +199,37 @@
                             <span>Exploratory Testing</span>
                         </h1>
                         <p class="cs-subtitle">
-                            What I checked, what I chose not to report, and the one issue I did.
+                            What I checked, what I chose not to report, and the two issues I did.
                         </p>
                         <p class="cs-lede">
                             I tested Invoice Ninja 5.14.1, an open-source invoicing app, by hand. This page follows the
-                            order I worked in, including a dead end and a mistake. One finding is reported to the
-                            project as issue #13547. It is a report, not a verdict: whether it is a defect is for the
-                            maintainers to decide, and its current status is in the panel on this page.
+                            order I worked in, including a dead end and a mistake. Two findings are reported to the
+                            project, as issues #13547 and #13556. They are reports, not verdicts: whether either is a
+                            defect is for the maintainers to decide. #13547 was closed as intended behaviour and #13556
+                            is in triage; the current status of each is in the panel on this page.
                         </p>
                         <div class="hero-actions">
-                            <a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                                 <i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i>
-                                View the Issue on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                                View Issue #13556 on GitHub<span class="sr-only"> (opens in a new tab)</span>
                             </a>
                             <a href="#limits" class="btn btn-secondary">What I did not test</a>
                         </div>
                     </div>
 
                     <aside class="cs-facts" aria-label="Report details">
-                        <p class="cs-facts-label">The report</p>
+                        <p class="cs-facts-label">The reports</p>
+                        <!-- ext:case-study:invoice-ninja-13556 --><dl class="meta-list">
+                            <div><dt>Project</dt><dd>Invoice Ninja, open-source invoicing app. Version tested: 5.14.1</dd></div>
+                            <div><dt>Issue</dt><dd><a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">#13556 on GitHub<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+                            <div><dt>Reported</dt><dd><time datetime="2026-12-04">4 December 2026</time></dd></div>
+                            <div><dt>Status</dt><dd><span class="status status-info">Reported · in triage</span> As of <time datetime="2026-12-04">4 December 2026</time>.</dd></div>
+                        </dl><!-- /ext:case-study:invoice-ninja-13556 -->
                         <!-- ext:case-study:invoice-ninja-13547 --><dl class="meta-list">
                             <div><dt>Project</dt><dd>Invoice Ninja, open-source invoicing app. Version tested: 5.14.1</dd></div>
                             <div><dt>Issue</dt><dd><a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">#13547 on GitHub<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
                             <div><dt>Reported</dt><dd><time datetime="2026-12-02">2 December 2026</time></dd></div>
-                            <div><dt>Status</dt><dd><span class="status status-info">Reported</span> awaiting triage. The issue carries the GitHub label &ldquo;triage&rdquo;. As of <time datetime="2026-12-02">2 December 2026</time>.</dd></div>
+                            <div><dt>Status</dt><dd><span class="status status-info">Closed · intended behaviour</span> The maintainer (turbo124) closed the issue on 3 December 2026 as intended behaviour. As of <time datetime="2026-12-03">3 December 2026</time>.</dd></div>
                         </dl><!-- /ext:case-study:invoice-ninja-13547 -->
                         <p class="cs-note">
                             <strong>Manual exploratory testing, not an automated suite.</strong> This is not one of the five
@@ -249,9 +256,10 @@
                     <li><a href="#dashboard-chart"><span>05</span> Dashboard chart</a></li>
                     <li><a href="#paid-invoice"><span>06</span> Editing a paid invoice</a></li>
                     <li><a href="#mistake"><span>07</span> What I got wrong</a></li>
-                    <li><a href="#limits"><span>08</span> What I didn&rsquo;t test</a></li>
-                    <li><a href="#next"><span>09</span> Next steps</a></li>
-                    <li><a href="#related"><span>10</span> Related</a></li>
+                    <li><a href="#part-2"><span>08</span> Part 2: Reconciliation</a></li>
+                    <li><a href="#limits"><span>09</span> What I didn&rsquo;t test</a></li>
+                    <li><a href="#next"><span>10</span> Next steps</a></li>
+                    <li><a href="#related"><span>11</span> Related</a></li>
                 </ol>
             </nav>
 
@@ -269,7 +277,9 @@
                             tax and a discount, partial payments, and what the dashboard shows. The basic flows matched
                             my calculations. I then moved to edge cases, and found one behaviour I reported to the
                             project: when a fully paid invoice is edited so that its total is lower than the amount
-                            paid, the balance goes negative and the status changes from Paid to Sent.
+                            paid, the balance goes negative and the status changes from Paid to Sent. That report, #13547, has since been closed as intended
+                            behaviour. A second round of tests (Part 2) found a different problem, which I reported as
+                            #13556.
                         </p>
 
                         <div class="table-wrap" tabindex="0" role="region" aria-label="Summary of what I checked and the outcome">
@@ -296,15 +306,19 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">Edited a fully paid invoice to a lower total</th>
-                                        <td><span class="status status-info">Reported</span> Negative balance and status Paid to Sent. Seen on my install and on the official demo; reported as #13547.</td>
+                                        <td><span class="status status-info">Closed · intended behaviour</span> Negative balance and status Paid to Sent. Seen on my install and on the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>; reported as #13547 and closed by the maintainer as intended behaviour.</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
 
                         <p>
-                            I do not know whether the behaviour in #13547 is intended. The report describes what I saw,
-                            not what I think the app should do.
+                            The public demo resets periodically; the screenshots and the GitHub issue are the record of the results.
+                        </p>
+
+                        <p>
+                            The maintainer closed #13547 as intended behaviour on 3 December 2026. The report described
+                            what I saw, not what I thought the app should do.
                         </p>
 
                         <p class="ai-note">I used an AI assistant to help plan the tests, troubleshoot the setup and draft the bug report. I ran the tests, made the observations and decisions, and checked the report against what I saw before posting it.</p>
@@ -492,7 +506,7 @@
                         <h3>The two reproductions</h3>
                         <div class="table-wrap" tabindex="0" role="region" aria-label="Reproductions of the paid-invoice edit">
                             <table>
-                                <caption class="sr-only">The same edit on the official demo and on my self-hosted install</caption>
+                                <caption class="sr-only">The same edit on the React demo and on my self-hosted install</caption>
                                 <thead>
                                     <tr>
                                         <th scope="col">Where</th>
@@ -503,7 +517,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <th scope="row">Official React demo, invoice 0028</th>
+                                        <th scope="row"><a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, invoice 0028</th>
                                         <td>$100 invoice, $100 paid, status Paid, balance $0.00</td>
                                         <td>Total changed to $50</td>
                                         <td>Balance $-50.00, status Sent</td>
@@ -521,8 +535,8 @@
                         <h3>The demo, step by step</h3>
                         <div class="shot-grid">
                             <figure class="shot">
-                                <img src="/image/evidence/invoice-ninja-13547-2-before-edit.webp" alt="Invoice list on Invoice Ninja's official React demo before the edit: invoice 0028 for Bernhard Inc, amount $100.00, balance $0.00, status Paid" width="1346" height="681" loading="lazy" decoding="async">
-                                <figcaption>Before the edit: invoice 0028 is Paid, $100.00 with a balance of $0.00. The official React demo, cropped to the app window.</figcaption>
+                                <img src="/image/evidence/invoice-ninja-13547-2-before-edit.webp" alt="Invoice list on Invoice Ninja's React demo before the edit: invoice 0028 for Bernhard Inc, amount $100.00, balance $0.00, status Paid" width="1346" height="681" loading="lazy" decoding="async">
+                                <figcaption>Before the edit: invoice 0028 is Paid, $100.00 with a balance of $0.00. The <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, cropped to the app window.</figcaption>
                             </figure>
                             <figure class="shot">
                                 <img src="/image/evidence/invoice-ninja-13547-1-after-edit.webp" alt="The same invoice list after the edit: invoice 0028, amount $50.00, balance $-50.00, status Sent" width="1346" height="681" loading="lazy" decoding="async">
@@ -539,23 +553,34 @@
                         </div>
                         <p>
                             The screenshots are cropped to the app window, so the browser&rsquo;s tabs and toolbar are not shown.
-                            The data on the demo is the demo&rsquo;s own sample data.
+                            The demo is a shared public account.
                         </p>
 
                         <h3>Before I reported it</h3>
                         <ul>
-                            <li>I searched the existing issues four times. The closest match was
+                            <li>I searched the existing issues. The closest match was
                                 <a href="https://github.com/invoiceninja/invoiceninja/issues/11444" target="_blank" rel="noopener noreferrer">#11444<span class="sr-only"> (opens in a new tab)</span></a>,
                                 where an invoice with a negative total cannot be marked paid. That is a different scenario.</li>
-                            <li>I checked the application logs. They held errors only from a scheduled job that ran on the hour, which did not line up in time with my edits.</li>
-                            <li>I reproduced it on the official React demo, so it was not specific to my install.</li>
+                            <li>I checked the application logs and found no relevant errors.</li>
+                            <li>I reproduced it on the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>, so it was not specific to my install.</li>
                         </ul>
 
                         <p>
                             I reported it as
                             <a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">#13547<span class="sr-only"> (opens in a new tab)</span></a>
-                            on 2 December 2026. The panel at the top of this page shows its current status.
+                            on 2 December 2026. The maintainer (turbo124) closed it on 3 December 2026 as
+                            &ldquo;intended behaviour&rdquo;. The panel at the top of this page shows its current status.
                         </p>
+
+                        <div class="callout callout-neutral">
+                            <h3>What I learned</h3>
+                            <p>
+                                Behaviour like this may be a product decision, and balance and status rules in accounting
+                                software usually are. Before filing, I now check the documentation, or ask in the forum or in
+                                GitHub Discussions, first. I also look for reports where the app&rsquo;s own numbers
+                                contradict each other, which is the kind of finding Part 2 describes.
+                            </p>
+                        </div>
                     </div>
                 </section>
 
@@ -578,19 +603,176 @@
                     </div>
                 </section>
 
-                <!-- 08. WHAT I DID NOT TEST -->
-                <section class="chapter band" id="limits">
+                <!-- 08. PART 2: RECONCILIATION TESTING AND A SECOND REPORT -->
+                <section class="chapter band" id="part-2">
                     <header class="section-head">
-                        <p class="kicker"><span class="kicker-num">08</span> Limits</p>
+                        <p class="kicker"><span class="kicker-num">08</span> Part 2</p>
+                        <h2 class="section-title">Part 2: Reconciliation Testing and a Second Report</h2>
+                    </header>
+                    <div class="chapter-body">
+
+                        <h3>Reconciliation testing</h3>
+                        <p>
+                            I designed state-transition tests around four invariants:
+                        </p>
+                        <ul>
+                            <li>The invoice status matches its balance.</li>
+                            <li>The client balance equals the sum of the open invoice balances.</li>
+                            <li>The client paid-to-date equals payments minus refunds.</li>
+                            <li>Totals agree across the editor, the PDF and the client record.</li>
+                        </ul>
+                        <p>
+                            I made two payments (₹600 and ₹400) on a ₹1,000 invoice, then a full refund of ₹600 and a
+                            partial refund of ₹100. The status, the invoice balance (₹700), the client balance and the
+                            paid-to-date (₹907.92 across four payments) all reconciled to the paisa. After archiving and
+                            restoring a payment, the invoice stayed Paid. Deleting an already deleted payment again
+                            changed no money.
+                        </p>
+                        <p>
+                            Result: <span class="status status-pass">Pass</span>
+                        </p>
+
+                        <h3>Blocked and design-limited tests</h3>
+                        <ul>
+                            <li>&ldquo;Reverse&rdquo; was not offered for a paid invoice in this UI (it is available in the API), so that test is recorded as <span class="status status-info">Blocked</span>.</li>
+                            <li>Deleted payments cannot be restored. The app&rsquo;s message suggests restoring, but there is no Restore option in the bulk actions menu. I recorded this as a minor UX inconsistency and did not report it.</li>
+                        </ul>
+
+                        <h3>Finding the anomaly</h3>
+                        <p>
+                            An invoice showed Total &minus;$47.00 but Balance &minus;$94.00. The Activity tab showed four
+                            payments, not the two I remembered, a reminder to check the logs before concluding anything. I then
+                            applied balance = total &minus; paid to date to each History snapshot:
+                        </p>
+                        <ul>
+                            <li>It was correct at $1,000 and at $1,333.33 (paid to date $46.59, balance $1,286.74).</li>
+                            <li>After the total was set to 99,999,999,999,999, the balance lost its cents: &hellip;952.00 instead of &hellip;952.41. The History list labelled this version $1,000,000,000,000.00, while its snapshot showed a total of $99,999,999,999,999.00, a separate display inconsistency.</li>
+                            <li>The $0.41 error persisted after the total changed to $0 (&minus;47.00 instead of &minus;46.59) and to &minus;$47 (&minus;94.00 instead of &minus;93.59).</li>
+                        </ul>
+                        <p>
+                            The client record carried the same error: balance + paid to date = 952.59 instead of 953.00.
+                        </p>
+
+                        <h3>Reproduction and threshold</h3>
+                        <p>
+                            I reproduced it on the <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> (v5.14.1-C204) with a fresh invoice. Step 1:
+                            $1,000. Step 2: a payment of $0.41. Step 3: the line-item amount changed to a large value.
+                            Step 4: changed back to 1000. I read the saved balance from the PDF.
+                        </p>
+
+                        <div class="shot-grid">
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-1-start.webp" alt="The Invoice Ninja demo showing the PDF view of invoice 0030 for Client A before any payment: Invoice Total $1,000.00, Paid to Date $0.00, Balance Due $1,000.00" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 1, the starting state: invoice 0030 for Client A, Total $1,000.00, Paid to Date $0.00, Balance Due $1,000.00.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-2-after-payment.webp" alt="The invoice editor for invoice 0030 after a payment of $0.41: Subtotal $1,000.00, Paid to Date $0.41, Balance Due $999.59" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 2, after the $0.41 payment: Paid to Date $0.41, Balance Due $999.59, which is the expected balance.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-3-editor-10t.webp" alt="The invoice editor with the line-item amount set to 10 trillion: Subtotal $10,000,000,000,000.00, Paid to Date $0.41, Balance Due $9,999,999,999,999.58984, with a Successfully updated invoice message" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 3, the editor with the amount at 10 trillion: Balance Due shown unrounded as $9,999,999,999,999.58984.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-4-pdf-10t.webp" alt="The saved invoice PDF with the line item at 10 trillion: Invoice Total $10,000,000,000,000.00, Paid to Date $0.41, Balance Due $9,999,999,999,999.60" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 3, the saved PDF at 10 trillion: Balance Due $9,999,999,999,999.60. The expected balance is $9,999,999,999,999.59.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-5-pdf-revert.webp" alt="The saved invoice PDF after the amount was changed back to 1000: Invoice Total $1,000.00, Paid to Date $0.41, Balance Due $999.60" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 4, the saved PDF after changing the amount back to 1000: Total $1,000.00, Paid to Date $0.41, Balance Due $999.60. The expected balance is $999.59.</figcaption>
+                            </figure>
+                            <figure class="shot">
+                                <img src="/image/evidence/invoice-ninja-13556-6-editor-revert.webp" alt="The invoice editor at the same moment, after the amount was changed back to 1000: Subtotal $1,000.00, Paid to Date $0.41, Balance Due $999.59" width="1366" height="681" loading="lazy" decoding="async">
+                                <figcaption>Step 4, the editor at the same moment: Balance Due $999.59, which differs from the saved PDF in the previous figure.</figcaption>
+                            </figure>
+                        </div>
+                        <p>
+                            The screenshots are cropped to the app window, so the browser&rsquo;s tabs and toolbar are not shown.
+                        </p>
+
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Threshold results for the balance error">
+                            <table>
+                                <caption class="sr-only">Final PDF balance against expected balance, by the amount used at step 3</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Amount at step 3</th>
+                                        <th scope="col">Payment</th>
+                                        <th scope="col">Final PDF balance</th>
+                                        <th scope="col">Expected</th>
+                                        <th scope="col">Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">1 trillion</th>
+                                        <td>$0.41</td>
+                                        <td>$999.59</td>
+                                        <td>$999.59</td>
+                                        <td><span class="status status-pass">Pass</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">1 trillion</th>
+                                        <td>$0.04</td>
+                                        <td>$999.96</td>
+                                        <td>$999.96</td>
+                                        <td><span class="status status-pass">Pass</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">10 trillion</th>
+                                        <td>$0.41</td>
+                                        <td>$999.60</td>
+                                        <td>$999.59</td>
+                                        <td><span class="status status-fail">Fail</span> (1 cent)</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">~100 trillion</th>
+                                        <td>$0.41</td>
+                                        <td>$1,000.00</td>
+                                        <td>$999.59</td>
+                                        <td><span class="status status-fail">Fail</span> (payment lost)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p>
+                            In both failing runs the editor showed $999.59 while the saved PDF was wrong; in the ~100 trillion
+                            run the client record was also wrong. At large amounts the editor also displayed unrounded balances, for example
+                            $9,999,999,999,999.58984. The cause is not confirmed.
+                        </p>
+
+                        <h3>The report</h3>
+                        <p>
+                            I filed it as <a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">invoiceninja/invoiceninja#13556<span class="sr-only"> (opens in a new tab)</span></a> on 4 December 2026, with the
+                            steps, expected against actual results, the threshold results and screenshots. Its status is
+                            in triage. I will add the outcome here when a maintainer responds. The panel at the top of
+                            this page shows its current status.
+                        </p>
+
+                        <h3>Environment note</h3>
+                        <p>
+                            The self-hosted Docker install in GitHub Codespaces lost containers to storage errors
+                            (&ldquo;RWLayer &hellip; is unexpectedly nil&rdquo;) after restarts of the Codespace. I recreated the
+                            stateless containers (app, redis and nginx) without touching the MySQL volume, and used the
+                            <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> for the final reproduction so that the result could not be
+                            attributed to my environment.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 09. WHAT I DID NOT TEST -->
+                <section class="chapter" id="limits">
+                    <header class="section-head">
+                        <p class="kicker"><span class="kicker-num">09</span> Limits</p>
                         <h2 class="section-title">What I Did Not Test</h2>
                     </header>
 
                     <div class="limit-list">
                         <div class="callout callout-neutral">
-                            <h3>One environment, plus the demo</h3>
+                            <h3>One environment, plus two public demos</h3>
                             <p>
-                                The findings come from one self-hosted install (5.14.1) and the official React demo. I did
-                                not test other setups.
+                                The findings come from one self-hosted install (5.14.1), the <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a> (for #13547) and the
+                                <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> (for #13556). I did not test other setups.
                             </p>
                         </div>
 
@@ -609,25 +791,26 @@
                             </p>
                         </div>
 
-                        <div class="callout callout-warn">
-                            <h3>I do not know whether it is intended</h3>
+                        <div class="callout callout-neutral">
+                            <h3>#13547 was closed as intended behaviour</h3>
                             <p>
-                                Lowering the total of a paid invoice might be allowed on purpose. I reported what happens,
-                                not that it is wrong. The maintainers decide that.
+                                The maintainer closed it on 3 December 2026 as intended behaviour, so I treat it as
+                                intended. I reported what happens, not that it is wrong. For #13556 I do not know the
+                                cause: the report describes what I saw, and the maintainers decide how to treat it.
                             </p>
                         </div>
                     </div>
                 </section>
 
-                <!-- 09. NEXT STEPS -->
-                <section class="chapter" id="next">
+                <!-- 10. NEXT STEPS -->
+                <section class="chapter band" id="next">
                     <header class="section-head">
-                        <p class="kicker"><span class="kicker-num">09</span> Next</p>
+                        <p class="kicker"><span class="kicker-num">10</span> Next</p>
                         <h2 class="section-title">Next Steps</h2>
                     </header>
                     <div class="chapter-body">
                         <ul>
-                            <li>Follow #13547 and update this page with the maintainers&rsquo; response.</li>
+                            <li>Follow #13556 and add the maintainers&rsquo; response to Part 2.</li>
                             <li>Test the next edge case: overpay an invoice, apply the credit to another invoice, then refund the original payment.</li>
                             <li>Look into a repeated &ldquo;Undefined variable $result&rdquo; error from a scheduled job in the application log (possibly environment-related; not yet investigated).</li>
                             <li>Test payments on a USD invoice in an INR company, and how they appear on the dashboard.</li>
@@ -635,15 +818,15 @@
                     </div>
                 </section>
 
-                <!-- 10. RELATED -->
-                <section class="chapter band" id="related">
+                <!-- 11. RELATED -->
+                <section class="chapter" id="related">
                     <header class="section-head">
-                        <p class="kicker"><span class="kicker-num">10</span> Related</p>
+                        <p class="kicker"><span class="kicker-num">11</span> Related</p>
                         <h2 class="section-title">Related</h2>
                     </header>
                     <div class="chapter-body">
                         <ul>
-                            <li><a href="/evidence/#external-bug-report">Evidence Library: external bug report</a>: the report&rsquo;s details and the before and after screenshots.</li>
+                            <li><a href="/evidence/#external-bug-report">Evidence Library: external bug reports</a>: the reports&rsquo; details and the #13547 before and after screenshots.</li>
                             <li><a href="/proof-of-work/#other-software">Proof of Work: testing other people&rsquo;s software</a>.</li>
                             <li><a href="/blog/investigating-an-error-i-could-not-reproduce/">Investigating an Error I Could Not Reproduce</a>: another write-up that keeps what is known apart from what is not.</li>
                         </ul>
@@ -668,9 +851,9 @@
                     </p>
                 </div>
                 <div class="cs-close-actions">
-                    <a href="https://github.com/invoiceninja/invoiceninja/issues/13547" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    <a href="https://github.com/invoiceninja/invoiceninja/issues/13556" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i>
-                        View the Issue on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                        View Issue #13556 on GitHub<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                     <a href="/proof-of-work/" class="btn btn-quiet">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i>
