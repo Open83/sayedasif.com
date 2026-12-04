@@ -65,10 +65,10 @@ const MUTATIONS = [
   },
   {
     name: 'wrong redirect target',
-    detail: '/capabilities/ sent to /about/ instead of /',
+    detail: '/capabilities/ sent to / instead of /services/',
     files: ['vercel.json'],
     expect: [2],
-    apply: () => edit('vercel.json', (t) => t.replace(/("source": "\/capabilities\/",\s*"destination": ")\/"/, '$1/about/"')),
+    apply: () => edit('vercel.json', (t) => t.replace(/("source": "\/capabilities\/",\s*"destination": ")\/services\/"/, '$1/"')),
   },
   {
     name: 'redirect declared permanent:true',

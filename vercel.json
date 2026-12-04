@@ -38,12 +38,12 @@
     },
     {
       "source": "/capabilities/",
-      "destination": "/",
+      "destination": "/services/",
       "statusCode": 301
     },
     {
       "source": "/capabilities",
-      "destination": "/",
+      "destination": "/services/",
       "statusCode": 301
     },
     {
