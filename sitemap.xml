@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://sayedasif.com/</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/about/</loc>
@@ -10,11 +10,11 @@
     </url>
     <url>
         <loc>https://sayedasif.com/proof-of-work/</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/evidence/</loc>
-        <lastmod>2026-12-04</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/api-testing/</loc>
@@ -26,7 +26,7 @@
     </url>
     <url>
         <loc>https://sayedasif.com/resume/</loc>
-        <lastmod>2026-12-02</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/contact/</loc>
@@ -34,31 +34,31 @@
     </url>
     <url>
         <loc>https://sayedasif.com/projects/automation-exercise/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/projects/erpnext-qa-automation/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/projects/woocommerce-store-qa-automation/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/projects/restful-booker-api-automation/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/projects/razorpay-payment-gateway-qa-automation/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/case-studies/invoice-ninja-exploratory-testing/</loc>
-        <lastmod>2026-12-04</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/blog/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/blog/how-i-proved-my-tests-can-fail/</loc>
@@ -74,7 +74,7 @@
     </url>
     <url>
         <loc>https://sayedasif.com/blog/payment-gateway-test-cases/</loc>
-        <lastmod>2026-12-01</lastmod>
+        <lastmod>2026-12-07</lastmod>
     </url>
     <url>
         <loc>https://sayedasif.com/blog/payment-gateway-testing-playwright/</loc>

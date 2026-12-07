@@ -46,7 +46,7 @@
   "navLabels": ["Home", "Proof of Work", "About", "Services", "Blog", "Resume", "Contact"],
   "homepage": {
     "sectionHeadings": ["Featured Proof of Work", "Professional Work", "Evidence Library", "Experience at a Glance", "Let’s Talk"],
-    "statNumbers": ["1+", "6", "5", "136"]
+    "statNumbers": ["2", "6", "5", "136"]
   },
   "projectOrder": ["Razorpay", "WooCommerce", "RESTful Booker", "ERPNext", "Automation Exercise"],
   "homepageProjectOrder": ["Razorpay", "WooCommerce", "RESTful Booker"],
