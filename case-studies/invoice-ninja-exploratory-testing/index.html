@@ -50,7 +50,7 @@
           "url": "https://sayedasif.com/"
         },
         "datePublished": "2026-12-02",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-07",
         "mainEntityOfPage": {"@type": "WebPage", "@id": "https://sayedasif.com/case-studies/invoice-ninja-exploratory-testing/"},
         "keywords": ["exploratory testing", "manual testing", "Invoice Ninja", "bug report", "open-source software testing"]
     }
@@ -206,7 +206,7 @@
                             order I worked in, including a dead end and a mistake. Two findings are reported to the
                             project, as issues #13547 and #13556. They are reports, not verdicts: whether either is a
                             defect is for the maintainers to decide. #13547 was closed as intended behaviour and #13556
-                            is in triage; the current status of each is in the panel on this page.
+                            was closed with a pointer to a documented precision limit; the current status of each is in the panel on this page.
                         </p>
                         <div class="hero-actions">
                             <a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -223,7 +223,7 @@
                             <div><dt>Project</dt><dd>Invoice Ninja, open-source invoicing app. Version tested: 5.14.1</dd></div>
                             <div><dt>Issue</dt><dd><a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">#13556 on GitHub<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
                             <div><dt>Reported</dt><dd><time datetime="2026-12-04">4 December 2026</time></dd></div>
-                            <div><dt>Status</dt><dd><span class="status status-info">Reported · in triage</span> As of <time datetime="2026-12-04">4 December 2026</time>.</dd></div>
+                            <div><dt>Status</dt><dd><span class="status status-info">Closed · documented precision limit</span> The maintainer (turbo124) closed the issue on 5 December 2026 with the reply &ldquo;decimal precision is supported up to 20,6&rdquo;. As of <time datetime="2026-12-05">5 December 2026</time>.</dd></div>
                         </dl><!-- /ext:case-study:invoice-ninja-13556 -->
                         <!-- ext:case-study:invoice-ninja-13547 --><dl class="meta-list">
                             <div><dt>Project</dt><dd>Invoice Ninja, open-source invoicing app. Version tested: 5.14.1</dd></div>
@@ -744,8 +744,16 @@
                         <h3>The report</h3>
                         <p>
                             I filed it as <a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">invoiceninja/invoiceninja#13556<span class="sr-only"> (opens in a new tab)</span></a> on 4 December 2026, with the
-                            steps, expected against actual results, the threshold results and screenshots. Its status is
-                            in triage. I will add the outcome here when a maintainer responds. The panel at the top of
+                            steps, expected against actual results, the threshold results and screenshots.
+                        </p>
+
+                        <h3>The outcome</h3>
+                        <p>
+                            The maintainer (turbo124) closed it on 5 December 2026 with the reply &ldquo;decimal precision is supported up
+                            to 20,6&rdquo;. That is a precision of 20 digits, 6 of them after the decimal point, so amounts at or above
+                            about 100 trillion are outside the supported range. The reply does not address the 10 trillion case where one
+                            cent is lost. I have recorded the maintainer&rsquo;s
+                            answer, and I now check documented numeric limits before filing boundary-value bugs. The panel at the top of
                             this page shows its current status.
                         </p>
 
@@ -795,8 +803,16 @@
                             <h3>#13547 was closed as intended behaviour</h3>
                             <p>
                                 The maintainer closed it on 3 December 2026 as intended behaviour, so I treat it as
-                                intended. I reported what happens, not that it is wrong. For #13556 I do not know the
-                                cause: the report describes what I saw, and the maintainers decide how to treat it.
+                                intended. I reported what happens, not that it is wrong.
+                            </p>
+                        </div>
+
+                        <div class="callout callout-neutral">
+                            <h3>#13556 was closed with a documented precision limit</h3>
+                            <p>
+                                The maintainer closed it on 5 December 2026, replying that decimal precision is supported
+                                up to 20,6. Amounts at or above about 100 trillion are outside that range. I do not know
+                                the cause of the one-cent loss at 10 trillion, and the reply does not address it.
                             </p>
                         </div>
                     </div>
@@ -810,7 +826,7 @@
                     </header>
                     <div class="chapter-body">
                         <ul>
-                            <li>Follow #13556 and add the maintainers&rsquo; response to Part 2.</li>
+                            <li>Check documented numeric limits before filing the next boundary-value report.</li>
                             <li>Test the next edge case: overpay an invoice, apply the credit to another invoice, then refund the original payment.</li>
                             <li>Test payments on a USD invoice in an INR company, and how they appear on the dashboard.</li>
                         </ul>

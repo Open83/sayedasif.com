@@ -1,5 +1,5 @@
 {
-  "_comment": "The ONE place where the external bug reports are listed. Edit this file, then run: node scripts/external-reports/build.js. To change a status later, change `status` (reported | in-triage | confirmed | fixed | closed-by-design | closed-intended), `statusDetail` and `statusAsOf` for that report and rebuild: every place that shows it (home, Proof of Work, Evidence Library, resume page and both resume PDF sources, the case study) is rewritten from this file. Then rebuild the PDFs (node scripts/build-resume-pdfs.js). Only facts that a reader can check on the issue page belong here. `status` is the state of the report on GitHub, never a verdict of mine. Optional per report: caseStudyAnchor (section id that \"Read the case study\" links to), showOnResume (false leaves the report out of the resume page and both PDF sources). A summary may contain [words](https://...) links.",
+  "_comment": "The ONE place where the external bug reports are listed. Edit this file, then run: node scripts/external-reports/build.js. To change a status later, change `status` (reported | in-triage | confirmed | fixed | closed-by-design | closed-intended | closed-precision-limit), `statusDetail` and `statusAsOf` for that report and rebuild: every place that shows it (home, Proof of Work, Evidence Library, resume page and both resume PDF sources, the case study) is rewritten from this file. Then rebuild the PDFs (node scripts/build-resume-pdfs.js). Only facts that a reader can check on the issue page belong here. `status` is the state of the report on GitHub, never a verdict of mine. Optional per report: caseStudyAnchor (section id that \"Read the case study\" links to), showOnResume (false leaves the report out of the resume page and both PDF sources). A summary may contain [words](https://...) links.",
   "statuses": {
     "reported": {
       "label": "Reported",
@@ -24,6 +24,10 @@
     "closed-intended": {
       "label": "Closed · intended behaviour",
       "chip": "status-info"
+    },
+    "closed-precision-limit": {
+      "label": "Closed · documented precision limit",
+      "chip": "status-info"
     }
   },
   "reports": [
@@ -33,10 +37,11 @@
       "projectNote": "open-source invoicing app",
       "issueUrl": "https://github.com/invoiceninja/invoiceninja/issues/13556",
       "title": "Invoice balance becomes incorrect (paid amount partly or fully lost) after saving a line-item amount of 10 trillion or more",
-      "summary": "On an invoice with a payment, saving a line-item amount of 10 trillion or more and then reverting it leaves a balance that no longer equals total minus paid to date. At 10 trillion one cent is lost; at about 100 trillion the whole payment is lost. 1 trillion works correctly. The saved PDF disagrees with the editor; in the ~100 trillion run the client record was also wrong. Found on a self-hosted install by reconciling an invoice's history, then reproduced step by step on Invoice Ninja's [Flutter demo](https://demo.invoiceninja.com/) (v5.14.1-C204).",
+      "summary": "On an invoice with a payment, saving a line-item amount of 10 trillion or more and then reverting it leaves a balance that no longer equals total minus paid to date. At 10 trillion one cent is lost; at about 100 trillion the whole payment is lost. 1 trillion works correctly. The saved PDF disagrees with the editor; in the ~100 trillion run the client record was also wrong. Found on a self-hosted install by reconciling an invoice's history, then reproduced step by step on Invoice Ninja's [Flutter demo](https://demo.invoiceninja.com/) (v5.14.1-C204). The maintainer closed it on 5 Dec 2026, explaining that amounts are supported up to a precision of 20,6 (20 digits, 6 after the decimal point). Amounts at or above about 100 trillion are therefore outside the supported range. I've recorded the maintainer's answer, and I now check documented numeric limits before filing boundary-value bugs.",
       "dateReported": "2026-12-04",
-      "status": "in-triage",
-      "statusAsOf": "2026-12-04",
+      "status": "closed-precision-limit",
+      "statusNote": "The maintainer (turbo124) closed the issue on 5 December 2026 with the reply \"decimal precision is supported up to 20,6\".",
+      "statusAsOf": "2026-12-05",
       "versionTested": "5.14.1",
       "caseStudy": "/case-studies/invoice-ninja-exploratory-testing/",
       "caseStudyAnchor": "part-2",

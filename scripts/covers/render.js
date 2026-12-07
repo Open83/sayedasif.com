@@ -4,7 +4,8 @@
  *   - a compact layout (viewBox 640x600) with larger labels, shown instead when the cover's container
  *     is narrower than 560px (CSS container query; the wrapper needs container-type:inline-size)
  *
- *  Both: role="img" with <title> and <desc>, no external assets. Type follows the site (Source Serif 4 titles,
+ *  Both: role="img" with <title> and <desc> (the accessible name), no external assets. The drawn shapes and text sit in
+ *  <g aria-hidden="true"> so a screen reader announces the cover once, by its name, not again as its visible text. Type follows the site (Source Serif 4 titles,
  *  IBM Plex Sans labels, IBM Plex Mono figures; the fonts come from the page's /assets/css/site.css, and fall
  *  back to system faces in a standalone file). One brand palette for every project (Porcelain + Deep Teal + Ink),
  *  so a cover differs by its content, not by a colour.
@@ -69,7 +70,7 @@ function head(p, kind, size, standalone) {
 function renderWide(p, opts = {}) {
   const id = `cv-${p.slug}`;
   const o = [head(p, 'wide', WIDE, opts.standalone)];
-  o.push(`<rect class="bg" width="${WIDE.w}" height="${WIDE.h}"/><rect class="stripe" width="16" height="${WIDE.h}"/>`);
+  o.push(`<g aria-hidden="true"><rect class="bg" width="${WIDE.w}" height="${WIDE.h}"/><rect class="stripe" width="16" height="${WIDE.h}"/>`);
   o.push(`<text class="eyebrow" x="64" y="76">${esc(p.eyebrow)}</text>`);
   p.title.forEach((t, i) => o.push(`<text class="title" x="64" y="${150 + i * 64}">${esc(t)}</text>`));
   o.push(`<text class="stack mute" x="64" y="${150 + (p.title.length - 1) * 64 + 56}">${esc(p.stack)}</text>`);
@@ -92,14 +93,14 @@ function renderWide(p, opts = {}) {
     if (i < p.flow.length - 1) o.push(`<path class="arrow" d="M${x + NODE.w + 6} ${NODE.y + 54}H${x + NODE.w + NODE.gap - 10}" marker-end="url(#${id}-wide-a)"/>`);
   });
   o.push(`<text class="cap mute" x="64" y="528">${esc(p.caption)}</text>`);
-  o.push(`<text class="dom mute" x="1136" y="598" text-anchor="end">sayedasif.com</text></svg>`);
+  o.push(`<text class="dom mute" x="1136" y="598" text-anchor="end">sayedasif.com</text></g></svg>`);
   return o.join('');
 }
 
 function renderNarrow(p, opts = {}) {
   const id = `cv-${p.slug}`;
   const o = [head(p, 'narrow', NARROW, opts.standalone)];
-  o.push(`<rect class="bg" width="${NARROW.w}" height="${NARROW.h}"/><rect class="stripe" width="14" height="${NARROW.h}"/>`);
+  o.push(`<g aria-hidden="true"><rect class="bg" width="${NARROW.w}" height="${NARROW.h}"/><rect class="stripe" width="14" height="${NARROW.h}"/>`);
   p.title.forEach((t, i) => o.push(`<text class="title" x="40" y="${88 + i * 58}">${esc(t)}</text>`));
   const countY = 304;
   const digits = String(p.count).length; // Plex Mono digits are 0.6em wide; 100px count, -2px tracking
@@ -116,7 +117,7 @@ function renderNarrow(p, opts = {}) {
   });
   // elbow from node 3 (end of row 1) to node 4 (start of row 2)
   const n3 = pos(2), n4 = pos(3);
-  o.push(`<path class="arrow" d="M${n3.x + NN.w / 2} ${n3.y + NN.h + 2}V${NN.y1 + NN.h + 12}H${n4.x + NN.w / 2}V${n4.y - 2}" marker-end="url(#${id}-narrow-a)"/></svg>`);
+  o.push(`<path class="arrow" d="M${n3.x + NN.w / 2} ${n3.y + NN.h + 2}V${NN.y1 + NN.h + 12}H${n4.x + NN.w / 2}V${n4.y - 2}" marker-end="url(#${id}-narrow-a)"/></g></svg>`);
   return o.join('');
 }
 

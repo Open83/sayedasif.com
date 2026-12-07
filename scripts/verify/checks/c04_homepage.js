@@ -41,7 +41,7 @@ async function run(ctx) {
     logical.join(' | '));
   r4.expect(home.secs.length === 7 && home.secs[0].id === 'home' && /stats/.test(home.secs[1].cls), 'hero is followed directly by its stat bar (7 DOM sections = 6 logical)', home.secs.map((s) => s.id || s.cls.split(' ')[0]).join(', '));
   r4.expect(home.statGrids === 1, 'one stat bar', `${home.statGrids} .stats-grid`);
-  r4.expect(JSON.stringify(home.statNums) === JSON.stringify(ex.homepage.statNumbers), 'stat bar shows 1+, 6, 5, 136 once each', home.statNums.join(', '));
+  r4.expect(JSON.stringify(home.statNums) === JSON.stringify(ex.homepage.statNumbers), 'stat bar shows 2, 6, 5, 136 once each', home.statNums.join(', '));
   const dupBare = home.bare.filter((b) => !/stat-num/.test(b.cls));
   r4.expect(dupBare.length === 0, 'no second counter elsewhere on the page (bare numbers outside the stat bar)', dupBare.length ? JSON.stringify(dupBare) : 'none');
   r4.expect(home.counterLike === 0, 'no counter widgets', `${home.counterLike} counter-like elements`);
