@@ -58,10 +58,10 @@ const MUTATIONS = [
   },
   {
     name: 'duplicate cover',
-    detail: 'the Automation Exercise card on the homepage gets the Razorpay cover',
+    detail: 'the RESTful Booker card on the homepage gets the Razorpay cover',
     files: ['index.html'],
     expect: [8],
-    apply: () => edit('index.html', (t) => t.replace(coverBlock(t, 'automation-exercise'), () => coverBlock(t, 'razorpay'))),
+    apply: () => edit('index.html', (t) => t.replace(coverBlock(t, 'restful-booker'), () => coverBlock(t, 'razorpay'))),
   },
   {
     name: 'wrong redirect target',
