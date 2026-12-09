@@ -21,6 +21,8 @@ jobs:
         working-directory: scripts/verify
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: the sitemap check derives lastmod from git (scripts/sitemap/build.js)
 
       - uses: actions/setup-node@v4
         with:
