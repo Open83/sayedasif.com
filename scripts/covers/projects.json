@@ -1,5 +1,5 @@
 {
-  "_comment": "Display data for the four project covers. Every value must be true and already stated on the site; scripts/verify recounts the test numbers from the public repositories and fails if they differ.",
+  "_comment": "Display data for the five project covers. Every value must be true and already stated on the site; scripts/verify recounts the test numbers from the public repositories and fails if they differ.",
   "projects": [
     {
       "slug": "razorpay",

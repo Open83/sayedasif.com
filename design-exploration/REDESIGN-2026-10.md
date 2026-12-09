@@ -141,7 +141,7 @@ Each page header changes with the page's job.
 
 ## 7a. Shared layers added during the build
 
-- **`assets/css/case-study.css`:** the one template for all four `/projects/*/` pages: header with a facts object, framed cover (capped at 960px), ledger strip, sticky contents margin from 1180px, chapters, defect sheets, evidence index. Only Automation Exercise keeps extra page CSS. Check 1 scans this file for colour literals too.
+- **`assets/css/case-study.css`:** the one template for all five `/projects/*/` pages: header with a facts object, framed cover (capped at 960px), ledger strip, sticky contents margin from 1180px, chapters, defect sheets, evidence index. Only Automation Exercise keeps extra page CSS. Check 1 scans this file for colour literals too.
 - **Fallback fonts with matched metrics (`site.css`).** Local Georgia / Times New Roman / Arial / Roboto / Courier New / Consolas faces are scaled with `size-adjust` to the web fonts' average width (93.5%, 112%, 101%, 110.7%, 100%, 109.1%, measured in Chromium). Without them the serif tagline rewrapped on swap and the homepage CLS was 0.178 at 1280px; with them it is 0.000.
 - **`.table-wrap { position: relative }`.** It keeps the absolutely positioned `.sr-only` link text inside the table's scroll box (it caused 283px of page overflow on phones).
 - **WhatsApp button:** unchanged behaviour. Making it step aside for form *inputs* (not only buttons and while typing) was tried and reverted: it hid the button for most of the mobile Contact page, which is where it matters most.
