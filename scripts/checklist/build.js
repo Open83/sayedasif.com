@@ -240,6 +240,12 @@ function renderPage(html) {
     if (!(name in counts)) { problems.push(`page: unknown count marker "${name}"`); return m; }
     return `<!--cl:${name}-->${counts[name]}<!--/cl-->`;
   });
+  // the count written in the title tags (not a generated region) must equal the real number of cases
+  for (const [label, rx] of [['<title>', /<title>([^<]*)<\/title>/], ['og:title', /<meta property="og:title" content="([^"]*)"/], ['twitter:title', /<meta name="twitter:title" content="([^"]*)"/]]) {
+    const m = out.match(rx);
+    if (!m) problems.push(`page: ${label} not found`);
+    else if (!new RegExp(`\\b${counts.total}-Case\\b`).test(m[1])) problems.push(`page: ${label} "${m[1]}" does not say "${counts.total}-Case" (cases.json has ${counts.total} cases); update the title text`);
+  }
   // every PG-AREA-NN written in the prose (outside the generated tables) must exist
   const prose = out.replace(/<!-- checklist:[a-z]+:start -->[\s\S]*?<!-- checklist:[a-z]+:end -->/g, '');
   for (const m of prose.matchAll(/\bPG-[A-Z]{3}-\d{2}\b/g)) if (!ids.has(m[0])) problems.push(`page prose mentions ${m[0]}, which is not in cases.json`);
