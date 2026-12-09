@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social image template</title>
+<!--
+  1200x630 social image for one page. Filled in by scripts/covers/social.js, which replaces the double-brace
+  placeholders below (the site's own fonts are inlined where the style block says FONTS). Colours are the site's dark theme: page #0E1513 (the theme-color),
+  text #EEF3F0 and #A3B3AD, teal #6FD3C3 / #4FC7B4, rule #2A3833 (assets/css/site.css).
+-->
+<style>
+{{FONTS}}
+:root { --bg: #0E1513; --fg: #EEF3F0; --mute: #A3B3AD; --accent: #6FD3C3; --stripe: #4FC7B4; --line: #2A3833; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
+.card { position: relative; width: 1200px; height: 630px; padding: 72px 96px 0 104px; background: var(--bg);
+        font-family: "IBM Plex Sans", "Segoe UI", system-ui, Arial, sans-serif; }
+.stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; background: var(--stripe); }
+.eyebrow { font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 500; font-size: 22px; line-height: 1.4;
+           letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); }
+.title { margin-top: 28px; font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: {{TITLE_PX}}px;
+         line-height: 1.12; letter-spacing: -0.5px; color: var(--fg); }
+.subtitle { margin-top: 30px; max-width: 960px; font-weight: 400; font-size: 30px; line-height: 1.42; color: var(--mute); }
+.foot { position: absolute; left: 104px; right: 96px; bottom: 0; height: 92px; display: flex; align-items: center;
+        border-top: 2px solid var(--line); }
+.foot span { font-family: "IBM Plex Mono", Consolas, monospace; font-weight: 500; font-size: 26px; color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="stripe"></div>
+  <p class="eyebrow" id="eyebrow">{{EYEBROW}}</p>
+  <h1 class="title" id="title">{{TITLE}}</h1>
+  <p class="subtitle" id="subtitle">{{SUBTITLE}}</p>
+  <div class="foot" id="foot"><span>sayedasif.com</span></div>
+</div>
+</body>
+</html>

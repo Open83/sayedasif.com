@@ -1,0 +1,47 @@
+{
+  "_comment": "Social images for blog posts and the Invoice Ninja case study (project covers are in projects.json, other pages in pages.json). The image title is the page's own <title>, read at build time, so image and title cannot drift. Subtitles are taken from the page's own description. Rendered by build.js --og[=<slug>] from social-template.html; build.js writes the og:image, og:image:width/height/type/alt and twitter:image tags into each page (--check only reports).",
+  "pages": [
+    {
+      "page": "/blog/api-testing-best-practices/",
+      "slug": "api-testing-best-practices",
+      "eyebrow": "Blog · API testing",
+      "subtitle": "Assertions, test isolation, negative tests and CI, and what the suite does not cover."
+    },
+    {
+      "page": "/blog/how-i-proved-my-tests-can-fail/",
+      "slug": "how-i-proved-my-tests-can-fail",
+      "eyebrow": "Blog · Test reliability",
+      "subtitle": "Three faults in a WooCommerce test store, the Playwright tests that caught each, and what this does not show."
+    },
+    {
+      "page": "/blog/investigating-an-error-i-could-not-reproduce/",
+      "slug": "investigating-an-error-i-could-not-reproduce",
+      "eyebrow": "Blog · Debugging",
+      "subtitle": "The debug switch I added, my mistake in its first version, and why the cause stays unknown."
+    },
+    {
+      "page": "/blog/payment-gateway-test-cases/",
+      "slug": "payment-gateway-test-cases",
+      "eyebrow": "Blog · Payment testing",
+      "subtitle": "What to check, why it matters and what failure looks like in production, plus the limits of my own testing."
+    },
+    {
+      "page": "/blog/payment-gateway-testing-playwright/",
+      "slug": "payment-gateway-testing-playwright",
+      "eyebrow": "Blog · Payment testing",
+      "subtitle": "Signatures, webhooks, idempotency, refunds and failure scenarios, using a Razorpay Test Mode project."
+    },
+    {
+      "page": "/blog/playwright-tests-that-cannot-fail/",
+      "slug": "playwright-tests-that-cannot-fail",
+      "eyebrow": "Blog · Test reliability",
+      "subtitle": "From my public repos, and a method to audit your own suite for tests that cannot fail."
+    },
+    {
+      "page": "/case-studies/invoice-ninja-exploratory-testing/",
+      "slug": "invoice-ninja-exploratory-testing",
+      "eyebrow": "Case study · Exploratory testing",
+      "subtitle": "Invoice Ninja 5.14.1 tested by hand: a dashboard behaviour I chose not to report, two upstream issues, and what I did not test."
+    }
+  ]
+}

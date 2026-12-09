@@ -17,6 +17,7 @@ const path = require('path');
 const { render, renderWide } = require('./render');
 const { projects } = require('./projects.json');
 const { pages: ogPages } = require('./pages.json');
+const social = require('./social');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const SKIP = new Set(['.git', 'node_modules', 'scripts', 'drafts', 'design-exploration', '.backup_before_global_update']);
@@ -56,11 +57,20 @@ for (const file of pages()) {
 console.log(check ? `checked ${placements} cover placements: ${differs} page(s) differ` : `covers written: ${placements} placements, ${updated} page(s) updated`);
 if (check && differs) process.exitCode = 1;
 
+// blog posts and the Invoice Ninja case study: og:image and twitter:image tags (see social.js)
+{
+  const r = social.syncTags(check);
+  for (const p of r.problems) console.log('SOCIAL: ' + p);
+  if (check) for (const f of r.differing) console.log('DIFFERS: ' + f + ' (social image tags)');
+  console.log(check ? `checked social image tags: ${r.differing.length} page(s) differ, ${r.problems.length} problem(s)` : `social image tags written: ${r.written} page(s) updated, ${r.problems.length} problem(s)`);
+  if (r.problems.length || (check && r.differing.length)) process.exitCode = 1;
+}
+
 const ogArg = process.argv.find((a) => a === '--og' || a.startsWith('--og='));
 if (ogArg) {
   const only = ogArg.startsWith('--og=') ? ogArg.slice(5) : null;
   const targets = [...projects, ...ogPages].filter((p) => !only || p.slug === only);
-  if (only && !targets.length) throw new Error(`--og=${only}: no project or page with that slug`);
+  if (only && !targets.length && !social.slugs().includes(only)) throw new Error(`--og=${only}: no project or page with that slug`);
   (async () => {
     const { createRequire } = require('module');
     const req = createRequire(path.join(ROOT, 'scripts', 'verify', 'package.json'));
@@ -88,6 +98,7 @@ if (ogArg) {
         console.log(`og: image/og/${p.slug}.png ${(fs.statSync(file).size / 1024).toFixed(1)} KB`);
         await page.close();
       }
+      await social.renderImages(only, { chromium, sharp });
     } finally { await browser.close(); }
   })();
 }
