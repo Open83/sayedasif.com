@@ -48,9 +48,10 @@ check 15 fails when a PDF does not contain every sentence of its source.
 ## Verifying the site
 
 The suite in `scripts/verify` serves the repository locally, drives Chromium with Playwright, and prints PASS, FAIL or
-SKIPPED with evidence for each of 21 checks (build and HTML validation, redirects, privacy of the phone number, WhatsApp
+SKIPPED with evidence for each of 22 checks (build and HTML validation, redirects, privacy of the phone number, WhatsApp
 button, forms, resume PDFs, links, axe accessibility, runtime errors and layout shift, images, a real-host check, and the
-numbers, permalinks and badges on `/api-testing/`).
+numbers, permalinks and badges on `/api-testing/`, and the SEO metadata: titles, descriptions, social images, JSON-LD,
+sitemap and the internal-link crawl).
 
 ```
 cd scripts/verify
