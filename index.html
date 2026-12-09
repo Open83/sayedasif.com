@@ -1294,26 +1294,6 @@
                     <p><a href="/proof-of-work/" class="arrow-link">All projects, counts and CI status on Proof of Work</a></p>
                 </div>
 
-                <!-- External bug reports: small on purpose. The list is written by scripts/external-reports/build.js. -->
-                <section class="ext-reports" aria-labelledby="ext-reports-heading">
-                    <h3 id="ext-reports-heading" class="ext-reports-title">External bug reports</h3>
-                    <p class="ext-reports-intro">Issues I have reported in other people&rsquo;s open-source software after testing it by hand. A report is not a verdict: the status shown is the state of the issue on GitHub.</p>
-                    <!-- ext:home --><ul class="ext-list">
-                    <li class="ext-item">
-                        <p class="ext-meta"><span class="status status-info">Closed · documented precision limit</span><span>Invoice Ninja 5.14.1</span><span>Reported <time datetime="2026-12-04">4 Dec 2026</time></span></p>
-                        <p class="ext-title"><a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">#13556: Invoice balance becomes incorrect (paid amount partly or fully lost) after saving a line-item amount of 10 trillion or more<span class="sr-only"> (opens in a new tab)</span></a></p>
-                        <p class="ext-summary">On an invoice with a payment, saving a line-item amount of 10 trillion or more and then reverting it leaves a balance that no longer equals total minus paid to date. At 10 trillion one cent is lost; at about 100 trillion the whole payment is lost. 1 trillion works correctly. The saved PDF disagrees with the editor; in the ~100 trillion run the client record was also wrong. Found on a self-hosted install by reconciling an invoice&rsquo;s history, then reproduced step by step on Invoice Ninja&rsquo;s <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> (v5.14.1-C204). The maintainer closed it on 5 Dec 2026, explaining that amounts are supported up to a precision of 20,6 (20 digits, 6 after the decimal point). Amounts at or above about 100 trillion are therefore outside the supported range. I&rsquo;ve recorded the maintainer&rsquo;s answer, and I now check documented numeric limits before filing boundary-value bugs.</p>
-                        <p class="ext-links"><a href="/case-studies/invoice-ninja-exploratory-testing/#part-2" class="arrow-link">Read the case study</a><a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">Issue on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
-                    </li>
-                    <li class="ext-item">
-                        <p class="ext-meta"><span class="status status-info">Closed · intended behaviour</span><span>Invoice Ninja 5.14.1</span><span>Reported <time datetime="2026-12-02">2 Dec 2026</time></span></p>
-                        <p class="ext-title"><a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">#13547: Reducing a paid invoice&rsquo;s total below the amount paid leaves a negative balance and changes status from Paid to Sent<span class="sr-only"> (opens in a new tab)</span></a></p>
-                        <p class="ext-summary">Editing a fully paid invoice so that its total is lower than the amount paid leaves a negative balance and changes its status from Paid to Sent. Seen on a self-hosted install and on Invoice Ninja&rsquo;s <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>. The maintainer closed it on 3 Dec 2026 as intended behaviour. I&rsquo;ve recorded the maintainer&rsquo;s answer and now check documented behaviour before filing.</p>
-                        <p class="ext-links"><a href="/case-studies/invoice-ninja-exploratory-testing/" class="arrow-link">Read the case study</a><a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">Issue on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
-                    </li>
-                </ul><!-- /ext:home -->
-                </section>
-
             </div>
 
         </section>
@@ -1485,6 +1465,26 @@
                 </ul>
 
                 <p class="evidence-all"><a href="/evidence/" class="btn btn-secondary">Open the Evidence Library</a></p>
+
+                <!-- External bug reports: small on purpose. The list is written by scripts/external-reports/build.js. -->
+                <section class="ext-reports" aria-labelledby="ext-reports-heading">
+                    <h3 id="ext-reports-heading" class="ext-reports-title">External bug reports</h3>
+                    <p class="ext-reports-intro">Issues I have reported in other people&rsquo;s open-source software after testing it by hand. A report is not a verdict: the status shown is the state of the issue on GitHub.</p>
+                    <!-- ext:home --><ul class="ext-list">
+                    <li class="ext-item">
+                        <p class="ext-meta"><span class="status status-info">Closed · documented precision limit</span><span>Invoice Ninja 5.14.1</span><span>Reported <time datetime="2026-12-04">4 Dec 2026</time></span></p>
+                        <p class="ext-title"><a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">#13556: Invoice balance becomes incorrect (paid amount partly or fully lost) after saving a line-item amount of 10 trillion or more<span class="sr-only"> (opens in a new tab)</span></a></p>
+                        <p class="ext-summary">On an invoice with a payment, saving a line-item amount of 10 trillion or more and then reverting it leaves a balance that no longer equals total minus paid to date. At 10 trillion one cent is lost; at about 100 trillion the whole payment is lost. 1 trillion works correctly. The saved PDF disagrees with the editor; in the ~100 trillion run the client record was also wrong. Found on a self-hosted install by reconciling an invoice&rsquo;s history, then reproduced step by step on Invoice Ninja&rsquo;s <a href="https://demo.invoiceninja.com/" target="_blank" rel="noopener noreferrer">Flutter demo<span class="sr-only"> (opens in a new tab)</span></a> (v5.14.1-C204). The maintainer closed it on 5 Dec 2026, explaining that amounts are supported up to a precision of 20,6 (20 digits, 6 after the decimal point). Amounts at or above about 100 trillion are therefore outside the supported range. I&rsquo;ve recorded the maintainer&rsquo;s answer, and I now check documented numeric limits before filing boundary-value bugs.</p>
+                        <p class="ext-links"><a href="/case-studies/invoice-ninja-exploratory-testing/#part-2" class="arrow-link">Read the case study</a><a href="https://github.com/invoiceninja/invoiceninja/issues/13556" target="_blank" rel="noopener noreferrer">Issue on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+                    </li>
+                    <li class="ext-item">
+                        <p class="ext-meta"><span class="status status-info">Closed · intended behaviour</span><span>Invoice Ninja 5.14.1</span><span>Reported <time datetime="2026-12-02">2 Dec 2026</time></span></p>
+                        <p class="ext-title"><a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">#13547: Reducing a paid invoice&rsquo;s total below the amount paid leaves a negative balance and changes status from Paid to Sent<span class="sr-only"> (opens in a new tab)</span></a></p>
+                        <p class="ext-summary">Editing a fully paid invoice so that its total is lower than the amount paid leaves a negative balance and changes its status from Paid to Sent. Seen on a self-hosted install and on Invoice Ninja&rsquo;s <a href="https://react.invoicing.co/demo" target="_blank" rel="noopener noreferrer">React demo<span class="sr-only"> (opens in a new tab)</span></a>. The maintainer closed it on 3 Dec 2026 as intended behaviour. I&rsquo;ve recorded the maintainer&rsquo;s answer and now check documented behaviour before filing.</p>
+                        <p class="ext-links"><a href="/case-studies/invoice-ninja-exploratory-testing/" class="arrow-link">Read the case study</a><a href="https://github.com/invoiceninja/invoiceninja/issues/13547" target="_blank" rel="noopener noreferrer">Issue on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+                    </li>
+                </ul><!-- /ext:home -->
+                </section>
 
             </div>
 
