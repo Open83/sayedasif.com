@@ -484,6 +484,12 @@
             color: var(--color-text-muted);
         }
 
+        .featured-body > .featured-note a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
+
         .featured-body > .featured-meta {
             margin-bottom: var(--space-3);
             font-family: var(--font-mono);
@@ -1157,7 +1163,7 @@
                                 signature checks, duplicate webhook events, refund errors and order state. Two high-severity defects were found in the demo app I built as the test target, then fixed and regression-tested.
                             </p>
                             <p class="featured-note">
-                                Sandbox only. No webhook sent by Razorpay itself and no successful live refund were observed.
+                                Test Mode project; <a href="/projects/razorpay-payment-gateway-qa-automation/#limits">limits documented in the case study</a>.
                             </p>
                             <p class="featured-meta">37 test definitions &middot; 34 run in CI</p>
                             <div class="tech-stack">
@@ -1214,7 +1220,7 @@
                                 caught by the tests meant to catch them.
                             </p>
                             <p class="featured-note">
-                                Disposable test store on SQLite, Cash on Delivery only. Faults were injected for only 4 of the 19 scenarios.
+                                Disposable test store; <a href="/projects/woocommerce-store-qa-automation/#limits">limits documented in the case study</a>.
                             </p>
                             <p class="featured-meta">20 test definitions &middot; 19 scenarios + 1 smoke</p>
                             <div class="tech-stack">
