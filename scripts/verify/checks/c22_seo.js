@@ -89,9 +89,10 @@ async function run(ctx) {
   const index = models['/blog/'];
   const listed = new Set([...(index ? index.raw : '').matchAll(/\bhref="(\/blog\/[^/"#]+\/)"/g)].map((m) => m[1]));
   const blog = index ? topNodes(index.jsonld).find((n) => typesOf(n).includes('Blog')) : null;
-  // schema.org's property is blogPost; "blogPosts" (superseded) is read too so this check still finds the entries
-  const entries = new Map(((blog && (blog.blogPost || blog.blogPosts)) || []).map((e) => [e.url, e]));
+  // schema.org's property is blogPost; the superseded "blogPosts" is not accepted
+  const entries = new Map(((blog && blog.blogPost) || []).map((e) => [e.url, e]));
   const blogBad = [];
+  if (blog && blog.blogPosts) blogBad.push('/blog/ JSON-LD uses the superseded "blogPosts"; the schema.org property is "blogPost"');
   for (const p of posts) {
     if (!locs.has(SITE + p.url)) blogBad.push(`${p.url}: not in sitemap.xml`);
     if (!listed.has(p.url)) blogBad.push(`${p.url}: not linked from /blog/`);

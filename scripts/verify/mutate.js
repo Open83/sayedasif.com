@@ -221,6 +221,13 @@ const MUTATIONS = [
     apply: () => edit('blog/index.html', (t) => t.replace(/("url": "https:\/\/sayedasif\.com\/blog\/playwright-tests-that-cannot-fail\/",\s*"datePublished": "[^"]*",\s*"dateModified": ")2026-12-04/, (m, a) => a + '2026-11-30')),
   },
   {
+    name: 'superseded blogPosts property back on /blog/',
+    detail: 'the Blog JSON-LD on /blog/ uses "blogPosts" again instead of the schema.org property "blogPost"',
+    files: ['blog/index.html'],
+    expect: [22],
+    apply: () => edit('blog/index.html', (t) => t.replace('"blogPost": [', '"blogPosts": [')),
+  },
+  {
     name: 'blog post missing from the sitemap',
     detail: 'the cannot-fail post removed from sitemap.xml',
     files: ['sitemap.xml'],
