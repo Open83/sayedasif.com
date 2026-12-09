@@ -75,7 +75,7 @@ async function run(ctx) {
     if (m.canonical !== 'https://sayedasif.com' + p.url) bad.push(`${p.url}: canonical ${m.canonical}`);
     if (m.ogUrl && m.ogUrl !== m.canonical) bad.push(`${p.url}: og:url ${m.ogUrl} differs from canonical`);
     if (!m.title || m.title.trim().length < 10) bad.push(`${p.url}: title too short`);
-    if (!m.description || m.description.length < 50 || m.description.length > 330) bad.push(`${p.url}: description length ${m.description ? m.description.length : 'missing'}`);
+    if (!m.description || m.description.length < 50 || m.description.length > 160) bad.push(`${p.url}: description length ${m.description ? m.description.length : 'missing'}`);
     if (!m.lang) bad.push(`${p.url}: no lang attribute`);
     if (!/name="viewport"/.test(html[p.url])) bad.push(`${p.url}: no viewport meta`);
     (seenTitle[m.title.trim()] ||= []).push(p.url);
@@ -83,7 +83,7 @@ async function run(ctx) {
   }
   for (const [t, us] of Object.entries(seenTitle)) if (us.length > 1) bad.push(`duplicate title "${t.slice(0, 40)}": ${us.join(', ')}`);
   for (const [d, us] of Object.entries(seenDesc)) if (us.length > 1) bad.push(`duplicate description "${d.slice(0, 40)}": ${us.join(', ')}`);
-  r.expect(bad.length === 0, `${pages.length} pages: canonical = own URL, og:url consistent, unique title, unique description (50-330 chars), lang, viewport`, bad.slice(0, 4).join(' | ') || `${pages.length} pages`);
+  r.expect(bad.length === 0, `${pages.length} pages: canonical = own URL, og:url consistent, unique title, unique description (50-160 chars), lang, viewport`, bad.slice(0, 4).join(' | ') || `${pages.length} pages`);
 
   // social images referenced by og:image exist, with the declared type and size
   const sharp = (() => { try { return require('sharp'); } catch { return null; } })();
