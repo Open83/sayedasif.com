@@ -9,6 +9,7 @@
  * is never touched (its git state is compared before and after).
  *
  *   node mutate.js              all mutations (about five minutes)
+ *   node mutate.js --only 22   only the mutations aimed at check 22 (or 21,22)
  *   node mutate.js --keep       leave the temp copy in place for inspection
  *
  * Output: a table, and out-mutation/report.md. Exit code 1 if a check did not fail when it had to.
@@ -176,7 +177,85 @@ const MUTATIONS = [
     expect: [21],
     apply: () => edit('projects/restful-booker-api-automation/index.html', (t) => t.replace('There are no Playwright fixtures: each test creates its own bookings.', 'Consistent fixtures shared across all suites.')),
   },
+  // ---- check 22: SEO regression
+  {
+    name: 'twitter:image removed from a page',
+    detail: 'the twitter:image tag deleted from /about/',
+    files: ['about/index.html'],
+    expect: [22],
+    apply: () => edit('about/index.html', (t) => t.replace(/[ \t]*<meta name="twitter:image"[^>]*>\r?\n/, '')),
+  },
+  {
+    name: 'title longer than 64 characters',
+    detail: 'the <title> of /services/ lengthened to 80 characters',
+    files: ['services/index.html'],
+    expect: [22],
+    apply: () => edit('services/index.html', (t) => t.replace(/<title>[^<]*<\/title>/, '<title>Software Testing and QA Automation Services for Payment, API and Web Applications | Sayed Asif</title>')),
+  },
+  {
+    name: 'BlogPosting image back on the shared image',
+    detail: 'the checklist post JSON-LD image is og-share.jpg again, not its own og:image',
+    files: ['blog/payment-gateway-test-cases/index.html'],
+    expect: [22],
+    apply: () => edit('blog/payment-gateway-test-cases/index.html', (t) => t.replace('"image": "https://sayedasif.com/image/og/payment-gateway-test-cases.png"', '"image": "https://sayedasif.com/image/og-share.jpg"')),
+  },
+  {
+    name: 'TechArticle image missing on a project page',
+    detail: 'the image line removed from the Razorpay TechArticle',
+    files: ['projects/razorpay-payment-gateway-qa-automation/index.html'],
+    expect: [22],
+    apply: () => edit('projects/razorpay-payment-gateway-qa-automation/index.html', (t) => t.replace(/[ \t]*"image": "https:\/\/sayedasif\.com\/image\/og\/razorpay\.png",\r?\n/, '')),
+  },
+  {
+    name: 'wrong JSON-LD type',
+    detail: 'the BlogPosting on the faults post changed to Article',
+    files: ['blog/how-i-proved-my-tests-can-fail/index.html'],
+    expect: [22],
+    apply: () => edit('blog/how-i-proved-my-tests-can-fail/index.html', (t) => t.replace('"@type": "BlogPosting"', '"@type": "Article"')),
+  },
+  {
+    name: 'blog index date drifts from its post',
+    detail: 'the /blog/ listing says 2026-11-30 for the cannot-fail post again (the post says 2026-12-04)',
+    files: ['blog/index.html'],
+    expect: [22],
+    apply: () => edit('blog/index.html', (t) => t.replace(/("url": "https:\/\/sayedasif\.com\/blog\/playwright-tests-that-cannot-fail\/",\s*"datePublished": "[^"]*",\s*"dateModified": ")2026-12-04/, (m, a) => a + '2026-11-30')),
+  },
+  {
+    name: 'blog post missing from the sitemap',
+    detail: 'the cannot-fail post removed from sitemap.xml',
+    files: ['sitemap.xml'],
+    expect: [22],
+    apply: () => edit('sitemap.xml', (t) => t.replace(/[ \t]*<url>\s*<loc>https:\/\/sayedasif\.com\/blog\/playwright-tests-that-cannot-fail\/<\/loc>\s*<lastmod>[^<]*<\/lastmod>\s*<\/url>\r?\n/, '')),
+  },
+  {
+    name: 'sitemap lastmod edited by hand',
+    detail: 'the lastmod of /api-testing/ set to 2026-12-09; its dateModified, and so the generator, says 2026-10-22',
+    files: ['sitemap.xml'],
+    expect: [22],
+    apply: () => edit('sitemap.xml', (t) => t.replace(/(<loc>https:\/\/sayedasif\.com\/api-testing\/<\/loc>\s*<lastmod>)[^<]*/, (m, a) => a + '2026-12-09')),
+  },
+  {
+    name: 'broken internal link on the homepage',
+    detail: 'the first link to the RESTful Booker case study points at a path that does not exist',
+    files: ['index.html'],
+    expect: [22],
+    apply: () => edit('index.html', (t) => t.replace('href="/projects/restful-booker-api-automation/"', 'href="/projects/restful-booker-api-automatio/"')),
+  },
+  {
+    name: 'link to a section that does not exist',
+    detail: 'the homepage Razorpay limitations link points at #limitz instead of #limits',
+    files: ['index.html'],
+    expect: [22],
+    apply: () => edit('index.html', (t) => t.replace('/projects/razorpay-payment-gateway-qa-automation/#limits', '/projects/razorpay-payment-gateway-qa-automation/#limitz')),
+  },
 ];
+
+// --only 22 (or 21,22): run only the mutations aimed at those checks
+const onlyAt = process.argv.indexOf('--only');
+if (onlyAt >= 0) {
+  const wanted = String(process.argv[onlyAt + 1] || '').split(',').map(Number);
+  for (let i = MUTATIONS.length - 1; i >= 0; i--) if (!MUTATIONS[i].expect.some((id) => wanted.includes(id))) MUTATIONS.splice(i, 1);
+}
 
 function runChecks(ids, label) {
   const dir = path.join(OUT, label.replace(/[^a-z0-9]+/gi, '-').toLowerCase());
