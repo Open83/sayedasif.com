@@ -1,0 +1,13 @@
+{
+  "name": "sayedasif-a11y",
+  "private": true,
+  "description": "Accessibility suite for sayedasif.com: axe-core (WCAG 2.2 AA tags) through @axe-core/playwright, plus keyboard and accessible-name checks. Not deployed (scripts/ is in .vercelignore).",
+  "scripts": {
+    "test": "playwright test",
+    "test:live": "BASE_URL=https://sayedasif.com playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "1.63.0"
+  }
+}

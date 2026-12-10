@@ -173,12 +173,10 @@
                         <div class="hero-actions">
                             <a href="https://github.com/Open83/restful-booker-api-automation" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                                 <i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i>
-                                View on GitHub
-                            </a>
+                                View on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
                             <a href="https://github.com/Open83/restful-booker-api-automation/actions" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                                 <i class="ic" aria-hidden="true"><svg focusable="false" width="0.75em" height="1em"><use href="/assets/icons.svg#play"/></svg></i>
-                                CI Run History
-                            </a>
+                                CI Run History<span class="sr-only"> (opens in a new tab)</span></a>
                         </div>
                     </div>
 
@@ -195,7 +193,7 @@
                             <strong>47</strong>
                             <span>Automated Tests</span>
                         </div>
-                        <div class="result-label">Last CI run: <a href="https://github.com/Open83/restful-booker-api-automation/actions/runs/39747765779" target="_blank" rel="noopener noreferrer">22 Oct 2026, commit 1e7f137</a>, passed with 0 failed. This is a historical result, not a current execution status. <a href="#limitations">How to read this result</a>.</div>
+                        <div class="result-label">Last CI run: <a href="https://github.com/Open83/restful-booker-api-automation/actions/runs/39747765779" target="_blank" rel="noopener noreferrer">22 Oct 2026, commit 1e7f137<span class="sr-only"> (opens in a new tab)</span></a>, passed with 0 failed. This is a historical result, not a current execution status. <a href="#limitations">How to read this result</a>.</div>
                     </aside>
                 </div>
 
@@ -543,7 +541,7 @@ playwright.config.ts
                                 </li>
                                 <li>
                                     <span class="check-mark" aria-hidden="true">✓</span>
-                                    <span><strong>Assertions</strong> — Status codes (22 of the 47 tests), response fields and a read-back after writes. Three negative tests cannot fail and the delete test checks only that the reply is truthy (see Negative Testing below).</span>
+                                    <span><strong>Assertions</strong> — Status codes (22 of the 47 tests), response fields and a read-back after writes. Three negative tests could not fail and the delete test checks only that the reply is truthy; the three negative tests were fixed on 10 December 2026 (see Negative Testing below).</span>
                                 </li>
                             </ul>
                         </div>
@@ -574,6 +572,7 @@ playwright.config.ts
                                 The <a href="/blog/api-testing-best-practices/">API testing lessons article</a> explains what I would change.
                             </p>
                         </div>
+                        <p class="callout callout-neutral update-note"><strong>Update, 10 December 2026:</strong> the three assertions described here were fixed (<a href="https://github.com/Open83/restful-booker-api-automation/commit/cfe1b86" target="_blank" rel="noopener noreferrer">the fix<span class="sr-only"> (opens in a new tab)</span></a>). Each test now asserts the HTTP status, the stored values in the response and a <code>GET /booking/{id}</code> read-back, not only <code>ok()</code>, and each was temporarily broken to show that it fails (the evidence is in the repository README). The fix also exposed something the old assertion hid: the API accepts <code>invalid-date</code> as a check-in date and stores it as <code>0NaN-aN-aN</code>. The text above is left as I wrote it, and the code links on this page still point to the earlier commit.</p>
                     </div>
                 </section>
 
@@ -608,8 +607,7 @@ playwright.config.ts
                             </div>
                             <div class="evidence-links">
                                 <a href="https://github.com/Open83/restful-booker-api-automation" target="_blank" rel="noopener noreferrer" class="evidence-link">
-                                    View Repository →
-                                </a>
+                                    View Repository →<span class="sr-only"> (opens in a new tab)</span></a>
                             </div>
                         </li>
                         <li class="evidence-row">
@@ -620,8 +618,7 @@ playwright.config.ts
                             </div>
                             <div class="evidence-links">
                                 <a href="https://github.com/Open83/restful-booker-api-automation/actions" target="_blank" rel="noopener noreferrer" class="evidence-link">
-                                    View CI Run History →
-                                </a>
+                                    View CI Run History →<span class="sr-only"> (opens in a new tab)</span></a>
                             </div>
                         </li>
                         <li class="evidence-row">
@@ -632,8 +629,7 @@ playwright.config.ts
                             </div>
                             <div class="evidence-links">
                                 <a href="https://github.com/Open83/restful-booker-api-automation/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="evidence-link">
-                                    View Documentation →
-                                </a>
+                                    View Documentation →<span class="sr-only"> (opens in a new tab)</span></a>
                             </div>
                         </li>
                     </ul>
@@ -693,8 +689,7 @@ playwright.config.ts
                 <div class="cs-close-actions">
                     <a href="https://github.com/Open83/restful-booker-api-automation" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.969em" height="1em"><use href="/assets/icons.svg#github"/></svg></i>
-                        View Source Code
-                    </a>
+                        View Source Code<span class="sr-only"> (opens in a new tab)</span></a>
                     <a href="/proof-of-work/" class="btn btn-quiet">
                         <i class="ic" aria-hidden="true"><svg focusable="false" width="0.875em" height="1em"><use href="/assets/icons.svg#arrow-left"/></svg></i>
                         Back to QA Automation Case Studies

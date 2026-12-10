@@ -603,6 +603,8 @@
                         <figcaption>One of the three tests. The same assertion is on lines 48 and 61. <a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/negative-testing.spec.ts#L28-L36" target="_blank" rel="noopener noreferrer">tests/api/negative-testing.spec.ts, lines 28&ndash;36 @ a385240<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
                     </figure>
 
+                <p class="callout callout-neutral update-note"><strong>Update, 10 December 2026:</strong> the three assertions described here were fixed (<a href="https://github.com/Open83/restful-booker-api-automation/commit/cfe1b86" target="_blank" rel="noopener noreferrer">the fix<span class="sr-only"> (opens in a new tab)</span></a>). Each test now asserts the HTTP status, the stored values in the response and a <code>GET /booking/{id}</code> read-back, not only <code>ok()</code>, and each was temporarily broken to show that it fails (the evidence is in the repository README). The fix also exposed something the old assertion hid: the API accepts <code>invalid-date</code> as a check-in date and stores it as <code>0NaN-aN-aN</code>. The text above is left as I wrote it, and the code links on this page still point to the earlier commit.</p>
+
                 <p>
                     In Playwright, <code>response.ok</code> is a method. Without the call parentheses the expression is
                     the function itself, which is always truthy, so <code>toBeTruthy()</code> can never fail. I covered

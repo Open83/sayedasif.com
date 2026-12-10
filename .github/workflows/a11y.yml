@@ -1,0 +1,53 @@
+name: Accessibility (axe, WCAG 2.2 AA)
+
+# scripts/a11y: axe-core through @axe-core/playwright on Home, Services, Contact and one case study, in light and dark,
+# at 1280 px and 390 px, plus keyboard, accessible-name and form-label checks. retries are 0.
+# Pull requests and pushes test the repository (served locally with the Vercel rules modelled in scripts/verify).
+# The weekly run (Mondays 06:00 UTC) tests the live site, https://sayedasif.com. Nothing is deployed here.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scripts/a11y
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/a11y/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the accessibility suite
+        env:
+          CI: 'true'
+          # Empty on pull_request and push (test the checkout); the live site on the weekly schedule.
+          BASE_URL: ${{ github.event_name == 'schedule' && 'https://sayedasif.com' || '' }}
+        run: npx playwright test --retries=0
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: scripts/a11y/playwright-report/
+          if-no-files-found: ignore

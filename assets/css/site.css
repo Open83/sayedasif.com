@@ -1368,3 +1368,75 @@ details.faq-item,
     align-items: center;
     min-height: 44px;
 }
+
+
+/* -------------------------------------------------------------
+   CI STATUS BADGE (GitHub Actions) and COLLAPSED LIMITS
+   ------------------------------------------------------------- */
+
+.ci-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.ci-status a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 3px;
+}
+
+.ci-status img {
+    display: block;
+    height: 20px;
+    width: auto;
+}
+
+.proof-limits {
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.proof-limits summary {
+    min-height: 48px;
+    padding-block: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+}
+
+.proof-limits p {
+    max-width: 72ch;
+    padding-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
+.proof-limits p + p {
+    margin-top: calc(-1 * var(--space-2));
+}
+
+.svc-note {
+    max-width: 52ch;
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-text-muted);
+}
+
+.subsection-title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-lg, 1.125rem);
+}
+
+.project-note {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}

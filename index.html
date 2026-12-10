@@ -11,7 +11,7 @@
 
     <meta
         name="description"
-        content="Mumbai QA engineer for Playwright, API and payment testing. Public test suites, real defect reports and CI runs you can inspect."
+        content="Sayed Asif, a Software QA Engineer in Mumbai. API, payment and end-to-end testing with Playwright, for teams that need to know their software works."
     >
 
     <meta
@@ -42,7 +42,7 @@
 
     <meta
         property="og:description"
-        content="Mumbai QA engineer for Playwright, API and payment testing. Public test suites, real defect reports and CI runs you can inspect."
+        content="Sayed Asif, a Software QA Engineer in Mumbai. API, payment and end-to-end testing with Playwright, for teams that need to know their software works."
     >
 
     <meta
@@ -78,7 +78,7 @@
 
     <meta
         name="twitter:description"
-        content="Mumbai QA engineer for Playwright, API and payment testing. Public test suites, real defect reports and CI runs you can inspect."
+        content="Sayed Asif, a Software QA Engineer in Mumbai. API, payment and end-to-end testing with Playwright, for teams that need to know their software works."
     >
 
     <meta
@@ -640,6 +640,10 @@
             margin-bottom: var(--space-4);
         }
 
+        .impact-card > .impact-result {
+            color: var(--color-heading);
+        }
+
 
         /* =========================================================
            5. EVIDENCE LIBRARY: a document index, one row per artifact
@@ -1018,6 +1022,9 @@
                             <h2>Need QA on a project?</h2>
                             <p>Manual, API, Playwright and payment workflow testing.</p>
                             <a href="/services/" class="arrow-link">See QA services</a>
+                            <div class="btn-group">
+                                <a class="btn btn-secondary" href="https://cal.com/asif-sayed-qwak4a/15min" data-booking target="_blank" rel="noopener"><i class="ic" aria-hidden="true"><svg focusable="false" width="1em" height="1em"><use href="/assets/icons.svg#calendar"/></svg></i>Book a free 15-min scoping call<span class="sr-only"> (opens in a new tab)</span></a>
+                            </div>
                         </div>
 
                     </div>
@@ -1082,9 +1089,8 @@
                     </div>
 
                     <div class="stat-item">
-                        <div class="stat-num">136</div>
-                        <div class="stat-label">Test Definitions in 5 Public Projects</div>
-                        <a href="/proof-of-work/#counting-method" class="stat-link">How it&rsquo;s counted</a>
+                        <div class="stat-num">QA Lead</div>
+                        <div class="stat-label">Current Role</div>
                     </div>
 
                 </div>
@@ -1163,9 +1169,10 @@
                                 signature checks, duplicate webhook events, refund errors and order state. Two high-severity defects were found in the demo app I built as the test target, then fixed and regression-tested.
                             </p>
                             <p class="featured-note">
-                                Test Mode project; <a href="/projects/razorpay-payment-gateway-qa-automation/#limits">limits documented in the case study</a>.
+                                Tested against a demo app I built, in Razorpay Test Mode.
                             </p>
                             <p class="featured-meta">37 test definitions &middot; 34 run in CI</p>
+                            <p class="ci-status"><a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/actions/workflows/playwright.yml/badge.svg?branch=main" alt="Razorpay CI status on GitHub Actions" width="151" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
                             <div class="tech-stack">
                                 <span class="tech-pill">Playwright Test</span>
                                 <span class="tech-pill">Webhooks</span>
@@ -1174,7 +1181,7 @@
                             <div class="featured-links">
                                 <a href="/projects/razorpay-payment-gateway-qa-automation/" class="btn btn-inverse">Case study</a>
                                 <a href="/evidence/">Defect report &amp; coverage matrix</a>
-                                <a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
                             </div>
                         </div>
                     </article>
@@ -1220,9 +1227,10 @@
                                 caught by the tests meant to catch them.
                             </p>
                             <p class="featured-note">
-                                Disposable test store; <a href="/projects/woocommerce-store-qa-automation/#limits">limits documented in the case study</a>.
+                                Tested on a disposable demo store I built.
                             </p>
                             <p class="featured-meta">20 test definitions &middot; 19 scenarios + 1 smoke</p>
+                            <p class="ci-status"><a href="https://github.com/Open83/woocommerce-pilot-qa/actions/workflows/e2e.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/woocommerce-pilot-qa/actions/workflows/e2e.yml/badge.svg?branch=master" alt="WooCommerce CI status on GitHub Actions" width="160" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
                             <div class="tech-stack">
                                 <span class="tech-pill">Playwright Test</span>
                                 <span class="tech-pill">TypeScript</span>
@@ -1230,7 +1238,7 @@
                             </div>
                             <div class="featured-links">
                                 <a href="/projects/woocommerce-store-qa-automation/">Case study</a>
-                                <a href="https://github.com/Open83/woocommerce-pilot-qa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <a href="https://github.com/Open83/woocommerce-pilot-qa" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
                             </div>
                         </div>
                     </article>
@@ -1274,7 +1282,11 @@
                                 retrieve, full and partial update, delete, negative cases and multi-step workflows,
                                 built on reusable API client classes.
                             </p>
+                            <p class="featured-note">
+                                Tested against a public practice API.
+                            </p>
                             <p class="featured-meta">47 test definitions</p>
+                            <p class="ci-status"><a href="https://github.com/Open83/restful-booker-api-automation/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/restful-booker-api-automation/actions/workflows/playwright.yml/badge.svg?branch=main" alt="RESTful Booker CI status on GitHub Actions" width="167" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
                             <div class="tech-stack">
                                 <span class="tech-pill">Playwright Test</span>
                                 <span class="tech-pill">TypeScript</span>
@@ -1282,7 +1294,7 @@
                             </div>
                             <div class="featured-links">
                                 <a href="/projects/restful-booker-api-automation/">Case study</a>
-                                <a href="https://github.com/Open83/restful-booker-api-automation" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <a href="https://github.com/Open83/restful-booker-api-automation" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
                             </div>
                         </div>
                     </article>
@@ -1290,9 +1302,11 @@
                 </div>
 
                 <div class="projects-more">
-                    <p>Two more projects, Automation Exercise (26 test definitions) and ERPNext QA Automation (6 test definitions), are on Proof of Work with their current CI status.</p>
+                    <p>Each case study lists what the project does and does not prove.</p>
+                    <p>One more project, Automation Exercise (26 test definitions), is on Proof of Work with its CI status.</p>
                     <p><a href="/proof-of-work/" class="arrow-link">All projects, counts and CI status on Proof of Work</a></p>
                 </div>
+
 
             </div>
 
@@ -1334,6 +1348,8 @@
                             Tested donation workflows involving multi-currency scenarios, transaction behavior,
                             validation rules and regression coverage.
                         </p>
+                        <!-- TODO(owner): replace this qualitative line with a measurable, anonymized result for the Multi-Currency Donation Platform. -->
+                        <p class="impact-result"><strong>Result:</strong> multi-currency donation flows and their validation rules covered by repeatable regression checks.</p>
                         <div class="tech-stack">
                             <span class="tech-pill">Payment Testing</span>
                             <span class="tech-pill">Multi-Currency</span>
@@ -1349,6 +1365,8 @@
                             Performed end-to-end QA across CRM modules, financial workflows, role-based access
                             control, reporting, and user permission management.
                         </p>
+                        <!-- TODO(owner): replace this qualitative line with a measurable, anonymized result for the Management & CRM Platform. -->
+                        <p class="impact-result"><strong>Result:</strong> end-to-end coverage across CRM modules, financial workflows and role-based access.</p>
                         <div class="tech-stack">
                             <span class="tech-pill">E2E Testing</span>
                             <span class="tech-pill">CRM</span>
@@ -1364,6 +1382,8 @@
                             Tested shipment and logistics workflows, status updates, business rules, data
                             consistency and regression scenarios.
                         </p>
+                        <!-- TODO(owner): replace this qualitative line with a measurable, anonymized result for the Logistics Management Platform. -->
+                        <p class="impact-result"><strong>Result:</strong> shipment status changes and business rules checked for data consistency in regression runs.</p>
                         <div class="tech-stack">
                             <span class="tech-pill">Functional Testing</span>
                             <span class="tech-pill">Real-Time Data</span>
@@ -1445,7 +1465,7 @@
                             <span class="evidence-type">Proof of Failure</span>
                             <div class="evidence-main">
                                 <h3 class="evidence-title">3 injected faults in a WooCommerce store, each caught by its intended tests</h3>
-                                <span class="evidence-desc">The failing PRC-01 trace (expected ₹499.00, received ₹599.00) and the fault-to-test table. Only 4 of the 19 scenarios were checked this way.</span>
+                                <span class="evidence-desc">The failing PRC-01 trace (expected ₹499.00, received ₹599.00) and the fault-to-test table.</span>
                             </div>
                             <span class="evidence-more">See the failure</span>
                         </a>
@@ -1594,7 +1614,8 @@
                         <a href="/contact/" class="btn btn-primary">
                             <i class="ic" aria-hidden="true"><svg focusable="false" width="1em" height="1em"><use href="/assets/icons.svg#envelope"/></svg></i>
                             Contact Me
-                        </a></div>
+                        </a>
+                        <a class="btn btn-secondary" href="https://cal.com/asif-sayed-qwak4a/15min" data-booking target="_blank" rel="noopener"><i class="ic" aria-hidden="true"><svg focusable="false" width="1em" height="1em"><use href="/assets/icons.svg#calendar"/></svg></i>Book a free 15-min scoping call<span class="sr-only"> (opens in a new tab)</span></a></div>
 
                     <p class="cta-alt">
                         Prefer a document?

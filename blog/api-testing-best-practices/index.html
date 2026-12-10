@@ -569,13 +569,13 @@
 
                 <p class="article-lede">
                     These are notes from one project, not a general guide. I wrote 47 API tests with Playwright and
-                    TypeScript against <a href="https://restful-booker.herokuapp.com" target="_blank" rel="noopener noreferrer">RESTful Booker</a>,
+                    TypeScript against <a href="https://restful-booker.herokuapp.com" target="_blank" rel="noopener noreferrer">RESTful Booker<span class="sr-only"> (opens in a new tab)</span></a>,
                     a public API built for practising API testing. It is an independent project, not client or employer work,
                     and a practice API has no real users, roles or money, so none of this shows how I would test a
                     production system. What it does show is how I structure checks, and a few decisions I would
                     now make differently. All code below is from commit
-                    <a href="https://github.com/Open83/restful-booker-api-automation/tree/a385240" target="_blank" rel="noopener noreferrer"><code>a385240</code></a>
-                    of the <a href="https://github.com/Open83/restful-booker-api-automation" target="_blank" rel="noopener noreferrer">public repository</a>.
+                    <a href="https://github.com/Open83/restful-booker-api-automation/tree/a385240" target="_blank" rel="noopener noreferrer"><code>a385240</code><span class="sr-only"> (opens in a new tab)</span></a>
+                    of the <a href="https://github.com/Open83/restful-booker-api-automation" target="_blank" rel="noopener noreferrer">public repository<span class="sr-only"> (opens in a new tab)</span></a>.
                 </p>
 
                 <h2 id="suite">What the suite checks</h2>
@@ -613,7 +613,7 @@
   expect(body).toHaveProperty('reason');
   expect(body.reason).toMatch(/Unauthorized|Bad credentials/i);
 });</code></pre>
-                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/auth.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/auth.spec.ts</a></p>
+                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/auth.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/auth.spec.ts<span class="sr-only"> (opens in a new tab)</span></a></p>
 
                 <p>
                     On a team I would not leave this as a passing test and move on. A 200 for failed authentication is
@@ -642,7 +642,7 @@ test('DELETE /booking/{id} without token should return 403', async () =&gt; {
   const response = await bookingClient.deleteBookingResponse(bookingId, '');
   expect(response.status()).toBe(403);
 });</code></pre>
-                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/booking-delete.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/booking-delete.spec.ts</a> (excerpt)</p>
+                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/booking-delete.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/booking-delete.spec.ts<span class="sr-only"> (opens in a new tab)</span></a> (excerpt)</p>
 
                 <p>
                     <strong>The trade-off I did not handle:</strong> only the delete and lifecycle tests remove what they create. Every
@@ -668,7 +668,7 @@ async getResponse(endpoint: string, token?: string): Promise&lt;APIResponse&gt; 
   const headers = this.getHeaders(token);
   return this.request.get(`${this.baseURL}${endpoint}`, { headers });
 }</code></pre>
-                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/src/api/clients/api-client.ts" target="_blank" rel="noopener noreferrer">src/api/clients/api-client.ts</a> (excerpt)</p>
+                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/src/api/clients/api-client.ts" target="_blank" rel="noopener noreferrer">src/api/clients/api-client.ts<span class="sr-only"> (opens in a new tab)</span></a> (excerpt)</p>
 
                 <p>
                     That split keeps happy-path tests short, but it has a weakness: the body-returning helpers never check
@@ -693,7 +693,7 @@ async getResponse(endpoint: string, token?: string): Promise&lt;APIResponse&gt; 
   const response = await bookingClient.postResponse('/booking', bookingWithNegativePrice);
   expect(response.ok).toBeTruthy();
 });</code></pre>
-                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/negative-testing.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/negative-testing.spec.ts</a> (excerpt)</p>
+                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/negative-testing.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/negative-testing.spec.ts<span class="sr-only"> (opens in a new tab)</span></a> (excerpt)</p>
 
                 <p>
                     On a real product each of these would be a defect report or a question about the requirement, not a
@@ -704,6 +704,7 @@ async getResponse(endpoint: string, token?: string): Promise&lt;APIResponse&gt; 
                     count in the 47 test definitions but prove nothing about the API. A test that cannot fail is the first
                     thing I look for when I review tests, and I missed it in my own.
                 </p>
+                <p class="callout callout-neutral update-note"><strong>Update, 10 December 2026:</strong> the three assertions described here were fixed (<a href="https://github.com/Open83/restful-booker-api-automation/commit/cfe1b86" target="_blank" rel="noopener noreferrer">the fix<span class="sr-only"> (opens in a new tab)</span></a>). Each test now asserts the HTTP status, the stored values in the response and a <code>GET /booking/{id}</code> read-back, not only <code>ok()</code>, and each was temporarily broken to show that it fails (the evidence is in the repository README). The fix also exposed something the old assertion hid: the API accepts <code>invalid-date</code> as a check-in date and stores it as <code>0NaN-aN-aN</code>. The text above is left as I wrote it, and the code links on this page still point to the earlier commit.</p>
                 <p>
                     Only two of the eight negative tests assert a rejection: an incomplete PUT returns 400, and a non-numeric
                     booking ID returns 404. The other six record input the API accepts (zero and negative prices, an
@@ -726,7 +727,7 @@ expect(updatedResponse.firstname).toBe(updatedBooking.firstname);
 const verifyUpdated = await bookingClient.getBooking(bookingId);
 expect(verifyUpdated.firstname).toBe(updatedBooking.firstname);
 expect(verifyUpdated.totalprice).toBe(updatedBooking.totalprice);</code></pre>
-                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/workflow.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/workflow.spec.ts</a> (excerpt)</p>
+                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/tests/api/workflow.spec.ts" target="_blank" rel="noopener noreferrer">tests/api/workflow.spec.ts<span class="sr-only"> (opens in a new tab)</span></a> (excerpt)</p>
 
                 <h2 id="ci">6. CI, retries and what a green run does not prove</h2>
 
@@ -740,7 +741,7 @@ workers: process.env.CI ? 1 : undefined,
 use: {
   trace: 'on-first-retry',
 }</code></pre>
-                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/playwright.config.ts" target="_blank" rel="noopener noreferrer">playwright.config.ts</a> (excerpt)</p>
+                <p class="code-caption"><a href="https://github.com/Open83/restful-booker-api-automation/blob/a385240/playwright.config.ts" target="_blank" rel="noopener noreferrer">playwright.config.ts<span class="sr-only"> (opens in a new tab)</span></a> (excerpt)</p>
 
                 <p>
                     The first workflow run on 10 September 2026 failed, and the next run, after a commit titled

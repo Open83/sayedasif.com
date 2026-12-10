@@ -1,0 +1,6 @@
+{
+  "_comment": "Single source for values that appear on many pages. After editing, run: node scripts/sync-booking.js (it rewrites every link marked data-booking). The video project reads this file too.",
+  "bookingUrl": "https://cal.com/asif-sayed-qwak4a/15min",
+  "bookingLabel": "Book a free 15-min scoping call",
+  "bookingCallName": "QA Scoping Call"
+}

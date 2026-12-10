@@ -1,0 +1,178 @@
+{
+  "voice": "af_heart",
+  "speed": 1,
+  "sampleRate": 24000,
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Title",
+      "file": "audio/scene-1.wav",
+      "duration": 9.52,
+      "sentences": [
+        {
+          "text": "This is Sayed Asif, a software QA engineer.",
+          "caption": "This is Sayed Asif, a software QA engineer.",
+          "start": 0.45,
+          "end": 4
+        },
+        {
+          "text": "He tests APIs, payments, and end-to-end flows with Playwright.",
+          "caption": "He tests APIs, payments, and end-to-end flows with Playwright.",
+          "start": 4.32,
+          "end": 8.82
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Background",
+      "file": "audio/scene-2.wav",
+      "duration": 15.245,
+      "sentences": [
+        {
+          "text": "Sayed has two years of QA experience, on payment, CRM, and logistics platforms.",
+          "caption": "Sayed has two years of QA experience, on payment, CRM, and logistics platforms.",
+          "start": 0.45,
+          "end": 6.825
+        },
+        {
+          "text": "Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.",
+          "caption": "Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.",
+          "start": 7.145,
+          "end": 14.545
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "The Razorpay project",
+      "file": "audio/scene-3.wav",
+      "duration": 26.285,
+      "sentences": [
+        {
+          "text": "One of those projects tests a payment checkout in Razorpay Test Mode.",
+          "caption": "One of those projects tests a payment checkout in Razorpay Test Mode.",
+          "start": 0.45,
+          "end": 5.2
+        },
+        {
+          "text": "The tests follow an order from creation, through payment signature verification, to the webhook, where the signature is checked with an H-MAC.",
+          "caption": "The tests follow an order from creation, through payment signature verification, to the webhook, where the signature is checked with an HMAC.",
+          "start": 5.52,
+          "end": 15.02
+        },
+        {
+          "text": "Then they confirm that the order ends up in the right state.",
+          "caption": "Then they confirm that the order ends up in the right state.",
+          "start": 15.34,
+          "end": 18.815
+        },
+        {
+          "text": "Thirty-four of the thirty-seven tests run in continuous integration, and here they are, passing.",
+          "caption": "34 of the 37 tests run in continuous integration, and here they are, passing.",
+          "start": 19.135,
+          "end": 25.585
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "A real bug",
+      "file": "audio/scene-4.wav",
+      "duration": 20.41,
+      "sentences": [
+        {
+          "text": "Testing found a real bug.",
+          "caption": "Testing found a real bug.",
+          "start": 0.45,
+          "end": 2.65
+        },
+        {
+          "text": "Valid webhooks were being rejected, because the body parser ran before the signature check.",
+          "caption": "Valid webhooks were being rejected, because the body parser ran before the signature check.",
+          "start": 2.97,
+          "end": 8.87
+        },
+        {
+          "text": "The defect was in the demo app Sayed built as the test target.",
+          "caption": "The defect was in the demo app Sayed built as the test target.",
+          "start": 9.19,
+          "end": 13.39
+        },
+        {
+          "text": "He found the root cause, fixed it, and added regression tests so it cannot quietly come back.",
+          "caption": "He found the root cause, fixed it, and added regression tests so it cannot quietly come back.",
+          "start": 13.71,
+          "end": 19.71
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "How he works",
+      "file": "audio/scene-5.wav",
+      "duration": 15.25,
+      "sentences": [
+        {
+          "text": "His method is simple.",
+          "caption": "His method is simple.",
+          "start": 0.45,
+          "end": 2.375
+        },
+        {
+          "text": "Agree the scope first.",
+          "caption": "Agree the scope first.",
+          "start": 2.695,
+          "end": 4.62
+        },
+        {
+          "text": "Write Playwright tests.",
+          "caption": "Write Playwright tests.",
+          "start": 4.94,
+          "end": 6.865
+        },
+        {
+          "text": "Run them in CI.",
+          "caption": "Run them in CI.",
+          "start": 7.185,
+          "end": 9.01
+        },
+        {
+          "text": "Prove that the tests can fail.",
+          "caption": "Prove that the tests can fail.",
+          "start": 9.33,
+          "end": 11.58
+        },
+        {
+          "text": "Then deliver a results report.",
+          "caption": "Then deliver a results report.",
+          "start": 11.9,
+          "end": 14.55
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Call to action",
+      "file": "audio/scene-6.wav",
+      "duration": 10.745,
+      "sentences": [
+        {
+          "text": "If you need a second pair of eyes on your software, book a free fifteen-minute scoping call.",
+          "caption": "If you need a second pair of eyes on your software, book a free 15-minute scoping call.",
+          "start": 0.45,
+          "end": 6.025
+        },
+        {
+          "text": "The link is on screen, and at sayedasif dot com.",
+          "caption": "The link is on screen, and at sayedasif.com.",
+          "start": 6.345,
+          "end": 10.045
+        }
+      ]
+    }
+  ],
+  "totalSeconds": 97.45,
+  "words": 211,
+  "wordsPerMinute": 130
+}
