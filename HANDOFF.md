@@ -45,7 +45,7 @@ All branches are pushed to GitHub except the site. No local uncommitted changes 
 
 | Repo (folder under `C:\Users\ASIF\Desktop\`) | Branch | Latest commit | PR | Latest CI on that branch |
 |---|---|---|---|---|
-| `sayedasif.com` (site) | `content/growth-pass` (based on `seo/audit-fixes`) | WIP commit made at shutdown (see `git log -1`); before it `554b1d3` | none (not pushed) | none |
+| `sayedasif.com` (site) | `content/growth-pass` (based on `seo/audit-fixes`) | 9a22f7a (WIP, made at shutdown); before it `554b1d3` (WIP) | none (not pushed) | none |
 | `Razorpay-Payment-Gateway---QA---Automation` | `ci/weekly-schedule-badge` | `735aad8` | #1 open | run 48545898821: success |
 | `woocommerce-pilot-qa` | `ci/weekly-schedule-badge` | `f22b085` | #1 open | success |
 | `woocommerce-pilot-qa` | `ci/cross-browser-mobile` (stacked on the one above) | `7eb861e` | #2 open | E2E success; Cross-browser run 48566386687 success. Two earlier README-commit runs failed at "Install Chromium, Firefox and WebKit" (apt exit 100, runner infrastructure, not tests). That install step is a known flake risk. Merge #1 before #2. |
