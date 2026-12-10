@@ -21,7 +21,8 @@ async function run(ctx) {
   const r4 = result(4, 'Homepage: 6 sections, one stat bar, no duplicated counters');
   await page.goto(baseUrl + '/', { waitUntil: 'load' });
   const home = await page.evaluate(() => {
-    const secs = [...document.querySelectorAll('main > section')].map((s) => ({
+    // The intro video section (id walkthrough, added by scripts/video/embed.js) sits right after the stat bar and is not one of the six content sections.
+    const secs = [...document.querySelectorAll('main > section:not(#walkthrough)')].map((s) => ({
       id: s.id, cls: s.className, h: s.querySelector('h1, h2')?.textContent.replace(/\s+/g, ' ').trim() || '',
     }));
     const statNums = [...document.querySelectorAll('.stat-num')].map((e) => e.textContent.trim());
@@ -41,7 +42,7 @@ async function run(ctx) {
     logical.join(' | '));
   r4.expect(home.secs.length === 7 && home.secs[0].id === 'home' && /stats/.test(home.secs[1].cls), 'hero is followed directly by its stat bar (7 DOM sections = 6 logical)', home.secs.map((s) => s.id || s.cls.split(' ')[0]).join(', '));
   r4.expect(home.statGrids === 1, 'one stat bar', `${home.statGrids} .stats-grid`);
-  r4.expect(JSON.stringify(home.statNums) === JSON.stringify(ex.homepage.statNumbers), 'stat bar shows 2, 6, 5, 136 once each', home.statNums.join(', '));
+  r4.expect(JSON.stringify(home.statNums) === JSON.stringify(ex.homepage.statNumbers), 'stat bar shows 2, 6, 5, QA Lead once each (the 136 count lives on Proof of Work only)', home.statNums.join(', '));
   const dupBare = home.bare.filter((b) => !/stat-num/.test(b.cls));
   r4.expect(dupBare.length === 0, 'no second counter elsewhere on the page (bare numbers outside the stat bar)', dupBare.length ? JSON.stringify(dupBare) : 'none');
   r4.expect(home.counterLike === 0, 'no counter widgets', `${home.counterLike} counter-like elements`);

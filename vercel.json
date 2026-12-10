@@ -7,6 +7,11 @@
       "permanent": false
     },
     {
+      "source": "/video/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/drafts/:path*",
       "destination": "/",
       "permanent": false

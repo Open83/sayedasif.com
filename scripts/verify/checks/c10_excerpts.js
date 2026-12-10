@@ -96,14 +96,19 @@ async function run(ctx) {
   for (const p of ctx.pages) for (const m of readText(p.file).matchAll(/href="(https:\/\/github\.com\/Open83[^"#]*(?:#[^"]*)?)"/g)) urls.add(decodeEntities(m[1]));
   const list = [...urls];
   const bad = [];
+  // Links to files that exist only on a local branch that is not pushed yet (expected.json "pendingLinks"): a 404 is tolerated and noted, never silently
+  const pending = (ctx.expected.pendingLinks || []).map((l) => l.url);
+  const waiting = [];
   const queue = [...list];
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (queue.length) {
       const u = queue.shift();
       const s = await status(u.split('#')[0]);
+      if (s === 404 && pending.includes(u)) { waiting.push(u); continue; }
       if (s !== 200) bad.push(`${u} -> ${s}`);
     }
   }));
+  for (const u of waiting) r.note(`link returns 404 until the site branch is pushed and merged (expected.json pendingLinks): ${u}`);
   r.expect(bad.length === 0, `${list.length} distinct github.com/Open83 links return 200`, bad.length ? bad.slice(0, 4).join(' | ') : 'all 200 (repos, blob lines, Actions runs, docs)');
   return [r.finish()];
 }

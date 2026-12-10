@@ -20,6 +20,7 @@ Production: https://sayedasif.com/ (the `main` branch; a push to `main` deploys)
 | `resume/*.pdf` | Two public resume PDFs, built from `scripts/resume-source/` |
 | `image/`, `assets/` | Images, fonts, `assets/icons.svg` sprite, and the shared CSS and JavaScript below |
 | `scripts/` | Tooling. Not deployed (see Deployment) |
+| `video/` | The faceless intro video project (Remotion, Playwright footage, offline text-to-speech). Not deployed. The rendered files that are deployed live in `assets/video/` after `node scripts/video/embed.js --version A|B` |
 
 Each page keeps its own page-specific CSS inline. What is shared:
 
@@ -36,10 +37,11 @@ There is no inline JavaScript: `vercel.json` sets `script-src 'self'`.
 | Part | Source | Regenerate / check |
 |---|---|---|
 | Header and footer markup repeated in every page | `scripts/sync-site-chrome.js` | `node scripts/sync-site-chrome.js` (`--check` only reports) |
+| The Cal.com booking link on every page (links marked `data-booking`) | `bookingUrl` in `scripts/site-config.json` | `node scripts/sync-booking.js` (`--check` only reports) |
 | `sitemap.xml` (every indexable page; `lastmod` from the page's `dateModified`, else the newest commit that changed its visible text) | `scripts/sitemap/build.js`, reads the pages and git history | `node scripts/sitemap/build.js` (`--check` only reports; `--list` shows each date and its source; `--explain` shows changes after a `dateModified`) |
 | Project cover SVGs between `<!-- cover:... -->` markers; social images `image/og/` (project covers from `projects.json`, other pages such as `/api-testing/` from `pages.json`, drawn without a test count); blog posts and the Invoice Ninja case study from `social.json` + `social-template.html` (title read from the page's `<title>`), plus the `og:image` and `twitter:image` tags of every page | `scripts/covers/` | `node scripts/covers/build.js` (`--check`; `--og` also renders the PNGs; `--og=<slug>` renders one) |
 | Code excerpts copied from the public repositories | `scripts/excerpts/refresh.js` | `node scripts/excerpts/refresh.js` (`--check`; needs network) |
-| External bug reports (home, Proof of Work, Evidence Library, resume page and both resume sources, the case study's status panel), including the status of each | `scripts/external-reports/reports.json` | `node scripts/external-reports/build.js` (`--check` only reports); then rebuild the resume PDFs |
+| External bug reports (Proof of Work, Evidence Library, resume page and both resume sources, the case study's status panel), including the status of each | `scripts/external-reports/reports.json` | `node scripts/external-reports/build.js` (`--check` only reports); then rebuild the resume PDFs |
 | Resume PDFs | `scripts/resume-source/resume-print.html`, `resume-ats.html` | `node scripts/build-resume-pdfs.js`, then open every page of both PDFs |
 
 The covers and excerpt scripts need `npm ci` in `scripts/verify` first. After editing a resume source, rebuild the PDFs:

@@ -755,6 +755,13 @@
                             evidence is four runs and 120 executions, all on one day and on the same runner type; it does not
                             cover other days, other runners or long-term drift.
                         </p>
+                        <p>
+                            <strong>Update, 10 December 2026:</strong> a separate cross-browser and mobile workflow now runs these same
+                            20 tests on Chromium, Firefox, WebKit, Pixel 7 emulation and iPhone 14 emulation. Its first run passed
+                            98 of 100: ACC-01 failed on both mobile profiles because the mobile layout drops the order-number link
+                            from the My Account orders table, a locator problem in the test, not a store defect. After the fix the
+                            second run passed 100 of 100 (<a href="https://github.com/Open83/woocommerce-pilot-qa/actions/runs/48561259718" target="_blank" rel="noopener noreferrer">run 48561259718<span class="sr-only"> (opens in a new tab)</span></a>). The mobile profiles are emulation, not real devices, and this is one passing run. The four-run, 120-execution record above is unchanged and describes the main Chromium workflow only.
+                        </p>
                     </div>
                 </section>
 
@@ -772,6 +779,7 @@
                             <li>Add Firefox and a mobile viewport, then the classic (shortcode) checkout.</li>
                             <li>If the CHK-02 critical error returns, capture it with <code>PILOT_DEBUG=1</code> and classify it.</li>
                         </ol>
+                        <p><strong>Update, 10 December 2026:</strong> item 4 is partly done: Firefox, WebKit and two mobile emulations are now covered by the cross-browser workflow (see Limits above). The classic checkout is not.</p>
                     </div>
                 </section>
 

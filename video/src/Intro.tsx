@@ -123,13 +123,13 @@ const Razorpay: React.FC = () => {
 };
 
 const Bug: React.FC = () => (
-	<AbsoluteFill style={{ padding: '90px 110px 0', flexDirection: 'row', gap: 60 }}>
-		<div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 30, paddingTop: 20 }}>
+	<AbsoluteFill style={{ padding: '60px 110px 0', flexDirection: 'row', gap: 60 }}>
+		<div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 20, paddingTop: 10 }}>
 			<Reveal from={0.02}><div style={{ display: 'inline-block', fontFamily: MONO, fontSize: 54, color: C.page, background: C.warn, padding: '8px 26px', borderRadius: 12 }}>DEF-002</div></Reveal>
-			<Reveal from={0.1}><div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 80, lineHeight: 1.08, color: C.heading }}>Valid webhooks were rejected.</div></Reveal>
-			<Reveal from={0.3}><div style={{ fontFamily: SANS, fontSize: 48, lineHeight: 1.3, color: C.text }}><b style={{ color: C.link }}>Cause:</b> the body parser ran before the signature check.</div></Reveal>
-			<Reveal from={0.55}><div style={{ fontFamily: SANS, fontSize: 48, lineHeight: 1.3, color: C.text }}><b style={{ color: C.link }}>Result:</b> root cause found, fixed, and covered by regression tests.</div></Reveal>
-			<Reveal from={0.75}><div style={{ fontFamily: SANS, fontSize: 36, lineHeight: 1.3, color: C.muted }}>The defect was in the demo app built as the test target.</div></Reveal>
+			<Reveal from={0.1}><div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 76, lineHeight: 1.08, color: C.heading }}>Valid webhooks were rejected.</div></Reveal>
+			<Reveal from={0.3}><div style={{ fontFamily: SANS, fontSize: 44, lineHeight: 1.25, color: C.text }}><b style={{ color: C.link }}>Cause:</b> the body parser ran before the signature check.</div></Reveal>
+			<Reveal from={0.55}><div style={{ fontFamily: SANS, fontSize: 44, lineHeight: 1.25, color: C.text }}><b style={{ color: C.link }}>Result:</b> root cause found, fixed, and covered by regression tests.</div></Reveal>
+			<Reveal from={0.75}><div style={{ fontFamily: SANS, fontSize: 34, lineHeight: 1.25, color: C.muted }}>The defect was in the demo app built as the test target.</div></Reveal>
 		</div>
 		<Reveal from={0.12} dy={40} style={{ paddingTop: 30 }}><Frame src="footage/evidence-defect-and-matrix.mp4" width={900} startFrom={90} label="sayedasif.com/evidence · defect report" /></Reveal>
 	</AbsoluteFill>

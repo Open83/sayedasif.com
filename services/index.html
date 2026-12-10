@@ -1621,6 +1621,49 @@
                         </details>
                     </article>
 
+                    <article class="proof-pair" id="proof-crossbrowser">
+                        <div class="proof-pair-head">
+                            <p class="kicker"><span class="kicker-num">06</span> <span class="proof-tag">Cross-browser &amp; mobile web testing</span></p>
+                            <h3>WooCommerce store on five browser profiles</h3>
+                            <div class="proof-links">
+                                <a class="arrow-link" href="/projects/woocommerce-store-qa-automation/">Project page</a>
+                                <a class="arrow-link" href="https://github.com/Open83/woocommerce-pilot-qa/blob/9ba0488/playwright.cross-browser.config.ts" target="_blank" rel="noopener noreferrer">Cross-browser config on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                                <a class="arrow-link" href="https://github.com/Open83/woocommerce-pilot-qa/actions/runs/48561259718" target="_blank" rel="noopener noreferrer">CI run, 100 of 100<span class="sr-only"> (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                        <dl class="meta-list proof-facts">
+                            <div><dt>What was tested</dt><dd>The same 20 checkout, cart, coupon, stock and order scenarios as the main suite, unchanged, on Chromium, Firefox, WebKit (the engine Safari uses), Pixel 7 emulation and iPhone 14 emulation, against a store booted fresh in CI.</dd></div>
+                            <div><dt>Why it matters</dt><dd>The first run passed 98 of 100 and found a real mobile-layout difference: the My Account orders table drops the order-number link on small screens, so a locator that worked on desktop found nothing. The test was fixed, and the second run passed 100 of 100.</dd></div>
+                            <div><dt>Tools</dt><dd>Playwright Test projects and device emulation, GitHub Actions (a separate workflow, so the main suite&rsquo;s record is untouched).</dd></div>
+                            <div><dt>What was automated</dt><dd>20 tests on each of 5 profiles, retries 0. Run 48561259718: 100 passed.</dd></div>
+                        </dl>
+                        <details class="faq-item proof-limits">
+                            <summary>What this project does not prove</summary>
+                            <p>The two mobile profiles are emulation in desktop browsers, not real phones: real Safari on iOS, Chrome on Android, real touch hardware and network limits are covered only if you give me access to real devices (for example through BrowserStack). One passing run is not a stability record, and the store is a controlled local one, not a public site.</p>
+                        </details>
+                    </article>
+
+                    <article class="proof-pair" id="proof-a11y">
+                        <div class="proof-pair-head">
+                            <p class="kicker"><span class="kicker-num">07</span> <span class="proof-tag">Accessibility check (WCAG 2.2 AA)</span></p>
+                            <h3>I audited my own site</h3>
+                            <div class="proof-links">
+                                <a class="arrow-link" href="/case-studies/website-accessibility-self-audit/">Case study with before and after</a>
+                                <a class="arrow-link" href="https://github.com/Open83/sayedasif.com/tree/main/scripts/a11y" target="_blank" rel="noopener noreferrer">Accessibility suite on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                            </div>
+                        </div>
+                        <dl class="meta-list proof-facts">
+                            <div><dt>What was tested</dt><dd>This portfolio: Home, Services, Contact and one case study, in light and dark themes at 1280 px and 390 px, against the WCAG 2.2 A and AA rules in axe-core, plus keyboard order, focus indicators, accessible names (including the icon-only footer links and the floating contact button) and form labels.</dd></div>
+                            <div><dt>Why it matters</dt><dd>It is the whole service on a real site, with a before and after: axe found no violations, one real problem was found and fixed (links that open a new tab without saying so), and the suite now runs in CI.</dd></div>
+                            <div><dt>Tools</dt><dd>Playwright Test, @axe-core/playwright, GitHub Actions.</dd></div>
+                            <div><dt>What was automated</dt><dd>16 tests on each of 4 profiles. Before the fix: 52 passed, 4 failed. After: 56 passed, 0 failed (8 keyboard tests are not run on the 390 px profiles).</dd></div>
+                        </dl>
+                        <details class="faq-item proof-limits">
+                            <summary>What this project does not prove</summary>
+                            <p>It is a check of my own site, not a certified accessibility audit. Automated tools find only part of the issues, no screen reader or real device was used, and the suite covers four pages, not the whole site.</p>
+                        </details>
+                    </article>
+
                 </div>
 
                 <p class="proof-disclaimer">

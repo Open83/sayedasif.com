@@ -1440,3 +1440,48 @@ details.faq-item,
     font-size: var(--text-sm);
     color: var(--color-text-muted);
 }
+
+/* -------------------------------------------------------------
+   INTRO VIDEO (scripts/video/embed.js writes the markup)
+   ------------------------------------------------------------- */
+
+.video-frame {
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #0E1513;
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #0E1513;
+}
+
+.video-transcript {
+    max-width: 960px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.video-transcript summary {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-heading);
+}
+
+.video-transcript p {
+    max-width: 72ch;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+.video-block {
+    margin-bottom: var(--space-7);
+}
