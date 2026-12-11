@@ -1,3 +1,14 @@
+# Handoff: LIVE on production, 2026-12-11 (fourth update)
+
+**main = 5f6f30d, deployed (Production deployment 8471626489) at https://sayedasif.com/. Release run 22 PASS / 0 FAIL / 1 SKIPPED (check 20 needs a URL); check 20 against the live site: 15 of 15 PASS; live play test passed on / and /services/ (mp4 200 + range 206, poster 200, vtt 200, captions track default and showing with 20 cues, no console errors).**
+
+- Live defect found and fixed: .vercelignore line `video/` was unanchored and also excluded assets/video/ (the intro video was 404 in production after the first deploy, db1a495). Now `/video/`. Audit of every other line: no other line excludes needed files (`scripts/` also matches video/scripts and scripts/video, tooling that is excluded anyway).
+- The verify suite now matches .vercelignore with gitignore rules (scripts/verify/lib/vercelignore.js, used by lib/server.js and deployedFiles(); node scripts/verify/selftest-vercelignore.js cross-checks it against git). Checks 16 and 23 fail on the old line.
+- Sitemap lastmod: tracked .githooks/post-commit adds a sitemap-only follow-up commit after page commits; enable per clone with git config core.hooksPath .githooks.
+- Still open: Automation Exercise #1 unmerged (one more CI try the week of 2026-12-14; if still 503 leave it); content/growth-pass branch is merged and can be deleted.
+
+---
+
 # Handoff: growth pass, updated 2026-12-11 (third update)
 
 **PUSHED 2026-12-11:** content/growth-pass at bfc0e0a -> Vercel Preview https://sayedasif-rgpeg19ln-sayed-aashs-projects.vercel.app (deployment 8470109591, state success, environment Preview). The preview is behind Vercel SSO protection (302 to vercel.com/sso-api), so check 20 and the video checks are NOT yet run. To run them: set VERCEL_PROTECTION_BYPASS in the environment (never as an argument), then node run.js --only 20 --preview <url>, plus check 23 section H against the preview. Do not push again before that unless needed: every push makes a new preview URL.
