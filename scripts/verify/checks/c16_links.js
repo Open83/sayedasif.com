@@ -64,6 +64,10 @@ async function run(ctx) {
   const badDates = [...sm.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]).filter((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d) || d > new Date().toISOString().slice(0, 10));
   r.expect(badDates.length === 0, 'sitemap lastmod values are valid dates, none in the future', badDates.join(', ') || `${locs.length} dates`);
   const robots = await (await fetch(baseUrl + '/robots.txt')).text();
+  // Nothing internal ships: no dot-files or dot-folders (.gitattributes, .gitleaks.toml, .githooks/ ...), and no notes, configs or scripts.
+  // README.md is the one tolerated file: vercel.json redirects it to / (check 2 proves the redirect).
+  const internal = ctx.files.filter((f) => (/(^|\/)\.(?!well-known\/)/.test(f) || /\.(md|toml|yml|yaml|sh|mjs|ts|tsx|log|lock)$/i.test(f) || /(^|\/)(package(-lock)?\.json|HANDOFF|CLAUDE|AGENTS)/i.test(f)) && f !== 'README.md');
+  r.expect(internal.length === 0, 'no internal or tooling file is deployed (dot-files, notes, configs, scripts; README.md is redirected)', internal.join(', ') || `${ctx.files.length} deployed files, none`);
   r.expect(/Sitemap:\s*https:\/\/sayedasif\.com\/sitemap\.xml/i.test(robots), 'robots.txt points at the sitemap', robots.split('\n').filter((l) => /sitemap/i.test(l)).join(' ').trim());
 
   // ------------------------------------------------------------ canonical, title, description
