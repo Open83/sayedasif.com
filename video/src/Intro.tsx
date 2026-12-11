@@ -23,7 +23,7 @@ export const totalFrames = (mode: Mode) => sceneSeconds(mode).reduce((n, s) => n
 // Captions for Version A: the sentences of each scene, spread evenly over the scene. Version B uses the audio timings.
 const A_CAPTIONS: string[][] = [
 	[],
-	['2 years of QA on payment, CRM and logistics platforms', 'Public test projects: code, tests and results anyone can inspect'],
+	['In QA since December 2024, on payment, CRM and logistics platforms', 'Public test projects: code, tests and results anyone can inspect'],
 	['Tests follow an order from creation to its final state', '34 of the 37 tests run in CI, and they pass'],
 	['DEF-002: valid webhooks were rejected', 'The body parser ran before the signature check', 'Root cause found, fixed, and covered by regression tests'],
 	['Scope agreed first. Tests built in Playwright. Run in CI.', 'Proof the tests can fail. A results report.'],
@@ -84,7 +84,7 @@ const Title: React.FC = () => (
 const Background: React.FC = () => (
 	<AbsoluteFill style={{ padding: '120px 140px 300px', justifyContent: 'center', gap: 40 }}>
 		<Reveal from={0.02}><Kicker>Background</Kicker></Reveal>
-		<Reveal from={0.06}><div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 190, lineHeight: 1, color: C.heading }}>2 years <span style={{ fontSize: 80, color: C.text, fontWeight: 400 }}>of QA</span></div></Reveal>
+		<Reveal from={0.06}><div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 170, lineHeight: 1, color: C.heading }}>Since Dec 2024 <span style={{ fontSize: 80, color: C.text, fontWeight: 400 }}>in QA</span></div></Reveal>
 		<div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
 			{['Payment platforms', 'CRM platforms', 'Logistics platforms'].map((t, i) => (
 				<Reveal key={t} from={0.22 + i * 0.1}><div style={{ fontFamily: SANS, fontSize: 52, fontWeight: 600, color: C.onBrand, background: C.brand, padding: '16px 34px', borderRadius: 14 }}>{t}</div></Reveal>

@@ -27,19 +27,19 @@
       "id": 2,
       "title": "Background",
       "file": "audio/scene-2.wav",
-      "duration": 15.245,
+      "duration": 16.345,
       "sentences": [
         {
-          "text": "Sayed has two years of QA experience, on payment, CRM, and logistics platforms.",
-          "caption": "Sayed has two years of QA experience, on payment, CRM, and logistics platforms.",
+          "text": "Sayed has worked in QA since December 2024, on payment, CRM, and logistics platforms.",
+          "caption": "Sayed has worked in QA since December 2024, on payment, CRM, and logistics platforms.",
           "start": 0.45,
-          "end": 6.825
+          "end": 7.925
         },
         {
           "text": "Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.",
           "caption": "Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.",
-          "start": 7.145,
-          "end": 14.545
+          "start": 8.245,
+          "end": 15.645
         }
       ]
     },
@@ -172,7 +172,7 @@
       ]
     }
   ],
-  "totalSeconds": 97.45,
-  "words": 211,
-  "wordsPerMinute": 130
+  "totalSeconds": 98.56,
+  "words": 212,
+  "wordsPerMinute": 129
 }

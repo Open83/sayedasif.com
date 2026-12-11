@@ -10,7 +10,7 @@ This is Sayed Asif, a software QA engineer.
 He tests APIs, payments, and end-to-end flows with Playwright.
 
 ## 2 Background
-Sayed has two years of QA experience, on payment, CRM, and logistics platforms.
+Sayed has worked in QA since December 2024, on payment, CRM, and logistics platforms.
 Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.
 
 ## 3 The Razorpay project

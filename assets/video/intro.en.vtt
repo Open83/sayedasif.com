@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:04.000
+This is Sayed Asif, a software QA engineer.
+
+2
+00:00:04.320 --> 00:00:08.820
+He tests APIs, payments, and end-to-end flows with Playwright.
+
+3
+00:00:09.983 --> 00:00:17.458
+Sayed has worked in QA since December 2024, on payment, CRM, and logistics platforms.
+
+4
+00:00:17.778 --> 00:00:25.178
+Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.
+
+5
+00:00:26.317 --> 00:00:31.067
+One of those projects tests a payment checkout in Razorpay Test Mode.
+
+6
+00:00:31.387 --> 00:00:40.887
+The tests follow an order from creation, through payment signature verification, to the webhook, where the signature is checked with an HMAC.
+
+7
+00:00:41.207 --> 00:00:44.682
+Then they confirm that the order ends up in the right state.
+
+8
+00:00:45.002 --> 00:00:51.452
+34 of the 37 tests run in continuous integration, and here they are, passing.
+
+9
+00:00:52.617 --> 00:00:54.817
+Testing found a real bug.
+
+10
+00:00:55.137 --> 00:01:01.037
+Valid webhooks were being rejected, because the body parser ran before the signature check.
+
+11
+00:01:01.357 --> 00:01:05.557
+The defect was in the demo app Sayed built as the test target.
+
+12
+00:01:05.877 --> 00:01:11.877
+He found the root cause, fixed it, and added regression tests so it cannot quietly come back.
+
+13
+00:01:13.017 --> 00:01:14.942
+His method is simple.
+
+14
+00:01:15.262 --> 00:01:17.187
+Agree the scope first.
+
+15
+00:01:17.507 --> 00:01:19.432
+Write Playwright tests.
+
+16
+00:01:19.752 --> 00:01:21.577
+Run them in CI.
+
+17
+00:01:21.897 --> 00:01:24.147
+Prove that the tests can fail.
+
+18
+00:01:24.467 --> 00:01:27.117
+Then deliver a results report.
+
+19
+00:01:28.283 --> 00:01:33.858
+If you need a second pair of eyes on your software, book a free 15-minute scoping call.
+
+20
+00:01:34.178 --> 00:01:37.878
+The link is on screen, and at sayedasif.com.

@@ -53,7 +53,7 @@ function transcriptHtml(ver, timings) {
   if (ver === 'B') {
     return timings.scenes.map((s) => `<p><strong>${esc(s.title)}.</strong> ${s.sentences.map((x) => esc(x.caption)).join(' ')}</p>`).join('\n                ');
   }
-  return '<p>This version has no narration. Its on-screen text: Sayed Asif, Software QA Engineer. API, payment &amp; end-to-end testing, Playwright. Two years of QA on payment, CRM and logistics platforms, plus public test projects anyone can inspect. A Razorpay Test Mode checkout: order, payment signature verification, webhook, HMAC check, order state; 34 of the 37 tests run in CI. DEF-002: valid webhooks were rejected because the body parser ran before the signature check; the root cause was found, fixed and covered by regression tests (a defect in the demo app built as the test target). How the work goes: scope agreed first, Playwright tests, CI, proof the tests can fail, a results report. Book a free 15-min scoping call: cal.com/asif-sayed-qwak4a/15min, sayedasif.com.</p>';
+  return '<p>This version has no narration. Its on-screen text: Sayed Asif, Software QA Engineer. API, payment &amp; end-to-end testing, Playwright. In QA since December 2024, on payment, CRM and logistics platforms, plus public test projects anyone can inspect. A Razorpay Test Mode checkout: order, payment signature verification, webhook, HMAC check, order state; 34 of the 37 tests run in CI. DEF-002: valid webhooks were rejected because the body parser ran before the signature check; the root cause was found, fixed and covered by regression tests (a defect in the demo app built as the test target). How the work goes: scope agreed first, Playwright tests, CI, proof the tests can fail, a results report. Book a free 15-min scoping call: cal.com/asif-sayed-qwak4a/15min, sayedasif.com.</p>';
 }
 
 function block(where, ver, seconds, timings, name, desc) {
@@ -83,7 +83,7 @@ function block(where, ver, seconds, timings, name, desc) {
             <div class="container">
                 <header class="section-head">
                     <p class="kicker">Walkthrough</p>
-                    <h2 id="walkthrough-heading" class="section-title">Watch a 2-minute walkthrough</h2>
+                    <h2 id="walkthrough-heading" class="section-title">Watch a short walkthrough</h2>
                     <p class="section-intro">One public project, the Razorpay payment gateway QA, and a defect it found. ${ver === 'B' ? 'Narrated by an AI voice, with captions.' : 'No sound needed: the text is on screen.'}</p>
                 </header>
             ${video}
@@ -142,7 +142,7 @@ if (version === 'B') {
 }
 
 const NAME = 'Sayed Asif: a walkthrough of the Razorpay payment gateway QA project';
-const DESC = 'About two minutes on one public QA project: a Razorpay Test Mode checkout tested with Playwright, a webhook defect (DEF-002) found, fixed and covered by regression tests, and how the work is done.';
+const DESC = 'Under two minutes on one public QA project: a Razorpay Test Mode checkout tested with Playwright, a webhook defect (DEF-002) found, fixed and covered by regression tests, and how the work is done.';
 for (const p of PAGES) {
   const f = path.join(ROOT, p.file);
   const raw = read(f); const crlf = raw.includes('\r\n');

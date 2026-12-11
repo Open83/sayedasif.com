@@ -29,7 +29,7 @@ const CAPTION = [
 ];
 const caption = (s) => CAPTION.reduce((t, [a, b]) => t.replace(a, b), s);
 
-const md = fs.readFileSync(path.join(root, 'script.md'), 'utf8');
+const md = fs.readFileSync(path.join(root, 'script.md'), 'utf8').replace(/\r\n/g, '\n'); // CRLF-safe
 const scenes = [];
 for (const block of md.split(/^## /m).slice(1)) {
   const [head, ...rest] = block.split('\n');
