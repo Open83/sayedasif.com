@@ -937,6 +937,11 @@ table.data-table thead th {
     white-space: nowrap;
 }
 
+/* Opt-in for a three-column result table: below 40rem it scrolls inside its box instead of squeezing the first column to one word per line */
+.table-wrap-results table {
+    min-width: 36rem;
+}
+
 .table-wrap caption {
     padding: 0.75rem 0.9rem;
     text-align: left;

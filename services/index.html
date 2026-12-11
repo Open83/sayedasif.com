@@ -202,7 +202,7 @@
 
         .svc-index a {
             display: grid;
-            grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+            grid-template-columns: 3rem minmax(0, 1fr) auto;
             align-items: baseline;
             min-height: 48px;
             padding-block: var(--space-3);
@@ -338,6 +338,13 @@
             font-size: var(--text-sm);
             line-height: 1.5;
             color: var(--color-text-muted);
+        }
+
+        /* An in-sentence link: it must not inherit the stand-alone 44px link of .svc-proof a */
+        .svc-proof .svc-price a {
+            display: inline;
+            min-height: 0;
+            white-space: normal;
         }
 
         .svc-price strong {
