@@ -434,10 +434,23 @@
             border-bottom: 1px solid var(--color-border);
         }
 
+        /* The sticky head spans both rows of the left column, so while it is stuck it can never slide over the "does not prove" toggle, which sits under the facts in the right column. */
         .proof-pair-head {
             position: sticky;
             top: calc(var(--header-h) + var(--space-5));
             align-self: start;
+            grid-column: 1;
+            grid-row: 1 / span 2;
+        }
+
+        .proof-pair > .proof-facts {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .proof-pair > .proof-limits {
+            grid-column: 2;
+            grid-row: 2;
         }
 
         .proof-pair .kicker {
@@ -948,6 +961,12 @@
             .proof-pair-head,
             .sample-defect .sample-head {
                 position: static;
+            }
+            .proof-pair-head,
+            .proof-pair > .proof-facts,
+            .proof-pair > .proof-limits {
+                grid-column: auto;
+                grid-row: auto;
             }
             .expect-layout {
                 gap: var(--space-7);
@@ -1513,6 +1532,45 @@
                     </p>
                 </header>
 
+                <!-- video:begin -->
+                <div class="video-block">
+            <div class="video-frame">
+                <video controls preload="none" playsinline poster="/assets/video/intro-poster.jpg" width="1920" height="1080" aria-label="Sayed Asif: a walkthrough of the Razorpay payment gateway QA project">
+                    <source src="/assets/video/intro.mp4" type="video/mp4">
+                    <track kind="captions" srclang="en" label="English" src="/assets/video/intro.en.vtt" default>
+                    <p>Your browser cannot play this video. <a href="/assets/video/intro.mp4">Download it (MP4)</a>.</p>
+                </video>
+            </div>
+            <details class="video-transcript">
+                <summary>Transcript</summary>
+                <p><strong>Title.</strong> This is Sayed Asif, a software QA engineer. He tests APIs, payments, and end-to-end flows with Playwright.</p>
+                <p><strong>Background.</strong> Sayed has worked in QA since December 2024, on payment, CRM, and logistics platforms. Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.</p>
+                <p><strong>The Razorpay project.</strong> One of those projects tests a payment checkout in Razorpay Test Mode. The tests follow an order from creation, through payment signature verification, to the webhook, where the signature is checked with an HMAC. Then they confirm that the order ends up in the right state. 34 of the 37 tests run in continuous integration, and here they are, passing.</p>
+                <p><strong>A real bug.</strong> Testing found a real bug. Valid webhooks were being rejected, because the body parser ran before the signature check. The defect was in the demo app Sayed built as the test target. He found the root cause, fixed it, and added regression tests so it cannot quietly come back.</p>
+                <p><strong>How he works.</strong> His method is simple. Agree the scope first. Write Playwright tests. Run them in CI. Prove that the tests can fail. Then deliver a results report.</p>
+                <p><strong>Call to action.</strong> If you need a second pair of eyes on your software, book a free 15-minute scoping call. The link is on screen, and at sayedasif.com.</p>
+            </details>
+            <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              "name": "Sayed Asif: a walkthrough of the Razorpay payment gateway QA project",
+              "description": "Under two minutes on one public QA project: a Razorpay Test Mode checkout tested with Playwright, a webhook defect (DEF-002) found, fixed and covered by regression tests, and how the work is done.",
+              "thumbnailUrl": "https://sayedasif.com/assets/video/intro-poster.jpg",
+              "uploadDate": "2026-12-10",
+              "contentUrl": "https://sayedasif.com/assets/video/intro.mp4",
+              "duration": "PT1M39S",
+              "inLanguage": "en",
+              "publisher": {
+                "@type": "Person",
+                "@id": "https://sayedasif.com/#person",
+                "name": "Sayed Asif"
+              }
+            }
+            </script>
+                </div>
+                <!-- video:end -->
+
                 <div class="proof-list">
 
                     <article class="proof-pair" id="proof-functional">
@@ -1556,7 +1614,7 @@
                         </dl>
                         <details class="faq-item proof-limits">
                             <summary>What this project does not prove</summary>
-                            <p>A public practice API, not a client system. <span data-ci-historical>The last recorded CI run is 22 October 2026 and is a historical result.</span></p>
+                            <p>A public practice API, not a client system.</p>
                         </details>
                     </article>
 
@@ -1564,7 +1622,6 @@
                         <div class="proof-pair-head">
                             <p class="kicker"><span class="kicker-num">03</span> <span class="proof-tag">Playwright Test Automation</span></p>
                             <h3>Automation Exercise</h3>
-                            <p class="ci-status"><a href="https://github.com/Open83/automationexercise/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/automationexercise/actions/workflows/playwright.yml/badge.svg?branch=main" alt="Automation Exercise CI status on GitHub Actions" width="194" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
                             <div class="proof-links">
                                 <a class="arrow-link" href="/projects/automation-exercise/">Project page</a>
                                 <a class="arrow-link" href="https://github.com/Open83/automationexercise" target="_blank" rel="noopener noreferrer">GitHub repository<span class="sr-only"> (opens in a new tab)</span></a>

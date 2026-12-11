@@ -411,6 +411,12 @@
             color: var(--color-heading);
         }
 
+        @media (max-width: 400px) {
+            .stat-num {
+                font-size: 1.875rem;
+            }
+        }
+
         .stat-label {
             max-width: 18ch;
             margin-top: var(--space-3);
@@ -1002,7 +1008,7 @@
 
                     <p class="hero-description">
 
-                        Software QA Engineer with <strong>2 years of professional QA experience</strong> testing
+                        Software QA Engineer with <strong>professional QA experience since December 2024</strong>, testing
                         <strong>web applications, payment platforms, and business-critical systems.</strong>
 
                         I specialize in <strong>API, payment and end-to-end testing with Playwright automation</strong>, validate workflows systematically,
@@ -1074,13 +1080,13 @@
                 <div class="stats-grid">
 
                     <div class="stat-item">
-                        <div class="stat-num">2</div>
-                        <div class="stat-label">Years of QA Experience</div>
+                        <div class="stat-num">Dec 2024</div>
+                        <div class="stat-label">Professional QA since</div>
                     </div>
 
                     <div class="stat-item">
-                        <div class="stat-num">6</div>
-                        <div class="stat-label">Employer QA Projects</div>
+                        <div class="stat-num">Payments</div>
+                        <div class="stat-label">Main testing domain</div>
                     </div>
 
                     <div class="stat-item">
@@ -1098,6 +1104,52 @@
             </div>
 
         </section>
+
+        <!-- video:begin -->
+        <section id="walkthrough" class="section-padding video-section" aria-labelledby="walkthrough-heading">
+            <div class="container">
+                <header class="section-head">
+                    <p class="kicker">Walkthrough</p>
+                    <h2 id="walkthrough-heading" class="section-title">Watch a short walkthrough</h2>
+                    <p class="section-intro">One public project, the Razorpay payment gateway QA, and a defect it found. Narrated by an AI voice, with captions.</p>
+                </header>
+            <div class="video-frame">
+                <video controls preload="none" playsinline poster="/assets/video/intro-poster.jpg" width="1920" height="1080" aria-label="Sayed Asif: a walkthrough of the Razorpay payment gateway QA project">
+                    <source src="/assets/video/intro.mp4" type="video/mp4">
+                    <track kind="captions" srclang="en" label="English" src="/assets/video/intro.en.vtt" default>
+                    <p>Your browser cannot play this video. <a href="/assets/video/intro.mp4">Download it (MP4)</a>.</p>
+                </video>
+            </div>
+            <details class="video-transcript">
+                <summary>Transcript</summary>
+                <p><strong>Title.</strong> This is Sayed Asif, a software QA engineer. He tests APIs, payments, and end-to-end flows with Playwright.</p>
+                <p><strong>Background.</strong> Sayed has worked in QA since December 2024, on payment, CRM, and logistics platforms. Alongside that work, he builds public test projects, so anyone can inspect the code, the tests, and the results.</p>
+                <p><strong>The Razorpay project.</strong> One of those projects tests a payment checkout in Razorpay Test Mode. The tests follow an order from creation, through payment signature verification, to the webhook, where the signature is checked with an HMAC. Then they confirm that the order ends up in the right state. 34 of the 37 tests run in continuous integration, and here they are, passing.</p>
+                <p><strong>A real bug.</strong> Testing found a real bug. Valid webhooks were being rejected, because the body parser ran before the signature check. The defect was in the demo app Sayed built as the test target. He found the root cause, fixed it, and added regression tests so it cannot quietly come back.</p>
+                <p><strong>How he works.</strong> His method is simple. Agree the scope first. Write Playwright tests. Run them in CI. Prove that the tests can fail. Then deliver a results report.</p>
+                <p><strong>Call to action.</strong> If you need a second pair of eyes on your software, book a free 15-minute scoping call. The link is on screen, and at sayedasif.com.</p>
+            </details>
+            <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              "name": "Sayed Asif: a walkthrough of the Razorpay payment gateway QA project",
+              "description": "Under two minutes on one public QA project: a Razorpay Test Mode checkout tested with Playwright, a webhook defect (DEF-002) found, fixed and covered by regression tests, and how the work is done.",
+              "thumbnailUrl": "https://sayedasif.com/assets/video/intro-poster.jpg",
+              "uploadDate": "2026-12-10",
+              "contentUrl": "https://sayedasif.com/assets/video/intro.mp4",
+              "duration": "PT1M39S",
+              "inLanguage": "en",
+              "publisher": {
+                "@type": "Person",
+                "@id": "https://sayedasif.com/#person",
+                "name": "Sayed Asif"
+              }
+            }
+            </script>
+            </div>
+        </section>
+        <!-- video:end -->
 
 
         <!-- =====================================================
@@ -1335,24 +1387,22 @@
                         Professional Work
                     </h2>
                     <p class="section-intro">
-                        Three of the six employer projects I have tested, in general terms.
+                        Employer work I have tested, in general terms.
                     </p>
                 </header>
 
                 <ol class="impact-list">
 
                     <li class="impact-card">
-                        <span class="featured-cat">Non-Profit &middot; International</span>
-                        <h3>Multi-Currency Donation Platform</h3>
+                        <span class="featured-cat">Payments</span>
+                        <h3>Payments platform</h3>
                         <p>
-                            Tested donation workflows involving multi-currency scenarios, transaction behavior,
-                            validation rules and regression coverage.
+                            Tested payment workflows, transaction behavior, validation rules and regression
+                            coverage.
                         </p>
-                        <!-- TODO(owner): replace this qualitative line with a measurable, anonymized result for the Multi-Currency Donation Platform. -->
-                        <p class="impact-result"><strong>Result:</strong> multi-currency donation flows and their validation rules covered by repeatable regression checks.</p>
+                        <p class="impact-result"><strong>Result:</strong> payment workflows and their validation rules covered in regression testing.</p>
                         <div class="tech-stack">
                             <span class="tech-pill">Payment Testing</span>
-                            <span class="tech-pill">Multi-Currency</span>
                             <span class="tech-pill">API Validation</span>
                             <span class="tech-pill">Regression</span>
                         </div>
@@ -1360,13 +1410,12 @@
 
                     <li class="impact-card">
                         <span class="featured-cat">Business Management</span>
-                        <h3>Management &amp; CRM Platform</h3>
+                        <h3>Business management platform</h3>
                         <p>
                             Performed end-to-end QA across CRM modules, financial workflows, role-based access
                             control, reporting, and user permission management.
                         </p>
-                        <!-- TODO(owner): replace this qualitative line with a measurable, anonymized result for the Management & CRM Platform. -->
-                        <p class="impact-result"><strong>Result:</strong> end-to-end coverage across CRM modules, financial workflows and role-based access.</p>
+                        <p class="impact-result"><strong>Result:</strong> end-to-end testing covered CRM modules, financial workflows and role-based access.</p>
                         <div class="tech-stack">
                             <span class="tech-pill">E2E Testing</span>
                             <span class="tech-pill">CRM</span>
@@ -1376,14 +1425,13 @@
                     </li>
 
                     <li class="impact-card">
-                        <span class="featured-cat">Logistics &amp; Supply Chain</span>
-                        <h3>Logistics Management Platform</h3>
+                        <span class="featured-cat">Logistics</span>
+                        <h3>Logistics platform</h3>
                         <p>
                             Tested shipment and logistics workflows, status updates, business rules, data
                             consistency and regression scenarios.
                         </p>
-                        <!-- TODO(owner): replace this qualitative line with a measurable, anonymized result for the Logistics Management Platform. -->
-                        <p class="impact-result"><strong>Result:</strong> shipment status changes and business rules checked for data consistency in regression runs.</p>
+                        <p class="impact-result"><strong>Result:</strong> shipment status changes and business rules checked for data consistency in regression testing.</p>
                         <div class="tech-stack">
                             <span class="tech-pill">Functional Testing</span>
                             <span class="tech-pill">Real-Time Data</span>
@@ -1520,7 +1568,7 @@
                         <div class="exp-body">
                             <h3>Software QA Engineer / QA Lead</h3>
                             <p class="exp-org">Techno Serve Software Solutions Pvt. Ltd.</p>
-                            <p>Functional, regression, API and payment-workflow testing, defect management and automation across six client projects.</p>
+                            <p>Functional, regression, API and payment-workflow testing, defect management and automation across my employer work.</p>
                         </div>
                     </li>
 

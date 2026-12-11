@@ -654,6 +654,9 @@
                     <p>
                         136 counts unique test definitions, counted from each repository’s test files at the commit shown here and cited on its project page (the same list <code>playwright test --list</code> prints): Automation Exercise 26 (<code>789d413</code>), ERPNext 6 (<code>8990014</code>), RESTful Booker 47 (<code>a385240</code>), Razorpay 37 (<code>da9e7a2</code>), WooCommerce 20 (<code>83db4c1</code>). It is not a coverage measure, not a count of executions and says nothing about whether those tests pass. ERPNext’s 6 includes 1 authentication setup test, 3 of Razorpay’s 37 are live-mode tests run separately (34 run in CI), and WooCommerce’s 20 is 19 scenarios plus 1 smoke test. CI results are historical. The last runs were 29 August (Automation Exercise), 14 September (Razorpay), 22 October 2026 (RESTful Booker, whose latest commit only added a manual workflow trigger) and 1 December 2026 (WooCommerce, on commit <code>67abc28</code>, a documentation-only commit after the counted one), and all four passed. ERPNext’s last green run was 4 September; its latest run, on 22 October 2026, failed because the hosted test instance it needs is gone (by my reading of the job log). I checked the four older run lists on 22 October 2026 and the WooCommerce run list on 1 December 2026. CI is configured with retries in the four older projects; the WooCommerce suite runs with retries 0.
                     </p>
+                    <p>
+                        <strong>Update, 11 December 2026.</strong> The CI pull requests for Razorpay, RESTful Booker, WooCommerce and ERPNext were merged on this date, so retries are now 0 on the default branch of all four, and Razorpay, RESTful Booker and WooCommerce also run weekly (Mondays, UTC). The sentence above about retries describes the state before that. After the merges, the runs on the default branch passed for Razorpay (run <code>48764157086</code>), RESTful Booker (<code>48764171693</code>) the WooCommerce full suite (<code>48764307589</code>) and the WooCommerce cross-browser and mobile workflow (<code>48764307519</code>). ERPNext’s run failed again, as before, because its hosted test instance is gone. The Automation Exercise pull request is not merged: four manual runs on its branch that day failed, with 5xx responses from the third-party demo site it tests, so that project shows no live status and keeps its 29 August result above.
+                    </p>
                 </div>
 
             </div>
@@ -742,7 +745,6 @@
 
                             <p class="project-metrics">
                                 <span class="project-count">37 Tests</span>
-                                <span class="status status-pass" data-ci-historical>Last CI Run: 34 CI-safe tests passed (14 Sep 2026)</span>
                             </p>
                             <p class="ci-status"><a href="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/Razorpay-Payment-Gateway---QA---Automation/actions/workflows/playwright.yml/badge.svg?branch=main" alt="Razorpay CI status on GitHub Actions" width="151" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
 
@@ -841,7 +843,7 @@
 
                             <p class="project-metrics">
                                 <span class="project-count">20 Tests</span>
-                                <span class="status status-pass" data-ci-historical>Last CI Run: Passed (1 Dec 2026); 120 of 120 executions in 4 runs passed, retries 0</span>
+                                <span class="status status-pass">1 Dec 2026: 120 of 120 executions in 4 runs passed, retries 0</span>
                             </p>
                             <p class="ci-status"><a href="https://github.com/Open83/woocommerce-pilot-qa/actions/workflows/e2e.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/woocommerce-pilot-qa/actions/workflows/e2e.yml/badge.svg?branch=master" alt="WooCommerce CI status on GitHub Actions" width="160" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
 
@@ -930,7 +932,6 @@
 
                             <p class="project-metrics">
                                 <span class="project-count">47 Tests</span>
-                                <span class="status status-pass" data-ci-historical>Last CI Run: Passed (22 Oct 2026)</span>
                             </p>
                             <p class="ci-status"><a href="https://github.com/Open83/restful-booker-api-automation/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/restful-booker-api-automation/actions/workflows/playwright.yml/badge.svg?branch=main" alt="RESTful Booker CI status on GitHub Actions" width="167" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
 
@@ -1114,7 +1115,6 @@
                                 <span class="project-count">26 Tests</span>
                                 <span class="status status-pass" data-ci-historical>Last CI Run: Passed (29 Aug 2026)</span>
                             </p>
-                            <p class="ci-status"><a href="https://github.com/Open83/automationexercise/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/Open83/automationexercise/actions/workflows/playwright.yml/badge.svg?branch=main" alt="Automation Exercise CI status on GitHub Actions" width="194" height="20" loading="lazy" decoding="async"><span class="sr-only"> (opens in a new tab)</span></a></p>
 
                             <div class="tech-stack">
                                 <span class="tech-pill">Playwright</span>

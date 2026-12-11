@@ -1,4 +1,44 @@
-# Handoff: growth pass, stopped 2026-12-10
+# Handoff: growth pass, updated 2026-12-11 (third update)
+
+**State: commits made locally; pushing content/growth-pass creates a Vercel PREVIEW (only main = Production). Never merge to main or deploy until the preview checks are done and the owner approves.**
+
+- Owner decisions applied (2026-12-11): Result lines approved as written; the employer-project count is removed everywhere (Home stat card and intro, About, API testing, Resume). Home and Resume stat cards now read "Dec 2024 / Professional QA since" and "Payments / Main testing domain". Resume page and both PDFs use the generic titles (Payments platform, Business management platform, Logistics platform); the two donation platforms are merged into one Payments platform entry; donation, non-profit, multi-currency, "donation management" removed from Home, About, API testing, Resume and both PDFs. Left on purpose: generic test-case wording about multi-currency checkouts in the payment-gateway blog posts and the downloadable checklist (not employer work).
+- Video A and the old "2 years" cut of B were moved out of the repo to C:/Users/ASIF/Desktop/sayedasif-video-archive/. Only version B (98.6 s, 8.18 MB) is in assets/video/. node scripts/video/embed.js --version A no longer works (its source file moved).
+- Automation Exercise #1 stays UNMERGED (demo site returns 503; 4 failed runs on 2026-12-11). Owner: stop re-running; try ONE more CI run in the week of 2026-12-14; if still 503 leave it, keep the 29 Aug historical text and no badge.
+- Defect found by the owner in Firefox: on Services the sticky proof head slid over the "What this project does not prove" toggle while scrolling. Fixed (head spans both grid rows, toggle moved under the facts in the right column); check 23 now scrolls every proof section at 1280px. Reproduced before the fix in Chromium (7 of 7 sections); not run in Firefox (not installed for this Playwright).
+- Resume stat row overflowed at 360-390px ("Payments" ran into the next cell): fixed; check 23 now measures stat text against its cell from 360 to 1280px. Check 15 now fails if either PDF contains donation, non-profit, multi-currency, old titles, a project count or "2 years".
+- Verify: node run.js --release (out/run-release3): PASS 22, FAIL 0, SKIPPED 1 (check 20, needs a preview URL).
+- Next: push, then node run.js --only 20 --preview <url> and the video checks (check 23 section H) against the preview; set VERCEL_PROTECTION_BYPASS in the environment if the preview is protected.
+
+---
+
+# Handoff: growth pass, updated 2026-12-11 (second update)
+
+**State: nothing pushed or deployed. One local commit added (1683873, the four layout fixes). All other work below is uncommitted, waiting for the owner to approve the three employer Result lines.** Pushing content/growth-pass creates a Vercel PREVIEW (GitHub deployments API: branch pushes = Preview, only main = Production).
+
+- Owner decisions applied: video B embedded (assets/video/, captions track has the default attribute, Home #walkthrough + Services); employer cards rewritten generically (Payments platform / Business management platform / Logistics platform, no numbers or identifying details, TODO(owner) comments cleared); "2 years" replaced by "since December 2024" (Home hero, stat card "Dec 2024", payment blog author note, resume page and both PDFs, video script and captions; video B re-rendered, 98.6 s, 8.18 MB; video A NOT re-rendered and still says 2 years, it is not embedded).
+- Test-repo PRs merged 2026-12-11: Razorpay #1, RESTful Booker #1, WooCommerce #1 and #2, ERPNext #1. Post-merge default-branch runs: Razorpay, RESTful Booker, WooCommerce full suite and cross-browser all passed; ERPNext failed as before (instance gone). Automation Exercise #1 NOT merged: four manual runs failed on 5xx from the third-party demo site; re-run and merge only on green. Site shows no AE badge and keeps its historical 29 Aug text. Badges live (3 each) on Home, Services, Proof of Work for Razorpay, RESTful Booker, WooCommerce. Dated update notes added to proof-of-work #counting-method and the Evidence CI table.
+- Historical CI dates (14 Sep, 22 Oct, 29 Aug 2026) re-checked against gh run history: all correct.
+- Verify: node run.js --release (out/run-release2) PASS 22, FAIL 0, SKIPPED 1 (check 20 needs a preview URL). Check 16 was made to accept JSON-LD file URLs (mp4/vtt/images) that exist on disk.
+- Baseline worktree removed.
+- Next, in order: owner approves the Result lines and the "6 employer projects" wording; commit the remaining work; push content/growth-pass (Preview); run node run.js --only 20 --preview <url> (set VERCEL_PROTECTION_BYPASS in the environment if the preview is protected) and the video checks; only then, with owner approval, merge to main. Flag for owner: resume page/PDFs still carry specific project titles and "donation management", inconsistent with the generic Home cards.
+
+---
+
+# Handoff: growth pass, updated 2026-12-11
+
+**Phase 10 finished on 2026-12-11. Nothing is pushed or deployed. Four files have uncommitted fixes (assets/css/site.css, services/index.html, the case study, scripts/verify/shots.js).** Section 1 below is the 2026-12-10 state; what changed since:
+
+- Final verify (`node run.js --out out/run-final`): PASS 22, FAIL 0, SKIPPED 1 (check 20 needs a Vercel preview). `node run.js --release`: PASS 21, FAIL 1 (check 3: the three TODO(owner) comments at index.html 1351, 1368, 1385), SKIPPED 1.
+- Lighthouse before/after done (reports in scripts/verify/out/lh-before, lh-after): accessibility, best practices and SEO unchanged; performance within run-to-run noise.
+- Screenshots done (scripts/verify/out/shots, 4 modes). Three defects found and fixed: "06+07" label crowding the Services hero index; the 44px proof-link rule bending the "See pricing" line in price text; the case study Before/After table squeezed at 390 px (new opt-in class table-wrap-results).
+- Video frames re-checked, A (22 frames) and B (19 frames): no photo, no clipped text.
+- scripts/a11y: 56 passed, 8 skipped, 0 failed. Local test-repo runs at retries 0: Razorpay 34/34 (with the CI placeholder env), RESTful Booker 47/47, WooCommerce smoke 1/1; Automation Exercise cannot run without the account secrets; ERPNext not run (instance gone).
+- Still open: the owner decisions in section 2, committing the four files, removing the baseline worktree.
+
+---
+
+# Earlier state (2026-12-10)
 
 Nothing here is pushed or deployed. Everything is committed locally. This file is in `.vercelignore`.
 

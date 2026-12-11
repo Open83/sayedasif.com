@@ -921,7 +921,7 @@ app.<span class="hljs-title function_">use</span>(express.<span class="hljs-titl
                         </tbody>
                     </table>
                 </div>
-                <p class="table-note">These are historical results. ERPNext's latest run failed because its hosted test instance is gone: by my reading of the job log, the authentication setup test failed and the other 5 tests did not run. Its last green run was run #6 on 4 September 2026 (below).</p>
+                <p class="table-note">These are historical results. ERPNext's latest run failed because its hosted test instance is gone: by my reading of the job log, the authentication setup test failed and the other 5 tests did not run. Its last green run was run #6 on 4 September 2026 (below). <strong>Update, 11 December 2026:</strong> after the CI pull requests were merged, the next default-branch runs passed for Razorpay (run 48764157086), RESTful Booker (48764171693) and WooCommerce (full suite 48764307589, cross-browser and mobile 48764307519) and failed again for ERPNext for the same reason; the Automation Exercise pull request is not merged, because four manual runs that day failed on 5xx responses from the demo site it tests.</p>
 
                 <h3 class="sub-head">Playwright reports and traces (my own runs, 15 Oct 2026)</h3>
                 <p class="sub-note">
