@@ -24,7 +24,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
+const playwright = require('playwright');
 const server = require('./lib/server');
 const { result, table, markdown } = require('./lib/report');
 const { ROOT, deployedFiles, pagesOf } = require('./lib/site');
@@ -53,7 +53,9 @@ const args = {
   bypass: bypassToken ? 'set (VERCEL_PROTECTION_BYPASS)' : null, // a label only: the value lives in ctx.bypass and is never serialised
   out: opt('out'),
   release: flag('release'),
+  browser: opt('browser') || 'chromium', // chromium (default) or firefox: run a few checks in Firefox with --browser firefox
 };
+if (!['chromium', 'firefox'].includes(args.browser)) { console.error('--browser must be chromium or firefox'); process.exit(2); }
 
 const MODULES = [
   './checks/c01_build', './checks/c02_redirects', './checks/c03_leftovers', './checks/c04_homepage', './checks/c05_copy',
@@ -76,7 +78,7 @@ const MODULES = [
   for (const v of [d, `${d.slice(0, 5)} ${d.slice(5)}`, `${d.slice(0, 5)}-${d.slice(5)}`, `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`, `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`, `${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`]) redact.registerMask(v);
   expected.whatsapp.urlPrefix = `https://wa.me/${ph.countryCode}${ph.digits}?text=`;
   const srv = await server.start({ root: ROOT });
-  const browser = await chromium.launch();
+  const browser = await playwright[args.browser].launch();
   const files = deployedFiles();
   const ctx = { root: ROOT, expected, args, bypass: bypassToken, outDir, files, pages: pagesOf(files), baseUrl: srv.url, browser, _models: null };
   ctx.models = async () => (ctx._models ||= await loadModels(browser, srv.url, ctx.pages.map((p) => p.url)));
