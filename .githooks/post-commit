@@ -1,0 +1,14 @@
+#!/bin/sh
+# Keeps sitemap.xml in step with the pages. scripts/sitemap/build.js takes each page's <lastmod> from its newest
+# COMMIT, so the file can only be correct after the page commit exists. This hook runs after every commit and, when the
+# dates moved, adds one small follow-up commit that touches only sitemap.xml (check 22 of the verify suite fails
+# otherwise). Enable once per clone:  git config core.hooksPath .githooks
+[ -n "$SITEMAP_HOOK_RUNNING" ] && exit 0
+cd "$(git rev-parse --show-toplevel)" || exit 0
+[ -f scripts/sitemap/build.js ] || exit 0
+export SITEMAP_HOOK_RUNNING=1
+node scripts/sitemap/build.js >/dev/null 2>&1 || exit 0
+git diff --quiet -- sitemap.xml && exit 0
+git add sitemap.xml
+git commit -q --no-verify -m "Sitemap: lastmod follows the committed pages" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -- sitemap.xml
+echo "post-commit: sitemap.xml lastmod dates updated in a follow-up commit"
