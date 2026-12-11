@@ -27,7 +27,7 @@ const BOOKING_PAGES = { '/': 2, '/services/': 3, '/contact/': 1, '/case-studies/
 const NEW_PRICES = ['₹800/hour', '$25/hour', '$400', '$1,200', '₹10,000', '$300', '₹18,000', '$500'];
 const OLD_PRICES = [/₹\s?600\b/, /\$\s?15(?![\d,])\b/, /\$\s?250\b/, /\$\s?750\b/, /\b250 USD\b/, /\b750 USD\b/, /&#8377;600\b/];
 const NEW_SERVICES = ['Cross-browser and mobile web testing', 'Accessibility check (WCAG 2.2 AA)', 'Website QA audit'];
-const BADGES = { '/': 3, '/services/': 4, '/proof-of-work/': 4 };
+const BADGES = { '/': 3, '/services/': 3, '/proof-of-work/': 3 }; // Razorpay, WooCommerce, RESTful Booker; Automation Exercise has no live badge (its CI is red when the public demo site is down)
 const ARCHIVED = 'Archived: the public ERPNext demo this suite tested is no longer available, so the suite can no longer run.';
 
 async function run(ctx) {
@@ -106,7 +106,11 @@ async function run(ctx) {
     const imgs = await page.$$eval('.ci-status img', (is) => is.map((i) => ({ src: i.src, alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height'), link: i.closest('a')?.href, lazy: i.loading })));
     const bad = imgs.filter((i) => !/^https:\/\/github\.com\/Open83\/[^/]+\/actions\/workflows\/[^/]+\/badge\.svg\?branch=\w+$/.test(i.src) || !i.alt || !i.w || !i.h || !i.link || !i.link.startsWith(i.src.split('/badge.svg')[0]));
     r.expect(imgs.length === n && bad.length === 0, `${url}: ${n} CI badges, each an Actions badge with alt text and size, linking to that repo's Actions page`, bad.length ? JSON.stringify(bad[0]) : `${imgs.length}`);
-    r.expect(!imgs.some((i) => /ERPNext/i.test(i.src)), `${url}: ERPNext has no live badge`, 'none');
+    r.expect(!imgs.some((i) => /ERPNext|automationexercise/i.test(i.src)), `${url}: ERPNext and Automation Exercise have no live badge`, 'none');
+    if (url !== '/') {
+      const hist = await page.$$eval('[data-ci-historical]', (es) => es.map((e) => e.textContent.trim()));
+      r.expect(hist.length === 1 && /29 Aug/.test(hist[0]), `${url}: the only "historical result" text left is Automation Exercise's (29 Aug 2026)`, hist.join(' | ') || 'none');
+    }
     if (!ctx.args.skipNetwork) {
       await page.$$eval('.ci-status img', (is) => is.forEach((i) => { i.loading = 'eager'; }));
       await page.waitForFunction(() => [...document.querySelectorAll('.ci-status img')].every((i) => i.complete), null, { timeout: 20000 }).catch(() => {});
@@ -114,6 +118,49 @@ async function run(ctx) {
       r.expect(loaded.every((l) => l.ok), `${url}: every CI badge image loads from GitHub`, loaded.map((l) => `${l.src}:${l.ok ? 'ok' : 'FAILED'}`).join(', '));
     }
   }
+  // Employer work stays anonymous: generic titles, no sector hints, no numbers in the result lines.
+  await page.goto(baseUrl + '/', { waitUntil: 'load' });
+  const emp = await page.$$eval('#impact .impact-card', (cs) => cs.map((c) => ({ cat: c.querySelector('.featured-cat')?.textContent.trim(), title: c.querySelector('h3')?.textContent.trim(), text: c.textContent.replace(/\s+/g, ' '), result: c.querySelector('.impact-result')?.textContent.trim() })));
+  r.expect(emp.length === 3 && emp.map((e) => e.title).join('|') === 'Payments platform|Business management platform|Logistics platform', 'Home employer titles are the three generic ones', emp.map((e) => e.title).join(' | '));
+  r.expect(emp.every((e) => !/donat|non-?profit|multi-?currency|international|client|company/i.test(e.text)), 'Home employer cards carry no sector or company hints (donation, non-profit, multi-currency, international)', 'none');
+  r.expect(emp.every((e) => e.result && !/\d/.test(e.result)), 'each employer Result line exists and contains no number', emp.map((e) => e.result).join(' | '));
+  // The same anonymity on every page that talks about the job, in the raw DOM (meta tags and JSON-LD included).
+  for (const u of ['/', '/about/', '/services/', '/api-testing/', '/resume/']) {
+    await page.goto(baseUrl + u, { waitUntil: 'load' });
+    const raw = await page.content();
+    const hits = raw.match(/donat\w*|non-?\s?profit|multi-?\s?currency|Management\s*(&amp;|&)\s*CRM|Logistics Management|\b2 years\b|six (client|employer)|Employer QA Projects|Years of QA/gi);
+    r.expect(!hits, `${u}: no donation / non-profit / multi-currency wording, no old employer titles, no project count, no "2 years"`, hits ? [...new Set(hits)].join(', ') : 'none');
+  }
+  // Stat figures are 8-character mono words ("Dec 2024", "Payments"): none may spill out of its cell on a phone.
+  const vp0 = page.viewportSize();
+  const spill = [];
+  for (const [u, sel] of [['/', '.stats-grid .stat-item'], ['/resume/', '.sheet-stats li']]) {
+    for (const w of [360, 390, 600, 768, 900, 1024, 1280]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(baseUrl + u, { waitUntil: 'load' });
+      const over = await page.$$eval(sel, (cells) => cells.map((c) => { const v = c.querySelector('.stat-num, .stat-value'); const rg = document.createRange(); rg.selectNodeContents(v); return { t: v.textContent.trim(), d: Math.round(rg.getBoundingClientRect().right - c.getBoundingClientRect().right) }; }).filter((x) => x.d > 0));
+      over.forEach((o) => spill.push(`${u} @${w}px "${o.t}" +${o.d}px`));
+    }
+  }
+  if (vp0) await page.setViewportSize(vp0);
+  r.expect(spill.length === 0, 'stat figures stay inside their cell from 360px to 1280px (Home and Resume)', spill.join(' | ') || 'none');
+  // The sticky head of each Services proof section must never slide over its "does not prove" toggle while the page scrolls.
+  await page.setViewportSize({ width: 1280, height: 768 });
+  await page.goto(baseUrl + '/services/', { waitUntil: 'load' });
+  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+  const nPairs = await page.$$eval('.proof-pair', (a) => a.length);
+  const overlaps = [];
+  for (let i = 0; i < nPairs; i++) {
+    const box = await page.evaluate((i) => { const rc = document.querySelectorAll('.proof-pair')[i].getBoundingClientRect(); return { top: rc.top + scrollY, h: rc.height }; }, i);
+    for (let y = box.top - 150; y < box.top + box.h; y += 60) {
+      await page.evaluate((y) => window.scrollTo(0, y), y);
+      const hit = await page.evaluate((i) => { const a = document.querySelectorAll('.proof-pair')[i]; const h = a.querySelector('.proof-pair-head').getBoundingClientRect(); const d = a.querySelector('.proof-limits').getBoundingClientRect(); return Math.min(h.right, d.right) - Math.max(h.left, d.left) > 0 && Math.min(h.bottom, d.bottom) - Math.max(h.top, d.top) > 1; }, i);
+      if (hit) { overlaps.push(i + 1); break; }
+    }
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  if (vp0) await page.setViewportSize(vp0);
+  r.expect(nPairs === 7 && overlaps.length === 0, 'Services at 1280px: scrolling never lets a sticky proof head overlap its "does not prove" toggle (7 sections)', overlaps.length ? 'overlap in section ' + overlaps.join(',') : `${nPairs} sections, none`);
   if (ctx.args.skipNetwork) r.note('CI badge images were not fetched (--skip-network); run without it to prove they load');
 
   // ---------------------------------------------------------------- F. new services

@@ -24,7 +24,7 @@ const SITE = 'https://sayedasif.com';
 
 // Exact set of top-level JSON-LD @types per kind of page. A page that matches no row fails: a new kind of page needs a decision.
 const EXPECT = [
-  [/^\/$/, ['Person', 'WebSite']],
+  [/^\/$/, ['Person', 'VideoObject', 'WebSite']], // VideoObject: the intro video embedded by scripts/video/embed.js
   [/^\/about\/$/, ['ProfilePage']],
   [/^\/blog\/$/, ['Blog']],
   [/^\/blog\/[^/]+\/$/, ['BlogPosting', 'BreadcrumbList']],
@@ -32,7 +32,7 @@ const EXPECT = [
   [/^\/case-studies\/[^/]+\/$/, ['BreadcrumbList', 'TechArticle']],
   [/^\/api-testing\/$/, ['BreadcrumbList', 'TechArticle']],
   [/^\/(proof-of-work|evidence|resume)\/$/, ['BreadcrumbList']],
-  [/^\/services\/$/, ['BreadcrumbList', 'Service']],
+  [/^\/services\/$/, ['BreadcrumbList', 'Service', 'VideoObject']],
   [/^\/contact\/$/, ['FAQPage']],
 ];
 const ARTICLE = new Set(['Article', 'BlogPosting', 'TechArticle']);

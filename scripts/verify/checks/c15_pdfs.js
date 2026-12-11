@@ -75,6 +75,8 @@ async function run(ctx) {
     const all = info.pages.map((p) => p.text).join(' ');
     r.expect(!digitsOnly(all).includes(ex.phone.digits) && !/\+\s*91[ \d-]{10,13}/.test(all), `${name}: does not contain the phone number (public PDFs must not expose what the site hides)`, 'absent');
     r.expect(all.includes(ex.phone.email), `${name}: contains the email address`, ex.phone.email);
+    const hints = all.match(/donat\w*|non-?\s?profit|multi-?\s?currency|Management\s*&\s*CRM|Logistics Management|\b2 years\b|six (client|employer)/gi);
+    r.expect(!hints, `${name}: employer work stays anonymous (no donation, non-profit, multi-currency, old titles, project count or "2 years")`, hints ? [...new Set(hints)].join(', ') : 'none');
     const missing = spec.mustContain.filter((w) => !all.toLowerCase().includes(w.toLowerCase()));
     r.expect(missing.length === 0, `${name}: key resume content present (name, summary, employer, training, college, tools)`, missing.length ? 'missing: ' + missing.join(', ') : `${spec.mustContain.length} phrases`);
 

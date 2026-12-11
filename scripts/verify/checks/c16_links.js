@@ -115,7 +115,7 @@ async function run(ctx) {
       if (!/schema\.org/.test(data['@context'] || '') || nodes.length === 0 || nodes.some((n) => !n['@type'])) ldBad.push(`${p.url}: missing @context or a node without @type`);
       for (const node of nodes) if (node['@type'] === 'FAQPage') for (const q of node.mainEntity || []) if (!q.name || !q.acceptedAnswer?.text) ldBad.push(`${p.url}: FAQ entry without question or answer`);
       // every sayedasif.com URL named in structured data must be a real page
-      const walk = (v) => { if (typeof v === 'string' && /^https:\/\/sayedasif\.com\//.test(v) && !/\.(jpg|png|webp)$/.test(v)) { if (!html[new URL(v).pathname]) ldBad.push(`${p.url}: JSON-LD URL ${v} is not a page`); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+      const walk = (v) => { if (typeof v === 'string' && /^https:\/\/sayedasif\.com\//.test(v)) { const pn = new URL(v).pathname; if (/\.(jpg|png|webp|mp4|vtt)$/.test(pn)) { if (!fs.existsSync(path.join(ctx.root, pn))) ldBad.push(`${p.url}: JSON-LD file ${v} does not exist`); } else if (!html[pn]) ldBad.push(`${p.url}: JSON-LD URL ${v} is not a page`); } else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
       walk(data);
     }
   }

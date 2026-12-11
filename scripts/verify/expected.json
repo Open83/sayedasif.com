@@ -17,11 +17,7 @@
     { "url": "https://github.com/Open83/sayedasif.com/tree/main/scripts/a11y" }
   ],
 
-  "pendingTodos": [
-    { "file": "index.html", "text": "TODO(owner): replace this qualitative line with a measurable, anonymized result for the Multi-Currency Donation Platform." },
-    { "file": "index.html", "text": "TODO(owner): replace this qualitative line with a measurable, anonymized result for the Management & CRM Platform." },
-    { "file": "index.html", "text": "TODO(owner): replace this qualitative line with a measurable, anonymized result for the Logistics Management Platform." }
-  ],
+  "pendingTodos": [],
 
   "redirects": [
     { "from": "/capabilities/", "to": "/services/" },
@@ -56,7 +52,7 @@
   "navLabels": ["Home", "Proof of Work", "About", "Services", "Blog", "Resume", "Contact"],
   "homepage": {
     "sectionHeadings": ["Featured Proof of Work", "Professional Work", "Evidence Library", "Experience at a Glance", "Let’s Talk"],
-    "statNumbers": ["2", "6", "5", "QA Lead"]
+    "statNumbers": ["Dec 2024", "Payments", "5", "QA Lead"]
   },
   "projectOrder": ["Razorpay", "WooCommerce", "RESTful Booker", "ERPNext", "Automation Exercise"],
   "homepageProjectOrder": ["Razorpay", "WooCommerce", "RESTful Booker"],
