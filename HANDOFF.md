@@ -1,5 +1,8 @@
 # Handoff: LIVE on production, 2026-12-11 (fourth update)
 
+**Local-only, NOT pushed (push with the next real change; a push redeploys):** 42577fa (HANDOFF) and a978db5 (.vercelignore now hides /.gitattributes, /.gitleaks.toml, /.githooks/, which were live on production; check 16 fails if any dot-file, note, config or script is deployed; README.md is tolerated because vercel.json redirects it). HANDOFF.md, AUDIT/PROGRESS/PENDING-FACTS.md, CLAUDE.md, package.json, vercel.json, .vercelignore, scripts/, video/, drafts/, .github/ all answer 404 or redirect to / on the live site. Branch content/growth-pass deleted locally and on GitHub (it was fully merged).
+**Due the week of 2026-12-14:** run Automation Exercise CI ONCE (gh workflow run "Playwright Test Suite" --ref ci/weekly-schedule-badge in Open83/automationexercise). Green: tell the owner, who decides on merging. Still 503: leave it.
+
 **main = 5f6f30d, deployed (Production deployment 8471626489) at https://sayedasif.com/. Release run 22 PASS / 0 FAIL / 1 SKIPPED (check 20 needs a URL); check 20 against the live site: 15 of 15 PASS; live play test passed on / and /services/ (mp4 200 + range 206, poster 200, vtt 200, captions track default and showing with 20 cues, no console errors).**
 
 - Live defect found and fixed: .vercelignore line `video/` was unanchored and also excluded assets/video/ (the intro video was 404 in production after the first deploy, db1a495). Now `/video/`. Audit of every other line: no other line excludes needed files (`scripts/` also matches video/scripts and scripts/video, tooling that is excluded anyway).
