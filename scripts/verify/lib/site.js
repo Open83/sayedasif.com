@@ -26,15 +26,17 @@ function normalizeText(s) {
   return decodeEntities(s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 }
 
-/** Files that make up the site as Vercel would serve it: tracked or new files, minus .vercelignore and tooling. */
+/**
+ * Files that make up the site as Vercel would serve it: tracked or new files, minus .vercelignore and tooling.
+ * .vercelignore follows gitignore rules (lib/vercelignore.js, cross-checked against git by selftest-vercelignore.js):
+ * an unanchored line such as "video/" excludes EVERY folder of that name, assets/video/ included, while "/video/"
+ * excludes only the one at the root. A prefix match cannot tell the two apart.
+ */
 function deployedFiles() {
-  const out = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
+  const all = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
     .split('\n').filter(Boolean);
-  const ignore = fs.existsSync(path.join(ROOT, '.vercelignore'))
-    ? fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\//, ''))
-    : [];
-  const skip = [...ignore, '.git/', 'node_modules/', '.gitignore', '.vercelignore', 'vercel.json', 'design-exploration/', '.backup_before_global_update/'];
-  return out.filter((f) => fs.existsSync(path.join(ROOT, f)) && !skip.some((s) => (s.endsWith('/') ? f.startsWith(s) : f === s)));
+  const excluded = require('./vercelignore').forRoot(ROOT);
+  return all.filter((f) => fs.existsSync(path.join(ROOT, f)) && !excluded(f));
 }
 
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.svg', '.md']);

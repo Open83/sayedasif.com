@@ -16,5 +16,5 @@ auth-diagnostics/
 auth-failure-attempt-*
 node_modules/
 .playwright-mcp/
-video/
+/video/
 HANDOFF.md

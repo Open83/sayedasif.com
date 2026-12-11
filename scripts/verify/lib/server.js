@@ -6,7 +6,8 @@
  *     permanent:true is a 308 on the real host, so the checks must not be able to mistake it for a 301.)
  *   - "trailingSlash": true  (a directory without the slash gets a 308 to the slash)
  *   - vercel.json "headers" (source patterns are regular expressions)
- *   - .vercelignore: ignored paths are answered 404, as an upload would leave them out
+ *   - .vercelignore: ignored paths are answered 404, as an upload would leave them out. Matched with gitignore rules
+ *     (lib/vercelignore.js): "video/" without a leading slash also hides assets/video/, as it does on Vercel
  *   - gzip for text responses when the client accepts it (Vercel compresses text assets; keeps Lighthouse's transfer sizes realistic)
  * Any rule shape it does not understand throws at start-up, so a rule is never silently ignored.
  *
@@ -17,6 +18,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { compile } = require('./vercelignore');
 
 const COMPRESSIBLE = /^(text\/|application\/(json|xml)|image\/svg\+xml)/;
 const MIME = {
@@ -47,12 +49,13 @@ function start({ root, port = 0, log = false, config: configOverride = null, hon
   const redirects = (config.redirects || []).map(compileRedirect);
   const headerRules = (config.headers || []).map((h) => ({ re: new RegExp('^' + h.source + '$'), headers: h.headers }));
   const trailingSlash = config.trailingSlash === true;
-  const ignore = honourVercelIgnore && fs.existsSync(path.join(root, '.vercelignore'))
-    ? fs.readFileSync(path.join(root, '.vercelignore'), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.replace(/^\//, ''))
+  const ignoreLines = honourVercelIgnore && fs.existsSync(path.join(root, '.vercelignore'))
+    ? fs.readFileSync(path.join(root, '.vercelignore'), 'utf8').split('\n')
     : [];
   const realRoot = fs.realpathSync.native(root);
-  const alwaysHidden = ['.git/', 'node_modules/', '.vercelignore', 'vercel.json'];
-  const hidden = (rel) => [...ignore, ...alwaysHidden].some((i) => (i.endsWith('/') ? rel === i.slice(0, -1) || rel.startsWith(i) : rel === i));
+  const alwaysHidden = ['.git/', 'node_modules/', '/.vercelignore', '/vercel.json'];
+  const isHidden = compile([...ignoreLines, ...alwaysHidden]);
+  const hidden = (rel) => isHidden(rel);
 
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://local');
@@ -92,6 +95,7 @@ function start({ root, port = 0, log = false, config: configOverride = null, hon
       file = path.join(abs, 'index.html');
     }
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return notFound();
+    if (hidden(path.relative(root, file).split(path.sep).join('/'))) return notFound(); // e.g. /video/ resolving to video/index.html
     // Vercel serves from a case-sensitive file system; Windows is not, so insist on the exact spelling
     if (path.relative(realRoot, fs.realpathSync.native(file)) !== path.relative(path.normalize(root), file)) return notFound();
     let body = fs.readFileSync(file);
